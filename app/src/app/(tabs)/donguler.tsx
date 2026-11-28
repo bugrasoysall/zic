@@ -1,9 +1,10 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components';
 import type { BirthInfo } from '../../data/birth';
-import { cyclePeriods, monthYear, phaseLabel, type CyclePeriod } from '../../data/transits';
+import { cachedCyclePeriods, getCyclePeriods, monthYear, periodId, phaseLabel, type CyclePeriod } from '../../data/transits';
 import { useBirthChart } from '../../data/use-birth-chart';
 import type { Chart } from '../../engine';
 import { color, font, highlightCorners, space } from '../../theme';
@@ -32,25 +33,17 @@ export default function Donguler() {
 }
 
 // Hesap ~1 sn sürebilir: sekme açılır açılmaz başlık görünsün, hesap hemen ardından yapılsın.
-// Aynı gün ve aynı doğum bilgisi için sonuç bellekte tutulur.
-let cache: { key: string; periods: CyclePeriod[] } | null = null;
+// Sonuç data/transits.ts içinde önbellekte; detay ekranı da aynısını kullanır.
+const open = (p: CyclePeriod) => router.push(`/dongu/${encodeURIComponent(periodId(p))}`);
 
 function Periods({ birth, chart }: { birth: BirthInfo; chart: Chart }) {
   const [periods, setPeriods] = useState<CyclePeriod[] | null>(null);
 
   useEffect(() => {
     const now = new Date();
-    const key = `${JSON.stringify(birth)}|${now.toDateString()}`;
-    if (cache?.key === key) {
-      const hit = cache.periods;
-      const t = setTimeout(() => setPeriods(hit), 0);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => {
-      const periods = cyclePeriods(chart, now);
-      cache = { key, periods };
-      setPeriods(periods);
-    }, 50);
+    const birthKey = JSON.stringify(birth);
+    const hit = cachedCyclePeriods(birthKey, now);
+    const t = setTimeout(() => setPeriods(hit ?? getCyclePeriods(birthKey, chart, now)), hit ? 0 : 50);
     return () => clearTimeout(t);
   }, [birth, chart]);
 
@@ -78,7 +71,7 @@ function Periods({ birth, chart }: { birth: BirthInfo; chart: Chart }) {
 /** Sarı blok (Figma "Şu an en güçlü etki"): başlık, tema, süre çubuğu, başlangıç ve bitiş ayı. */
 function Highlight({ p }: { p: CyclePeriod }) {
   return (
-    <View style={styles.highlight}>
+    <Pressable accessibilityRole="button" accessibilityHint="Dönemin ayrıntılarını açar" onPress={() => open(p)} style={({ pressed }) => [styles.highlight, pressed && styles.pressed]}>
       <AppText variant="Label/M" tone="onAccent">
         Şu an en güçlü etki
       </AppText>
@@ -101,7 +94,7 @@ function Highlight({ p }: { p: CyclePeriod }) {
           </AppText>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -117,7 +110,12 @@ function Section({ title, items, right, empty }: { title: string; items: CyclePe
         </AppText>
       ) : null}
       {items.map((p, i) => (
-        <View key={`${p.key}-${p.angle}-${p.start.getTime()}`} style={[styles.row, i === items.length - 1 && styles.rowLast]}>
+        <Pressable
+          key={periodId(p)}
+          accessibilityRole="button"
+          onPress={() => open(p)}
+          style={({ pressed }) => [styles.row, i === items.length - 1 && styles.rowLast, pressed && styles.pressed]}
+        >
           <View style={styles.rowText}>
             <AppText variant="Heading/XS">{p.line}</AppText>
             <AppText variant="Body/S" tone="muted">
@@ -127,7 +125,7 @@ function Section({ title, items, right, empty }: { title: string; items: CyclePe
           <AppText variant="Label/S" tone="accent2" style={styles.rowRight}>
             {right(p)}
           </AppText>
-        </View>
+        </Pressable>
       ))}
     </View>
   );
@@ -151,4 +149,5 @@ const styles = StyleSheet.create({
   rowLast: { borderBottomWidth: 1, borderBottomColor: color.line },
   rowText: { flex: 1, gap: space.xxs },
   rowRight: { fontFamily: font.bold, flexShrink: 0 },
+  pressed: { opacity: 0.7 },
 });

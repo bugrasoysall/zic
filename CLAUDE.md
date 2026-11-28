@@ -57,12 +57,21 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 
 ## Expo uygulaması (`app/`, yol haritası 2. adım, 28 Kasım 2026'da başladı)
 - Expo SDK 58, TypeScript, Expo Router. Çalıştırma: `cd app && npx expo start`, iPhone'da Expo Go ile QR okut. Kontrol: `npx tsc --noEmit`, `npx expo lint`.
-- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik`, `uyum` şimdilik "sıradaki adımda" yer tutucusu. `donguler` kuruldu (sarı blok = en güçlü etkin dönem, "Şu an etkin" sağda faz, "Sırada" sağda giriş ayı); satır detay ekranı tasarlanmadı, Buğra'ya sorulacak.
+- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik`, `uyum` şimdilik "sıradaki adımda" yer tutucusu. `donguler` kuruldu (sarı blok = en güçlü etkin dönem, "Şu an etkin" sağda faz, "Sırada" sağda giriş ayı); satırlar ve sarı blok detay ekranını açar (`dongu/[id]`).
 - Veri `app/src/data/`: `time.ts` (seçici ↔ metin dönüşümü UTC çerçevesinde; saat dilimi yalnız motorda, test `npm test`), `transits.ts` (Döngüler metin eşlemesi), `birth.ts` (şehirler, AsyncStorage `zodia_chart`), `content.ts` (index.html'den aktarılan metin tabloları: SD, PLANET_INFO, MOON_DAY, ekler), `reading.ts` (açılar, Bugün metni, derece biçimi), `use-birth-chart.ts`.
 - Tema: `app/src/theme/tokens.ts` (color/radius/space) ve `typography.ts` (metin stilleri: `Display/Sign`, `Heading/L`...). Figma adlarıyla eşleşmesi henüz doğrulanmadı (yalnızca `color/bg` okundu); Figma sınırı açılınca `get_variable_defs` ile kontrol et. RN'de her ağırlık/italik ayrı font dosyası; `font.*` kullan.
 - Bileşenler `app/src/components/`: Button (Primary/Secondary/OnAccent), Chip, NavItem, NavBar, InputField, SignCell; ayrıca Logo, StarField, AppText, BackButton, Sheet (alttan panel, Figma'da yok), DateTimeField, CityField, OrbitLoader, DecoWheel/ChartWheel.
 - Motor kopyalanmadı: `app/src/engine/index.ts` kökteki `engine/zodia-engine.js`'i `require` eder (index.html ile tek kopya). `metro.config.js` bu yüzden `engine/` ve `vendor/` klasörlerini izler.
 - Figma MCP Starter planında günlük çağrı sınırı düşük; sınır dolunca canvas dosyaları (keşif arşivi) yedek referanstır. Bileşen ölçüleri şimdilik canvas + index.html'den alındı; sınır açılınca Figma ile karşılaştırılacak.
+
+## Döngü illüstrasyon sistemi (28 Kasım 2026, onaylı)
+- Yön: **ruh hâli peyzajı.** Döngü detay ekranının üstünde 390×400 tuvallik sahne; ekran genişliğine orantılı ölçeklenir, alt kenarı ekran zeminine (`bg`) karışır.
+- **Gezegenler kendi gerçek renginde** gökyüzünde (Jüpiter, Satürn, Uranüs, Neptün, Plüton, Mars). **Doğum noktası her zaman sarı** (`accent`) ve manzaranın parçası: Güneş doğan güneş, Ay hilal, Yükselen eşik, MC zirve, Merkür patika, Venüs çiçek, Mars ateş. Sarı yalnız kullanıcının doğum noktasında.
+- **Açı çizgisi yok.** Açı gezegenin yerinden okunur: kavuşumda öğenin üstünde, zorlayıcıda karşı köşede, destekleyicide çapraz yakında.
+- **Faz = ışık:** yaklaşıyor şafak, zirvede gece, çözülüyor alacakaranlık.
+- Gradyan/parıltı yok; hacim sağ altta düz renkli gölge hilaliyle, ışık sol üstten. Gezegen manzaraya ve sol üstteki geri butonuna değmez.
+- Dosyalar: `assets/illustrasyon/expo/` (kaynak; Figma örnekleri ve BENİOKU Buğra'nın masaüstündeki `zodia-dongu-illustrasyon` paketinde). Yerleşim `yerlesim.ts` (doğrudan kullanılır; `sahneler.json` ile 126/126 aynı). SVG'ler `cd app && npm run illustrasyon` ile `app/src/illustration/layers.ts`'e aktarılır; SVG değişince bunu çalıştır, `npm test` eşitliği denetler.
+- Kod: `app/src/illustration/scene.ts` katmanları sırayla tek SVG'de birleştirir ve her sahnedeki kimlikleri (`clipPath`) benzersiz yapar; bileşen `<TransitSahnesi gezegen nokta grup faz />`. Detay ekranı `app/src/app/dongu/[id].tsx`.
 
 ## Hesap motoru (Kasım 2026'da yazıldı)
 - `engine/zodia-engine.js` (Astronomy Engine üzerine; `vendor/` içinde). Test: `node engine/test/verify.js`.
