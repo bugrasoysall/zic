@@ -9,7 +9,8 @@ import { color, font, space } from '../../theme';
 
 /**
  * Ekran 6 · Kişilik — Figma "6 · Kişilik".
- * Başlık (Güneş burcu), anahtar kelime chip'leri, çizgilerle ayrılmış 3 özellik bölümü.
+ * Başlık (Güneş burcu), anahtar kelime chip'leri, çizgilerle ayrılmış 6 özellik bölümü
+ * (Figma'daki 3 + Buğra'nın istediği Yükselen, Aşk ve ilişki, Kariyer; aynı biçim).
  * Metinler index.html'deki burç profillerinden (SD) gelir.
  */
 export default function Kisilik() {
@@ -31,6 +32,14 @@ function Content({ chart }: { chart: Chart }) {
     { label: 'Güçlü yönler', tone: 'accent' as const, title: 'Seni benzersiz kılan', text: sd.str },
     { label: 'Büyüme alanların', tone: 'accent2' as const, title: 'Üzerinde çalışacakların', text: sd.ch },
     { label: 'Ay burcun', tone: 'muted' as const, title: 'İç dünyan', text: SD[moon].moon },
+    {
+      label: chart.timeKnown ? 'Yükselen' : 'Yükselen (tahmini)',
+      tone: 'muted' as const,
+      title: 'Dışarıdan nasıl görünürsün',
+      text: SD[asc].rising,
+    },
+    { label: 'Aşk ve ilişki', tone: 'accent' as const, title: 'Sevginin dili', text: sd.love },
+    { label: 'Kariyer', tone: 'accent2' as const, title: 'Hedeflerin ve yolun', text: sd.career },
   ];
 
   return (

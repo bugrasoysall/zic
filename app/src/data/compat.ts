@@ -5,7 +5,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Engine, { type Chart } from '../engine';
-import { CITIES, chartFromBirth, validDate, type BirthInfo } from './birth';
+import { chartFromBirth, normalizeBirth, type BirthInfo } from './birth';
 import { COMPAT_TEASERS, EL_COMPAT, ELEMENTS, MOD_COMPAT, MODALITIES, SYN_DESC } from './content';
 
 // ── Kişiler (yalnızca bu cihazda) ──
@@ -16,7 +16,8 @@ export async function loadPeople(): Promise<Person[]> {
   try {
     const raw = JSON.parse((await AsyncStorage.getItem(KEY)) || '[]');
     if (!Array.isArray(raw)) return [];
-    return raw.filter((p) => p && p.name && validDate(p.date) && /^\d{2}:\d{2}$/.test(p.time) && p.city in CITIES);
+    // Eski sitenin { name, dateV, timeV, city } biçimi de okunur (normalizeBirth)
+    return raw.map(normalizeBirth).filter((p): p is Person => !!p && !!p.name);
   } catch {
     return [];
   }

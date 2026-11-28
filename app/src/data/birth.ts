@@ -66,13 +66,27 @@ export async function saveBirth(b: BirthInfo) {
   await AsyncStorage.setItem(KEY, JSON.stringify({ ...b, engine: Engine.VERSION }));
 }
 
+/**
+ * Kayıttan BirthInfo üretir. Eski web sitesinin (index.html) biçimini de okur:
+ * { name, dateV, timeV, city } — site aynı adreste olduğu için tarayıcı kaydı ortak.
+ * Eski sitede saat boş bırakılabiliyordu; o durumda 12:00 (formdaki öneriyle aynı).
+ */
+export function normalizeBirth(v: unknown): BirthInfo | null {
+  if (!v || typeof v !== 'object') return null;
+  const o = v as Record<string, unknown>;
+  const date = String(o.date ?? o.dateV ?? '');
+  const rawTime = String(o.time ?? o.timeV ?? '');
+  const time = /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : '12:00';
+  const city = String(o.city ?? '');
+  if (!validDate(date) || !(city in CITIES)) return null;
+  return { name: String(o.name ?? ''), date, time, city: city as CityKey };
+}
+
 export async function loadBirth(): Promise<BirthInfo | null> {
   try {
     const raw = await AsyncStorage.getItem(KEY);
     if (!raw) return null;
-    const v = JSON.parse(raw);
-    if (!validDate(v.date) || !/^\d{2}:\d{2}$/.test(v.time) || !(v.city in CITIES)) return null;
-    return { name: String(v.name ?? ''), date: v.date, time: v.time, city: v.city };
+    return normalizeBirth(JSON.parse(raw));
   } catch {
     return null;
   }

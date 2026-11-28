@@ -22,7 +22,13 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Zodia",
+      "shortName": "Zodia",
+      "lang": "tr",
+      "themeColor": "#150A2B",
+      "backgroundColor": "#150A2B"
     },
     "plugins": [
       "expo-font",
@@ -38,6 +44,9 @@
       "@react-native-community/datetimepicker"
     ],
     "scheme": "zodia",
-    "backgroundColor": "#150A2B"
+    "backgroundColor": "#150A2B",
+    "experiments": {
+      "baseUrl": "/zodia"
+    }
   }
 }

@@ -1,6 +1,6 @@
 # Zodia — Proje Rehberi
 
-Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulaması (The Pattern'dan ilham). Şu an tek dosyalık bir PWA (`index.html`), GitHub Pages'te yayında. Hedef: Google Play ve App Store.
+Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulaması (The Pattern'dan ilham). Asıl kod Expo uygulaması (`app/`); web sürümü 28 Kasım 2026'dan beri https://bugrasoysall.github.io/zodia adresinde yayında (eski tek dosyalık `index.html` artık yayında değil, repoda yedek). Hedef: Google Play ve App Store.
 
 ## Proje sahibi hakkında
 - Buğra, kıdemli grafik tasarımcı; yazılım deneyimi yok. Teknik terimleri kısaca açıkla, adımları tek tek ver.
@@ -48,7 +48,8 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 
 **Reddedilenler:** Arctic Ink (siyah-beyaz + mavi), altın/siyah "Vogue", Cormorant Garamond, DM Sans, Sora.
 
-## Mevcut kod (index.html)
+## Eski site kodu (index.html, yayında değil)
+- 28 Kasım 2026'da yerini Expo web sürümü aldı; referans ve yedek olarak duruyor. Yeni özellik buraya eklenmez.
 - Mor Sis tasarımında (28 Kasım 2026'da Arctic Ink kaldırıldı; eski hali Git geçmişinde).
 - Ekranlar: `s-splash`, `s-welcome`, `s-input`, `s-loading`, `s-dash`; panelde 4 sekme `tab-harita`, `tab-kisilik`, `tab-uyum`, `tab-donguler`. Gezegenler, açılar ve gerçek çark Harita sekmesinin altında ("Tüm haritayı gör").
 - Hesaplar motordan gelir: `chartFromInputs()` adaptörü → `ZodiaEngine.computeChart()`. Çark `drawWheel()` (Placidus evleri; Yükselen solda). Harita üstündeki küçük çark B3'teki gibi dekoratiftir.
@@ -56,7 +57,9 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Claude API çağrısı kaldırıldı (anahtarsız ve güvensizdi). AI yorumları yol haritası 3. adımda Supabase Edge Function ile gelecek; o zamana kadar "Bugün" ve "Döngüler" metinleri motorun gerçek konumlarından şablonla üretiliyor.
 
 ## Expo uygulaması (`app/`, yol haritası 2. adım, 28 Kasım 2026'da başladı)
-- Expo SDK 58, TypeScript, Expo Router. Çalıştırma: `cd app && npx expo start`, iPhone'da Expo Go ile QR okut. Kontrol: `npx tsc --noEmit`, `npx expo lint`.
+- Expo SDK 58, TypeScript, Expo Router. Çalıştırma: `cd app && npx expo start`, iPhone'da Expo Go ile QR okut. Kontrol: `npx tsc --noEmit`, `npx expo lint`, `npm test`.
+- **Yayın (web):** `cd app && npm run yayinla` → `expo export --platform web` (app.json `experiments.baseUrl: "/zodia"`, `web.output: "single"`) + 404.html ve .nojekyll eklenir, `dist/` içeriği `gh-pages` dalına zorla gönderilir. GitHub Pages kaynağı `gh-pages` dalı (main değil). Önce main'i commit/push et.
+- Eski sitenin kayıtları (`zodia_chart`, `zodia_compat_profiles`; `dateV`/`timeV` biçimi) aynı adreste olduğu için `normalizeBirth` ile okunur.
 - Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik` 6 (Figma'daki gibi 4 chip + 3 özellik bölümü: Güçlü yönler, Büyüme alanların, Ay burcun; metinler SD). `uyum` 7 (Kişi ekle, kişi chip'leri, skor paneli 3 kategori: Duygusal bağ = Ay elementleri + Ay sinastrisi, İletişim = Merkür elementleri + taban, Tutku = Venüs–Mars elementleri + Venüs/Mars sinastrisi; hesap `app/src/data/compat.ts`, kişiler AsyncStorage `zodia_compat_profiles`; kişi ekleme formu ve "Kişiyi sil" Figma'da yok, Doğum bilgileri alanlarıyla kuruldu). `donguler` kuruldu (sarı blok = en güçlü etkin dönem, "Şu an etkin" sağda faz, "Sırada" sağda giriş ayı); satırlar ve sarı blok detay ekranını açar (`dongu/[id]`).
 - Veri `app/src/data/`: `time.ts` (seçici ↔ metin dönüşümü UTC çerçevesinde; saat dilimi yalnız motorda, test `npm test`), `transits.ts` (Döngüler metin eşlemesi), `birth.ts` (şehirler, AsyncStorage `zodia_chart`), `content.ts` (index.html'den aktarılan metin tabloları: SD, PLANET_INFO, MOON_DAY, ekler), `reading.ts` (açılar, Bugün metni, derece biçimi), `use-birth-chart.ts`.
 - Tema: `app/src/theme/tokens.ts` (color/radius/space) ve `typography.ts` (metin stilleri: `Display/Sign`, `Heading/L`...). Figma adlarıyla eşleşmesi henüz doğrulanmadı (yalnızca `color/bg` okundu); Figma sınırı açılınca `get_variable_defs` ile kontrol et. RN'de her ağırlık/italik ayrı font dosyası; `font.*` kullan.
