@@ -687,6 +687,9 @@ select.field-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 
 </div><!-- .app -->
 
+<!-- Hesap motoru: Astronomy Engine (MIT) + Zodia motoru (UI'dan bağımsız modül) -->
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="engine/zodia-engine.js"></script>
 <script>
 // ── FULLSCREEN HEIGHT FIX (iOS Safari) ──
 function fixHeight() {
@@ -852,10 +855,12 @@ function switchNav(el,tab){
           if(document.getElementById('f-date')) document.getElementById('f-date').value = d.dateV || '';
           if(document.getElementById('f-time') && d.timeV) document.getElementById('f-time').value = d.timeV;
           if(document.getElementById('f-city') && d.city) document.getElementById('f-city').value = d.city;
-          // userChart'ı restore et
-          userChart = {name:d.name, sl:d.sl, ml:d.ml, al:d.al, pl:d.pl, ss:d.ss, ms:d.ms, as:d.as};
+          // Kayıttaki tarih/saat/şehirden yeni motorla yeniden hesapla
+          // (eski sürümün hatalı kaydettiği konumlar böylece otomatik düzelir)
+          const r = chartFromInputs(d.dateV, d.timeV, d.city);
+          userChart = {name:d.name, sl:r.sl, ml:r.ml, al:r.al, pl:r.pl, ss:r.ss, ms:r.ms, as:r.as};
           // Dashboard'ı yükle
-          renderDashboard(d);
+          renderDashboard({...d, ...r});
           cur = 's-dash';
           document.getElementById('s-dash').classList.add('active');
           return;
@@ -909,15 +914,18 @@ const SD={
 const DAILY=['Bugün içsel sesine kulak ver — cevaplar dışarıda değil, içinde.','Enerji birikimi hissediyorsun. Eyleme geçmek için güçlü bir an.','Yavaşla ve etrafındaki güzelliği fark et. En büyük fırsatlar sessizlikte gizlidir.','Bir ilişkiyi derinleştirmek için güzel bir gün. Açılmaktan korkma.','Yaratıcılık tavan yapıyor. Aklındaki o projeye bugün başla.','Sınırlarını net çizmek gereken bir dönemden geçiyorsun.','Bir şeyleri bırakmak için uygun bir an.','Pratik kararlar için güçlü bir gün. Sezgine güven.'];
 
 // ── ASTRO MATH ──
-function toJD(yr,mo,dy,hr=12,mn=0){const a=Math.floor((14-mo)/12),y=yr+4800-a,m=mo+12*a-3;const jdn=dy+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;return jdn+(hr-12)/24+mn/1440;}
-function sunL(jd){const n=jd-2451545,L=((280.46+0.9856474*n)%360+360)%360,g=((357.528+0.9856003*n)%360+360)%360*Math.PI/180;return((L+1.915*Math.sin(g)+0.02*Math.sin(2*g))%360+360)%360;}
-function moonL(jd){const d=jd-2451545,L0=((218.316+13.176396*d)%360+360)%360,M=((134.963+13.064993*d)%360+360)%360*Math.PI/180,F=((93.272+13.22935*d)%360+360)%360*Math.PI/180;return((L0+6.289*Math.sin(M)-1.274*Math.sin(2*F-M)+0.658*Math.sin(2*F))%360+360)%360;}
-function ascL(jd,lat,lon){const T=(jd-2451545)/36525;let gst=280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T;gst=((gst%360)+360)%360;const lst=(gst+lon+360)%360,ob=(23.4393-0.013*T)*Math.PI/180,lr=lst*Math.PI/180,latr=lat*Math.PI/180;return((Math.atan2(Math.cos(lr),-(Math.sin(lr)*Math.cos(ob)+Math.tan(latr)*Math.sin(ob)))*180/Math.PI)%360+360)%360;}
-function mL(jd){return((252.251+4.09233*(jd-2451545))%360+360)%360;}
-function vL(jd){return((181.979+1.60213*(jd-2451545))%360+360)%360;}
-function maL(jd){return((355.433+0.52403*(jd-2451545))%360+360)%360;}
-function jL(jd){return((34.351+0.08309*(jd-2451545))%360+360)%360;}
-function sL(jd){return((50.077+0.03346*(jd-2451545))%360+360)%360;}
+// Tüm konum hesapları engine/zodia-engine.js içinde (jeosentrik, tarihe göre Türkiye saati, Placidus).
+// Bu adaptör, motor çıktısını arayüzün kullandığı eski alan adlarına çevirir.
+function chartFromInputs(dateV,timeV,city){
+  const[yr,mo,dy]=dateV.split('-').map(Number);
+  const[hr,mn]=timeV?timeV.split(':').map(Number):[12,0];
+  const{lat,lon}=CITIES[city]||CITIES.Istanbul;
+  const chart=ZodiaEngine.computeChart({year:yr,month:mo,day:dy,hour:hr,minute:mn,lat,lon,timeKnown:!!timeV});
+  const b=chart.bodies;
+  const sl=b.sun.lon,ml=b.moon.lon,al=chart.angles.asc.lon;
+  const pl={mercury:b.mercury.lon,venus:b.venus.lon,mars:b.mars.lon,jupiter:b.jupiter.lon,saturn:b.saturn.lon};
+  return{chart,sl,ml,al,pl,ss:sn(sl),ms:sn(ml),as:sn(al)};
+}
 function sn(l){return SIGNS[Math.floor(l/30)%12];}
 function dg(l){const d=l%30;return`${Math.floor(d)}°${String(Math.floor((d%1)*60)).padStart(2,'0')}'`;}
 function getAsp(a,b){let d=Math.abs(a-b)%360;if(d>180)d=360-d;if(d<8)return{t:'Kavuşum',s:'☌',c:'ac',score:8};if(Math.abs(d-60)<6)return{t:'Sextile',s:'✶',c:'as',score:6};if(Math.abs(d-90)<8)return{t:'Kare',s:'□',c:'asq',score:-4};if(Math.abs(d-120)<8)return{t:'Trine',s:'△',c:'at',score:8};if(Math.abs(d-180)<8)return{t:'Karşıtlık',s:'☍',c:'ao',score:-3};return null;}
@@ -959,13 +967,7 @@ function calculate(){
   const iv=setInterval(()=>{if(mi<msgs.length){msgEl.style.opacity=0;setTimeout(()=>{msgEl.textContent=msgs[mi++];msgEl.style.opacity=1;},280);}},650);
   setTimeout(()=>{
     clearInterval(iv);
-    const[yr,mo,dy]=dateV.split('-').map(Number);
-    const[hr,mn]=timeV?timeV.split(':').map(Number):[12,0];
-    const{lat,lon}=CITIES[city]||CITIES.Istanbul;
-    const jd=toJD(yr,mo,dy,hr-3,mn);
-    const sl=sunL(jd),ml=moonL(jd),al=ascL(jd,lat,lon);
-    const pl={mercury:mL(jd),venus:vL(jd),mars:maL(jd),jupiter:jL(jd),saturn:sL(jd)};
-    const ss=sn(sl),ms=sn(ml),as=sn(al),sd=SD[ss];
+    const{chart,sl,ml,al,pl,ss,ms,as}=chartFromInputs(dateV,timeV,city);
     // Store for compatibility + save to localStorage
     userChart={name,sl,ml,al,pl,ss,ms,as};
     try {
@@ -973,10 +975,10 @@ function calculate(){
         name, dateV, timeV, city,
         sl, ml, al,
         pl: {mercury:pl.mercury, venus:pl.venus, mars:pl.mars, jupiter:pl.jupiter, saturn:pl.saturn},
-        ss, ms, as
+        ss, ms, as, engine: ZodiaEngine.VERSION
       }));
     } catch(e) {}
-    renderDashboard({name,sl,ml,al,pl,ss,ms,as,dateV,timeV,city});
+    renderDashboard({name,sl,ml,al,pl,ss,ms,as,dateV,timeV,city,chart});
     goTo('s-dash');
   },3000);
 }
@@ -984,6 +986,8 @@ function calculate(){
 // ── RENDER DASHBOARD (kayıtlı veri veya yeni hesap) ──
 function renderDashboard(d){
   const {name,sl,ml,al,pl,ss,ms,as} = d;
+  const chart = d.chart || chartFromInputs(d.dateV, d.timeV, d.city).chart;
+  const B = chart.bodies;
   const sd = SD[ss] || SD['Koç'];
   const el={Ateş:0,Toprak:0,Hava:0,Su:0};
   [ss,ms,as,...Object.values(pl).map(sn)].forEach(s=>{if(SD[s])el[SD[s].el]++;});
@@ -1023,14 +1027,9 @@ function renderDashboard(d){
   };
 
   const pRows=[
-    {s:'☉',n:'Güneş',sgn:ss,lon:sl,h:'5. Ev'},
-    {s:'☽',n:'Ay',sgn:ms,lon:ml,h:'4. Ev'},
-    {s:'☿',n:'Merkür',sgn:sn(pl.mercury),lon:pl.mercury,h:'3. Ev',rx:true},
-    {s:'♀',n:'Venüs',sgn:sn(pl.venus),lon:pl.venus,h:'12. Ev'},
-    {s:'♂',n:'Mars',sgn:sn(pl.mars),lon:pl.mars,h:'2. Ev'},
-    {s:'♃',n:'Jüpiter',sgn:sn(pl.jupiter),lon:pl.jupiter,h:'8. Ev',acc:true},
-    {s:'♄',n:'Satürn',sgn:sn(pl.saturn),lon:pl.saturn,h:'9. Ev',rx:true}
-  ];
+    {s:'☉',k:'sun'},{s:'☽',k:'moon'},{s:'☿',k:'mercury'},{s:'♀',k:'venus'},
+    {s:'♂',k:'mars'},{s:'♃',k:'jupiter',acc:true},{s:'♄',k:'saturn'}
+  ].map(r=>{const b=B[r.k];return{...r,n:b.name,sgn:b.sign,lon:b.lon,h:b.house+'. Ev',rx:b.retrograde};});
 
   document.getElementById('planet-list').innerHTML=pRows.map((p,i)=>{
     const info=PLANET_INFO[p.s];
@@ -1066,19 +1065,30 @@ function renderDashboard(d){
     return`<div class="asp-row"><div class="asp-ico ${r.c}">${r.s}</div><div class="asp-info"><div class="asp-pl">${aNames[a]} — ${aNames[b]}</div><div class="asp-tp">${r.t}</div></div><div class="asp-orb">${o}°</div></div>`;
   }).join('');
 
-  // Döngüler — Mart 2026 bazlı gerçek tarihler
+  // Döngüler — bugünün tarihine göre motor tarafından hesaplanır
+  const now=new Date(), C=ZodiaEngine.currentCycles(now), cusps=chart.houses.cusps;
+  const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  const fm=dt=>dt?AY[dt.getMonth()]+' '+dt.getFullYear():'—';
+  const evi=lon=>ZodiaEngine.houseOf(lon,cusps);
+  const pct=p=>p==null?null:Math.max(2,Math.min(98,Math.round(p*100)));
+  const sunNow=C.sun.sign, mySeason=sunNow===ss;
+  const mySeasonStart=mySeason?C.sun.start:ZodiaEngine.nextSunIngress(SIGNS.indexOf(ss),now);
   const cyc=[
-    {t:'Satürn Geçişi',p:'Balık → Koç',act:true,
-     d:`Satürn Mart 2026'da Koç burcuna geçiyor — yeni bir 30 yıllık dönem başlıyor. Eski kimliğini bırakma ve yeniden inşa etme zamanı. Bu geçiş ${as} yükselenliler için özellikle derin hissettiriyor.`,
-     hint:'Satürn dönüşünün sana özel etkisini görmek için →',pr:92,s:'Mar 2026',e:'Mar 2028'},
-    {t:`${ss} Mevsimi`,p:`Güneş ${ss}'de · Yıllık doruk`,act:true,
-     d:`Güneş kendi burcundan geçiyor — yıl içinde kendine en yakın hissettiğin dönem. Enerji yüksek, niyet güçlü. Bu haftaları boşa harcama.`,
-     hint:'Mevsim boyunca günlük enerji takibi için →',pr:60,s:'Şub 2026',e:'Mar 2026'},
-    {t:'Jüpiter Yengeç\'te',p:'Haz 2025 – Haz 2026',act:false,
-     d:`Jüpiter Yengeç burcunda ev, aile ve duygusal güvenlik temalarını büyütüyor. Su burçları için olağanüstü fırsatlar; diğerleri için de iç dünya büyümesi.`,
+    {t:'Satürn Geçişi',p:`${C.saturn.previousSign} → ${C.saturn.sign}${C.saturn.retrograde?' · Rx':''}`,act:true,
+     d:`Satürn ${fm(C.saturn.start)} itibarıyla ${C.saturn.sign} burcunda ve ${fm(C.saturn.end)} tarihine kadar kalacak. Senin haritanda ${evi(C.saturn.lon)}. evinden geçiyor — bu alanda sorumluluk, sınır ve yeniden yapılanma temaları öne çıkıyor.`,
+     hint:'Satürn geçişinin sana özel etkisini görmek için →',pr:pct(C.saturn.progress),s:fm(C.saturn.start),e:fm(C.saturn.end)},
+    mySeason
+      ?{t:`${ss} Mevsimi`,p:`Güneş ${ss} burcunda · Yıllık doruk`,act:true,
+        d:`Güneş kendi burcundan geçiyor — yıl içinde kendine en yakın hissettiğin dönem. Enerji yüksek, niyet güçlü. Bu haftaları boşa harcama.`,
+        hint:'Mevsim boyunca günlük enerji takibi için →',pr:pct(C.sun.progress),s:fm(C.sun.start),e:fm(C.sun.end)}
+      :{t:`${sunNow} Mevsimi`,p:`Güneş ${sunNow} burcunda · ${fm(C.sun.end)} sonuna kadar`,act:true,
+        d:`Güneş şu an ${sunNow} burcunda ve senin haritanda ${evi(C.sun.lon)}. evini aydınlatıyor. Kendi mevsimin (${ss}) ${mySeasonStart?mySeasonStart.getDate()+' '+fm(mySeasonStart):'—'} tarihinde başlıyor.`,
+        hint:'Mevsim boyunca günlük enerji takibi için →',pr:pct(C.sun.progress),s:fm(C.sun.start),e:fm(C.sun.end)},
+    {t:`Jüpiter ${C.jupiter.sign} burcunda`,p:`${fm(C.jupiter.start)} – ${fm(C.jupiter.end)}${C.jupiter.retrograde?' · Rx':''}`,act:false,
+     d:`Jüpiter ${C.jupiter.sign} burcunda büyüme ve fırsat temalarını genişletiyor. Senin haritanda ${evi(C.jupiter.lon)}. evinden geçiyor — bu dönemde en kolay büyüdüğün alan burası.`,
      hint:'Jüpiter\'in sana özel fırsatlarını keşfet →'},
-    {t:'Kuzey Düğümü Balık\'ta',p:'Oca 2025 – Tem 2026',act:false,
-     d:`Kuzey Düğüm Balık'ta — kolektif olarak şifa, sezgi ve bağlantı temalarına doğru evriliyoruz. Akrep ve Yengeç yükselenler için özellikle anlamlı.`,
+    {t:`Kuzey Düğüm ${C.northNode.sign} burcunda`,p:`${fm(C.northNode.start)} – ${fm(C.northNode.end)}`,act:false,
+     d:`Kuzey Düğüm ${C.northNode.sign} burcunda — kolektif olarak ${C.northNode.sign} temalarına doğru evriliyoruz. Senin haritanda ${evi(C.northNode.lon)}. evini vurguluyor.`,
      hint:'Düğüm geçişinin senin haritanda ne anlama geldiğini gör →'}
   ];
   document.getElementById('cycles-section').innerHTML=cyc.map(c=>`
@@ -1205,13 +1215,8 @@ function calcCompat(){
   const bName=document.getElementById('b-name').value.trim()||'Diğer Kişi';
   const bTimeV=document.getElementById('b-time').value;
   const bCity=document.getElementById('b-city').value;
-  const[yr,mo,dy]=bDateV.split('-').map(Number);
-  const[hr,mn]=bTimeV?bTimeV.split(':').map(Number):[12,0];
-  const{lat,lon}=CITIES[bCity]||CITIES.Istanbul;
-  const jd=toJD(yr,mo,dy,hr-3,mn);
-  const bsl=sunL(jd),bml=moonL(jd),bal=ascL(jd,lat,lon);
-  const bpl={mercury:mL(jd),venus:vL(jd),mars:maL(jd),jupiter:jL(jd),saturn:sL(jd)};
-  const bss=sn(bsl),bms=sn(bml),bas=sn(bal);
+  const B=chartFromInputs(bDateV,bTimeV,bCity);
+  const bsl=B.sl,bml=B.ml,bal=B.al,bpl=B.pl,bss=B.ss,bms=B.ms,bas=B.as;
   compatChartB = {name:bName, ss:bss, ms:bms, as:bas};
 
   // Profili kaydet
