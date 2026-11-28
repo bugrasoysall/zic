@@ -387,6 +387,150 @@
     return found.filter(function (f) { var k = f.transit + f.natal + f.aspect; if (seen[k]) return false; seen[k] = 1; return true; });
   }
 
+  // ── TRANSİT DÖNEMLERİ (Döngüler ekranı) ────────────────────────────────
+  /*
+   * Kurallar (Buğra'nın onayı, 28.11.2026):
+   *  - Transit gezegenler: Jüpiter, Satürn, Uranüs, Neptün, Plüton, Mars
+   *  - Doğum noktaları: Güneş, Ay, Yükselen, MC, Merkür, Venüs, Mars (Yükselen/MC yalnız saat biliniyorsa)
+   *  - Açı grupları (content/transits.tr.json "gruplar"): kavusum 0°; zorlayici 90°, 180°; destekleyici 60°, 120°
+   *  - Orblar "dengeli": yavaş gezegenler kavuşum 3°, zorlayıcı 2°, destekleyici 1,5°; Mars hepsi 1°
+   *  - Ufuk 18 ay. Geri hareketle aynı açıya tekrar girmek tek dönem sayılır.
+   *  - Faz: zirve = tam açıya orb/3'ten yakın olunan süre + ilk ile son tam açı arası.
+   *    Zirveden önce "yaklasiyor", zirvede "zirvede", sonra "cozuluyor".
+   *  - Güç puanı = 100 × gezegen × grup × nokta ağırlığı × yakınlık.
+   *    Etkin dönem: yakınlık 0,6–1,0 (bugünkü orb daraldıkça artar). Gelecek: 0,25–0,6 (yaklaştıkça artar).
+   */
+  var TRANSIT_RULES = {
+    planets: ['jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'mars'],
+    points: ['sun', 'moon', 'asc', 'mc', 'mercury', 'venus', 'mars'],
+    groups: { kavusum: [0], zorlayici: [90, 180], destekleyici: [60, 120] },
+    orbs: { slow: { kavusum: 3, zorlayici: 2, destekleyici: 1.5 }, mars: { kavusum: 1, zorlayici: 1, destekleyici: 1 } },
+    horizonMonths: 18,
+    weights: {
+      planet: { pluto: 1, neptune: 0.9, uranus: 0.9, saturn: 0.85, jupiter: 0.7, mars: 0.45 },
+      group: { kavusum: 1, zorlayici: 0.85, destekleyici: 0.7 },
+      point: { sun: 1, moon: 1, asc: 1, mc: 0.9, mercury: 0.7, venus: 0.7, mars: 0.7 }
+    },
+    // örnekleme adımı (gün), geriye bakış (gün), aynı açının iki girişini birleştirme sınırı (gün)
+    scan: {
+      mars: { step: 1, back: 250, merge: 200 }, jupiter: { step: 2, back: 500, merge: 400 }, saturn: { step: 3, back: 900, merge: 400 },
+      uranus: { step: 5, back: 1500, merge: 400 }, neptune: { step: 5, back: 1500, merge: 400 }, pluto: { step: 5, back: 1500, merge: 400 }
+    }
+  };
+  var ASPECT_KEY_BY_ANGLE = { 0: 'conjunction', 60: 'sextile', 90: 'square', 120: 'trine', 180: 'opposition' };
+  var DAY = 864e5;
+
+  /** f(t) işaret değiştirdiği ana ikiye bölmeyle in (≈1 dk hassasiyet). */
+  function bisect(f, t0, t1) {
+    var f0 = f(t0);
+    for (var i = 0; i < 40 && t1 - t0 > 60000; i++) {
+      var m = (t0 + t1) / 2, fm = f(m);
+      if ((fm <= 0) === (f0 <= 0)) { t0 = m; f0 = fm; } else t1 = m;
+    }
+    return (t0 + t1) / 2;
+  }
+
+  /**
+   * Doğum haritası için transit dönemleri (18 ay). Her dönem:
+   * { planet, point, group, aspect, angle, orb, start, end, exacts[], peakStart, peakEnd,
+   *   entersAt (sıradaki dönem için orba giriş anı), status: 'active'|'upcoming', phase: 'yaklasiyor'|'zirvede'|'cozuluyor', orbNow, progress, score, startEstimated, endEstimated }
+   */
+  function transitPeriods(chart, date, opts) {
+    date = date || new Date(); opts = opts || {};
+    var R = TRANSIT_RULES, now = date.getTime();
+    var horizon = now + (opts.horizonMonths || R.horizonMonths) * 30.4375 * DAY;
+    var pts = {};
+    natalPoints(chart).forEach(function (p) { pts[p.key] = p.lon; });
+    var out = [];
+
+    R.planets.forEach(function (pk) {
+      var sc = R.scan[pk], t0 = now - sc.back * DAY, t1 = horizon + 365 * DAY;
+      var lonAt = function (t) { return longitude(pk, new Date(t)); };
+      var ts = [], lons = [];
+      for (var t = t0; t <= t1; t += sc.step * DAY) { ts.push(t); lons.push(lonAt(t)); }
+
+      R.points.forEach(function (ptKey) {
+        if (pts[ptKey] == null) return;
+        Object.keys(R.groups).forEach(function (grp) {
+          var orb = (pk === 'mars' ? R.orbs.mars : R.orbs.slow)[grp];
+          R.groups[grp].forEach(function (angle) {
+            // Her açı için hedef boylam(lar): 0° ve 180° tek, diğerleri iki yönlü (+/-)
+            var targets = angle === 0 || angle === 180 ? [norm360(pts[ptKey] + angle)] : [norm360(pts[ptKey] + angle), norm360(pts[ptKey] - angle)];
+            targets.forEach(function (target) {
+              var dist = function (t) { return signedDiff(lonAt(t), target); };
+              var ds = lons.map(function (l) { return signedDiff(l, target); });
+              // 1) Orb içinde kalınan aralıklar
+              var runs = [], cur = null;
+              for (var i = 0; i < ts.length; i++) {
+                var inOrb = Math.abs(ds[i]) <= orb;
+                if (inOrb && !cur) {
+                  var s = i === 0 ? ts[0] : bisect(function (x) { return Math.abs(dist(x)) - orb; }, ts[i - 1], ts[i]);
+                  cur = { start: s, startEstimated: i === 0, i0: i };
+                } else if (!inOrb && cur) {
+                  cur.end = bisect(function (x) { return Math.abs(dist(x)) - orb; }, ts[i - 1], ts[i]); cur.i1 = i - 1; runs.push(cur); cur = null;
+                }
+              }
+              if (cur) { cur.end = ts[ts.length - 1]; cur.endEstimated = true; cur.i1 = ts.length - 1; runs.push(cur); }
+              // 2) Geri hareketle tekrar girişleri tek döneme birleştir
+              var merged = [];
+              runs.forEach(function (r) {
+                var last = merged[merged.length - 1];
+                if (last && r.start - last.end < sc.merge * DAY) { last.end = r.end; last.i1 = r.i1; last.endEstimated = r.endEstimated; last.passes++; }
+                else merged.push({ start: r.start, end: r.end, i0: r.i0, i1: r.i1, startEstimated: r.startEstimated, endEstimated: r.endEstimated, passes: 1 });
+              });
+              merged.forEach(function (m) {
+                if (m.end < now || m.start > horizon) return;
+                // 3) Tam açı anları ve zirve penceresi
+                var exacts = [], peakS = null, peakE = null, best = Infinity, bestT = m.start;
+                for (var j = Math.max(1, m.i0); j <= m.i1 + 1 && j < ts.length; j++) {
+                  var a = ds[j - 1], b = ds[j];
+                  if (Math.abs(a) < orb + 2 && Math.abs(b) < orb + 2 && (a === 0 || (a < 0) !== (b < 0))) exacts.push(bisect(dist, ts[j - 1], ts[j]));
+                }
+                for (var k = m.i0; k <= m.i1 && k < ts.length; k++) {
+                  var ad = Math.abs(ds[k]);
+                  if (ad <= orb / 3) { if (peakS == null) peakS = ts[k]; peakE = ts[k]; }
+                  if (ad < best) { best = ad; bestT = ts[k]; }
+                }
+                if (exacts.length) {
+                  peakS = Math.min(peakS == null ? exacts[0] : peakS, exacts[0]);
+                  peakE = Math.max(peakE == null ? exacts[exacts.length - 1] : peakE, exacts[exacts.length - 1]);
+                }
+                if (peakS == null) { peakS = bestT; peakE = bestT; } // tam açıya hiç yaklaşmadan dönen durumlar
+                // Etkin: şu an orb içinde, ya da ilk tam açıdan sonra (geri hareket boşluğu dahil, dönem sürüyor).
+                // Orba bir kez girip tam açıya ulaşmadan geri çıkmışsa henüz "sırada": tarih = bir sonraki giriş.
+                var orbAtNow = m.start <= now ? Math.abs(dist(now)) : null;
+                var active = m.start <= now && (orbAtNow <= orb || (exacts.length > 0 && exacts[0] <= now));
+                var entersAt = m.start;
+                if (!active && m.start <= now) {
+                  for (var q = m.i0; q <= m.i1 && q < ts.length; q++) {
+                    if (ts[q] > now && Math.abs(ds[q]) <= orb) { entersAt = bisect(function (x) { return Math.abs(dist(x)) - orb; }, ts[q - 1], ts[q]); break; }
+                  }
+                }
+                var phase = !active || now < peakS ? 'yaklasiyor' : now <= peakE ? 'zirvede' : 'cozuluyor';
+                var orbNow = active ? orbAtNow : null;
+                var W = R.weights, base = 100 * W.planet[pk] * W.group[grp] * W.point[ptKey];
+                var prox = active ? 0.6 + 0.4 * (1 - Math.min(1, orbNow / orb))
+                  : 0.25 + 0.35 * (1 - Math.min(1, Math.max(0, entersAt - now) / (horizon - now)));
+                out.push({
+                  planet: pk, planetName: BODY_NAMES_TR[pk], point: ptKey, group: grp,
+                  aspect: ASPECT_KEY_BY_ANGLE[angle], angle: angle, orb: orb,
+                  start: new Date(m.start), end: new Date(m.end), entersAt: new Date(entersAt), startEstimated: !!m.startEstimated, endEstimated: !!m.endEstimated,
+                  passes: m.passes, exacts: exacts.map(function (x) { return new Date(x); }),
+                  peakStart: new Date(peakS), peakEnd: new Date(peakE),
+                  status: active ? 'active' : 'upcoming', phase: phase, orbNow: orbNow,
+                  progress: active ? Math.min(1, (now - m.start) / Math.max(1, m.end - m.start)) : 0,
+                  score: Math.round(base * prox * 10) / 10
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+    out.sort(function (x, y) { return y.score - x.score || x.start - y.start; });
+    return out;
+  }
+
   /** Bir gezegenin bir sonraki retro dönemi (başlangıç ve bitiş). Şu an retrodaysa mevcut dönem. */
   function nextRetrograde(key, date) {
     date = date || new Date();
@@ -443,6 +587,8 @@
     aspectBetween: aspectBetween,
     activeTransits: activeTransits,
     upcomingTransits: upcomingTransits,
+    TRANSIT_RULES: TRANSIT_RULES,
+    transitPeriods: transitPeriods,
     nextRetrograde: nextRetrograde,
     nextMoonPhase: nextMoonPhase,
     currentCycles: currentCycles,

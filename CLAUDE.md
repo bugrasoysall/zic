@@ -44,7 +44,7 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Paket: `~/Desktop/Claude/App Developer/Zodia/zodia-ikon-paketi/` (kaynak SVG'ler, ios, android, web, expo klasörleri; açıklama `BENIOKU.md`).
 - Expo'ya bağlandı (`app/assets/`, `app/app.json`): `icon.png`, iOS karanlık mod `icon-dark.png` (paketteki `AppIcon-1024-koyu.png`), Android uyarlanabilir ikon `adaptive-icon.png` + zemin `#E6FF2B` + tek renk `monochrome-icon.png`, açılış görseli `splash-icon.png` zemin `#150A2B`, web `favicon.png`.
 - Mağaza ikonları köşesi yuvarlatılmadan ve saydamlık olmadan verilir; köşeleri iOS ve Android keser.
-- Uygulama içindeki logo (Açılış ve Karşılama ekranlarındaki `Logo` bileşeni) hâlâ eski "Z + Orbital" çizimi; yeni işarete geçip geçmeyeceği Buğra'nın kararı.
+- Uygulama ve site içindeki logo (Açılış ve Karşılama; Expo `Logo` bileşeni ve index.html) 28 Kasım 2026'da Buğra'nın onayıyla bu işarete geçti: `kaynak/zodia-isaret-koyu-zemin-icin.svg` birebir. Eski "Z + Orbital" kullanılmıyor. Sitenin favicon/ana ekran ikonu (paketteki `web/`) henüz bağlı değil.
 
 **Reddedilenler:** Arctic Ink (siyah-beyaz + mavi), altın/siyah "Vogue", Cormorant Garamond, DM Sans, Sora.
 
@@ -57,8 +57,8 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 
 ## Expo uygulaması (`app/`, yol haritası 2. adım, 28 Kasım 2026'da başladı)
 - Expo SDK 58, TypeScript, Expo Router. Çalıştırma: `cd app && npx expo start`, iPhone'da Expo Go ile QR okut. Kontrol: `npx tsc --noEmit`, `npx expo lint`.
-- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik`, `uyum`, `donguler` şimdilik "sıradaki adımda" yer tutucusu.
-- Veri `app/src/data/`: `birth.ts` (şehirler, AsyncStorage `zodia_chart`), `content.ts` (index.html'den aktarılan metin tabloları: SD, PLANET_INFO, MOON_DAY, ekler), `reading.ts` (açılar, Bugün metni, derece biçimi), `use-birth-chart.ts`.
+- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik`, `uyum` şimdilik "sıradaki adımda" yer tutucusu. `donguler` kuruldu (sarı blok = en güçlü etkin dönem, "Şu an etkin" sağda faz, "Sırada" sağda giriş ayı); satır detay ekranı tasarlanmadı, Buğra'ya sorulacak.
+- Veri `app/src/data/`: `time.ts` (seçici ↔ metin dönüşümü UTC çerçevesinde; saat dilimi yalnız motorda, test `npm test`), `transits.ts` (Döngüler metin eşlemesi), `birth.ts` (şehirler, AsyncStorage `zodia_chart`), `content.ts` (index.html'den aktarılan metin tabloları: SD, PLANET_INFO, MOON_DAY, ekler), `reading.ts` (açılar, Bugün metni, derece biçimi), `use-birth-chart.ts`.
 - Tema: `app/src/theme/tokens.ts` (color/radius/space) ve `typography.ts` (metin stilleri: `Display/Sign`, `Heading/L`...). Figma adlarıyla eşleşmesi henüz doğrulanmadı (yalnızca `color/bg` okundu); Figma sınırı açılınca `get_variable_defs` ile kontrol et. RN'de her ağırlık/italik ayrı font dosyası; `font.*` kullan.
 - Bileşenler `app/src/components/`: Button (Primary/Secondary/OnAccent), Chip, NavItem, NavBar, InputField, SignCell; ayrıca Logo, StarField, AppText, BackButton, Sheet (alttan panel, Figma'da yok), DateTimeField, CityField, OrbitLoader, DecoWheel/ChartWheel.
 - Motor kopyalanmadı: `app/src/engine/index.ts` kökteki `engine/zodia-engine.js`'i `require` eder (index.html ile tek kopya). `metro.config.js` bu yüzden `engine/` ve `vendor/` klasörlerini izler.
@@ -67,7 +67,8 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 ## Hesap motoru (Kasım 2026'da yazıldı)
 - `engine/zodia-engine.js` (Astronomy Engine üzerine; `vendor/` içinde). Test: `node engine/test/verify.js`.
 - Aşağıdaki 1–5 numaralı hatalar bu motorla giderildi; çark geometrisi hatası da Mor Sis geçişinde düzeltildi.
-- Kişisel transitler: `activeTransits`, `upcomingTransits`, `nextRetrograde`, `nextMoonPhase` (Döngüler sekmesi).
+- Kişisel transitler: `transitPeriods(chart, date)` Expo Döngüler sekmesinin kaynağı (28.11.2026). Kurallar motorda `TRANSIT_RULES`: transit Jüpiter, Satürn, Uranüs, Neptün, Plüton, Mars; noktalar Güneş, Ay, Yükselen, MC, Merkür, Venüs, Mars; gruplar kavuşum 0°, zorlayıcı 90/180°, destekleyici 60/120°; orblar Buğra'nın seçtiği "dengeli" set (yavaş: 3/2/1,5°, Mars 1°); 18 ay ufuk; geri hareketle aynı açı tek dönem; faz yaklasiyor/zirvede/cozuluyor (zirve = orb/3 içi + ilk–son tam açı arası); güç puanı = gezegen × grup × nokta ağırlığı × yakınlık. Etkin = şu an orb içinde ya da ilk tam açı geçmiş. Test: `node engine/test/verify-transits.js` (JPL Horizons ile; `--fetch` referansı yeniler). Eski `activeTransits`/`upcomingTransits` yalnız index.html'de.
+- Transit metinleri: `content/transits.tr.json` (126 metin, Buğra onaylı, astrolog kontrolü bekliyor). DEĞİŞTİRME. Anahtar `gezegen.grup.nokta` (neptun, pluton, gunes, ay, yukselen, merkur…); eşleme `app/src/data/transits.ts`. JSON'da orb yok; orblar motorda.
 
 ## Bilinen kritik hatalar (öncelik sırasıyla; motorla giderildi)
 1. **Gezegenler heliosentrik hesaplanıyor.** Merkür–Satürn için ortalama heliosentrik boylam kullanılıyor; astroloji jeosentrik konum ister. Test: 1968–2023 arası tarihlerin ~%85'inde Merkür, ~%74'ünde Venüs Güneş'ten imkânsız uzaklıkta çıkıyor.

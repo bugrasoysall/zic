@@ -1,0 +1,1933 @@
+{
+  "versiyon": 1,
+  "dil": "tr",
+  "durum": "taslak — Buğra onayladı (28.11.2026), astrolog kontrolü bekliyor",
+  "gezegenler": {
+    "jupiter": {
+      "ad": "Jüpiter",
+      "anlam": "Jüpiter büyüme, fırsat ve anlam arayışının gezegenidir. Dokunduğu alanı genişletir; cesaret ve iyimserlik getirir. Etkisi birkaç hafta ile birkaç ay arasında hissedilir, geri hareketle bir yıla yaklaşabilir. Tek riski her şeyin fazlasıdır."
+    },
+    "saturn": {
+      "ad": "Satürn",
+      "anlam": "Satürn yapı, sorumluluk ve olgunlaşma gezegenidir. Yavaş ilerler; etkisi genellikle birkaç ay hissedilir, geri hareket dönemlerinde bir yıla yayılabilir. Getirdiği şey çoğu zaman kolay değildir ama kalıcıdır."
+    },
+    "uranus": {
+      "ad": "Uranüs",
+      "anlam": "Uranüs değişim, özgürlük ve uyanış gezegenidir. Beklenmedik gelişmelerle sıkışmış kalıpları kırar ve yeniliğe yer açar. Çok yavaş ilerlediği için etkisi bir ile iki yıl arasına yayılabilir; ani dönüşler ve özgürleşme hissi tipiktir."
+    },
+    "neptun": {
+      "ad": "Neptün",
+      "anlam": "Neptün sezgi, hayal gücü, şefkat ve maneviyat gezegenidir. Sınırları yumuşatır; ilham ve anlam getirirken netliği bulanıklaştırabilir. Çok yavaş ilerlediği için etkisi bir ile iki yıl arasına yayılır; sis gibi yavaş gelir, yavaş kalkar."
+    },
+    "pluton": {
+      "ad": "Plüton",
+      "anlam": "Plüton dönüşüm, güç ve yeniden doğuş gezegenidir. Dokunduğu alanı derinden değiştirir; eskiyi bitirip yeniye yer açar. Gezegenlerin en yavaşıdır, etkisi iki yılı aşabilir. Getirdiği değişim zorlayıcı olabilir ama köklü ve kalıcıdır."
+    },
+    "mars": {
+      "ad": "Mars",
+      "anlam": "Mars enerji, cesaret ve eylem gezegenidir. Dokunduğu alana hız, motivasyon ve bazen gerginlik getirir. Hızlı ilerlediği için etkisi genellikle birkaç gün ile birkaç hafta sürer; geri hareket ettiği yıllarda iki aya kadar uzayabilir."
+    }
+  },
+  "gruplar": {
+    "kavusum": "Gezegen, doğum haritandaki noktanın tam üstünden geçer. Etkinin en yoğun ve en kişisel olduğu açıdır.",
+    "zorlayici": "Kare ve karşıtlık: sürtünme ve gerilim yaratır; seni harekete geçirir, ertelediğin konularla yüzleştirir.",
+    "destekleyici": "Üçgen ve altmışlık: akış ve fırsat getirir; çaba gösterdiğinde işler daha kolay yerine oturur."
+  },
+  "fazlar": {
+    "yaklasiyor": "Etki yeni yeni hissediliyor; konular gündeme gelmeye başlıyor.",
+    "zirvede": "Etki en yoğun hâlinde; dönemin ana teması şimdi en net.",
+    "cozuluyor": "Etki azalıyor; bu dönemden öğrendiklerini yerleştirme zamanı."
+  },
+  "transitler": {
+    "saturn.kavusum.gunes": {
+      "baslik": "Yeniden yapılanma",
+      "tema": "Kim olduğunu ve zamanını neye ayırdığını ciddi biçimde gözden geçirdiğin bir dönem.",
+      "nasilHissettirebilir": "Sorumlulukların ağırlaşmış, enerjin her zamankinden düşük gibi gelebilir. Bu bir tükeniş değil, bir ayıklama: neyin gerçekten sana ait olduğunu görmeye başlarsın. Emek verdiğin şeyler kalıcı bir zemine oturur.",
+      "neIcinUygun": [
+        "Uzun vadeli bir hedefi netleştirmek",
+        "Sorumluluk alacağın bir rolü üstlenmek",
+        "Düzenli bir rutin kurmak"
+      ],
+      "nelereDikkat": [
+        "Kendini aşırı yüklemek",
+        "Yavaş ilerlemeyi başarısızlık sanmak"
+      ],
+      "kendineSor": "Hayatımda gerçekten taşımak istediğim yük hangisi?"
+    },
+    "saturn.zorlayici.gunes": {
+      "baslik": "Sınırlarla karşılaşma",
+      "tema": "Hedeflerinle şartlar arasında sürtünme hissedebileceğin, kararlılığının sınandığı bir dönem.",
+      "nasilHissettirebilir": "Bazı kapılar beklediğinden yavaş açılabilir; kurallarla ve otorite figürleriyle daha çok karşılaşabilirsin. Bu direnç, planının zayıf noktalarını gösterir. Sabırla ilerlediğinde bu dönemden daha sağlam çıkarsın.",
+      "neIcinUygun": [
+        "Planlarını gerçekçi bir takvime oturtmak",
+        "Ertelediğin bir işi bitirmek",
+        "Yardım istemeyi öğrenmek"
+      ],
+      "nelereDikkat": [
+        "Her engeli kişisel algılamak",
+        "Her şeyi tek başına çözmeye çalışmak"
+      ],
+      "kendineSor": "Bu engel bana hangi eksikliği gösteriyor?"
+    },
+    "saturn.destekleyici.gunes": {
+      "baslik": "Sağlam adımlar",
+      "tema": "Emeğinin karşılığını görmeye başlayabileceğin, istikrarlı ve verimli bir dönem.",
+      "nasilHissettirebilir": "Disiplin bu dönem sana daha doğal gelebilir. Uzun süredir üzerinde çalıştığın bir şey somut bir sonuca yaklaşabilir. Çevrendeki deneyimli insanlardan destek görmen de kolaylaşır.",
+      "neIcinUygun": [
+        "Uzun vadeli bir plan yapmak",
+        "Bir beceride ustalaşmaya odaklanmak",
+        "Sorumluluk gerektiren bir rol için öne çıkmak"
+      ],
+      "nelereDikkat": [
+        "Rahatlayıp ritmi bırakmak",
+        "Fırsatı kaçıracak kadar temkinli olmak"
+      ],
+      "kendineSor": "Şu an hangi emeğimin karşılığını büyütebilirim?"
+    },
+    "saturn.kavusum.ay": {
+      "baslik": "Duygusal olgunlaşma",
+      "tema": "Duygularını daha ciddiye aldığın, iç dünyanda düzen kurmak istediğin bir dönem.",
+      "nasilHissettirebilir": "Kendini biraz yalnız ya da duygusal olarak yüklü hissedebilirsin. Aile, ev ve güven ihtiyacı öne çıkabilir. Bu dönem, kendine nasıl bakım verdiğini yeniden düzenleme fırsatıdır.",
+      "neIcinUygun": [
+        "Ev ya da yaşam düzenini toparlamak",
+        "Duygusal sınırlarını netleştirmek",
+        "Kendine düzenli bakım rutinleri kurmak"
+      ],
+      "nelereDikkat": [
+        "Duygularını bastırıp içine atmak",
+        "Kendini fazla yalnızlaştırmak"
+      ],
+      "kendineSor": "Kendimi güvende hissetmek için gerçekten neye ihtiyacım var?"
+    },
+    "saturn.zorlayici.ay": {
+      "baslik": "Duygusal yük testi",
+      "tema": "Sorumluluklarınla duygusal ihtiyaçların arasında gerilim hissedebileceğin bir dönem.",
+      "nasilHissettirebilir": "Yakınlarına karşı görevlerin ağırlaşabilir ya da duygularını ifade etmek zorlaşabilir. Ruh hâlin daha ağır ve ciddi olabilir. Bu baskı, neyi taşıyıp neyi bırakman gerektiğini netleştirir.",
+      "neIcinUygun": [
+        "Aile ya da ev içindeki rolleri yeniden konuşmak",
+        "Yükünü paylaşabileceğin kişileri belirlemek",
+        "Dinlenmeye bilinçli zaman ayırmak"
+      ],
+      "nelereDikkat": [
+        "Her şeyi tek başına üstlenmek",
+        "Yorgunluğu görmezden gelmek"
+      ],
+      "kendineSor": "Hangi sorumluluğu artık başkalarıyla paylaşabilirim?"
+    },
+    "saturn.destekleyici.ay": {
+      "baslik": "Duygusal sağlamlık",
+      "tema": "Duygularının daha dengeli, ilişkilerinin daha güvenilir hissettirdiği bir dönem.",
+      "nasilHissettirebilir": "İç dünyanda bir sakinlik ve olgunluk hissedebilirsin. Aile ve yakın ilişkilerde sağlam adımlar atmak kolaylaşabilir. Uzun vadeli duygusal kararlar için zemin elverişli.",
+      "neIcinUygun": [
+        "Evle ilgili kalıcı düzenlemeler yapmak",
+        "Yakın bir ilişkide bağlılığı güçlendirmek",
+        "Duygusal alışkanlıklarını iyileştirmek"
+      ],
+      "nelereDikkat": [
+        "Fazla kontrolcü davranmak",
+        "Duyguları yalnızca mantıkla çözmeye çalışmak"
+      ],
+      "kendineSor": "Hangi ilişkim daha sağlam bir temele hazır?"
+    },
+    "saturn.kavusum.yukselen": {
+      "baslik": "Yeni bir duruş",
+      "tema": "Dünyaya kendini nasıl gösterdiğini ciddi biçimde yeniden şekillendirdiğin bir dönem.",
+      "nasilHissettirebilir": "Daha ciddi ve olgun görünmek isteyebilirsin. İnsanlar seni daha fazla sorumlulukla ilişkilendirebilir. Görünümüne ve günlük alışkanlıklarına dair gözden geçirme isteği de doğabilir.",
+      "neIcinUygun": [
+        "Kişisel bir başlangıç ya da yeni bir rol",
+        "Duruşunu ve tarzını sadeleştirmek",
+        "Sağlıklı günlük alışkanlıklar kurmak"
+      ],
+      "nelereDikkat": [
+        "Kendini fazla eleştirmek",
+        "Geri çekilip görünmez olmak"
+      ],
+      "kendineSor": "İnsanların bende görmesini istediğim olgunluk ne?"
+    },
+    "saturn.zorlayici.yukselen": {
+      "baslik": "Rol çatışması",
+      "tema": "Kişisel isteklerinle başkalarının beklentileri arasında sıkışmış hissedebileceğin bir dönem.",
+      "nasilHissettirebilir": "İlişkilerde ya da iş ortaklıklarında beklentiler ağırlaşabilir. Kendini olduğun gibi ifade etmek zorlaşmış gibi gelebilir. Bu sürtünme, hangi rollerin artık sana uymadığını gösterir.",
+      "neIcinUygun": [
+        "İlişkilerdeki dengeyi açıkça konuşmak",
+        "Sana uymayan bir rolü bırakmak",
+        "Kendi alanını korumak"
+      ],
+      "nelereDikkat": [
+        "Herkesi memnun etmeye çalışmak",
+        "Gerilimi sessizce biriktirmek"
+      ],
+      "kendineSor": "Hangi rolü başkaları için oynuyorum?"
+    },
+    "saturn.destekleyici.yukselen": {
+      "baslik": "Güven veren duruş",
+      "tema": "Duruşunun daha güçlü ve güvenilir algılandığı, saygı kazandığın bir dönem.",
+      "nasilHissettirebilir": "Ciddiyetin ve tutarlılığın fark edilir. İnsanlar sana daha kolay güvenebilir ve sorumluluk verebilir. Kendini ifade etmek için sağlam ve sakin bir zemin var.",
+      "neIcinUygun": [
+        "Yeni insanlarla tanışmak ya da sunum yapmak",
+        "Kişisel imajını güçlendirmek",
+        "Uzun vadeli bir alışkanlık başlatmak"
+      ],
+      "nelereDikkat": [
+        "Fazla resmî ve mesafeli görünmek",
+        "Kendiliğindenliği tamamen bırakmak"
+      ],
+      "kendineSor": "Hangi tutarlılığım bana güven kazandırıyor?"
+    },
+    "saturn.kavusum.mc": {
+      "baslik": "Kariyerde dönüm noktası",
+      "tema": "Kariyerinde ve toplumdaki yerinde önemli bir sorumlulukla ya da sınavla karşılaşabileceğin bir dönem.",
+      "nasilHissettirebilir": "Yıllardır emek verdiğin şeyler görünür hâle gelebilir: bu bir yükselme de olabilir, yön değiştirme ihtiyacı da. İş hayatında daha fazla sorumluluk ve beklenti hissedebilirsin.",
+      "neIcinUygun": [
+        "Kariyer hedeflerini yeniden tanımlamak",
+        "Liderlik gerektiren bir sorumluluk almak",
+        "Uzmanlığını görünür kılmak"
+      ],
+      "nelereDikkat": [
+        "Yalnızca unvana odaklanmak",
+        "İş ile özel hayat dengesini kaybetmek"
+      ],
+      "kendineSor": "Kariyerimde gerçekten inşa etmek istediğim şey ne?"
+    },
+    "saturn.zorlayici.mc": {
+      "baslik": "Yön sorgulaması",
+      "tema": "İş hayatında baskının ve beklentilerin arttığı, yönünü sorguladığın bir dönem.",
+      "nasilHissettirebilir": "Yöneticilerle, kurallarla ya da iş yüküyle gerilim yaşayabilirsin. Ev ile iş arasındaki denge zorlayabilir. Bu dönem, hangi hedeflerin gerçekten sana ait olduğunu netleştirir.",
+      "neIcinUygun": [
+        "Kariyer planını gözden geçirmek",
+        "İş yükünü yeniden düzenlemek",
+        "Beklentileri açıkça konuşmak"
+      ],
+      "nelereDikkat": [
+        "Aceleyle büyük kararlar almak",
+        "Tükenene kadar çalışmak"
+      ],
+      "kendineSor": "Bu baskı bana hangi hedefi sorgulatıyor?"
+    },
+    "saturn.destekleyici.mc": {
+      "baslik": "Emeğin görünür",
+      "tema": "İş hayatında istikrarlı ilerlemenin ve tanınmanın mümkün olduğu bir dönem.",
+      "nasilHissettirebilir": "Disiplinli çalışman fark edilebilir. Üstlerinden ya da deneyimli kişilerden destek görebilirsin. Kariyerinde uzun vadeli adımlar atmak için iyi bir zaman.",
+      "neIcinUygun": [
+        "Yeni bir rol için adım atmak",
+        "Uzun vadeli bir proje başlatmak",
+        "Bir mentorla çalışmak"
+      ],
+      "nelereDikkat": [
+        "Fırsatı fazla temkinle kaçırmak",
+        "Yalnızca işe odaklanıp gerisini ihmal etmek"
+      ],
+      "kendineSor": "Hangi adım beni bir sonraki seviyeye taşır?"
+    },
+    "saturn.kavusum.merkur": {
+      "baslik": "Düşüncede derinleşme",
+      "tema": "Düşüncelerini, sözlerini ve planlarını ciddiyetle ele aldığın bir dönem.",
+      "nasilHissettirebilir": "Daha dikkatli konuşur, daha az ama daha net düşünürsün. Zihnin bir konuya derinlemesine odaklanmak isteyebilir. Karamsar düşünceler ağırlaşırsa unutma: bunlar gerçeğin kendisi değil, dikkat isteyen konulardır.",
+      "neIcinUygun": [
+        "Bir şey öğrenmek ya da eğitim almak",
+        "Önemli bir belgeyi hazırlamak",
+        "Uzun soluklu bir yazı ya da plan"
+      ],
+      "nelereDikkat": [
+        "Her düşünceyi kesin gerçek sanmak",
+        "Kendini sessizliğe çekmek"
+      ],
+      "kendineSor": "Zihnimde düzene koymam gereken konu hangisi?"
+    },
+    "saturn.zorlayici.merkur": {
+      "baslik": "İletişim sınavı",
+      "tema": "Kendini ifade etmekte ya da anlaşılmakta zorlanabileceğin bir dönem.",
+      "nasilHissettirebilir": "Sözlerin yanlış anlaşılabilir, kararlar beklediğinden uzun sürebilir. Zihinsel yorgunluk ve kuşku hissedebilirsin. Bu dönem, net ve dikkatli iletişimi öğretir.",
+      "neIcinUygun": [
+        "Önemli konuşmaları yazıya dökmek",
+        "Ayrıntıları iki kez kontrol etmek",
+        "Zor bir konuşmaya iyi hazırlanmak"
+      ],
+      "nelereDikkat": [
+        "Acele karar vermek",
+        "Eleştiriyi kişisel almak"
+      ],
+      "kendineSor": "Neyi daha açık söylemem gerekiyor?"
+    },
+    "saturn.destekleyici.merkur": {
+      "baslik": "Odaklı zihin",
+      "tema": "Zihninin berrak ve disiplinli çalıştığı, öğrenmek ve planlamak için verimli bir dönem.",
+      "nasilHissettirebilir": "Karmaşık konuları toparlamak kolaylaşabilir. Söylediklerin ağırlık kazanır; insanlar fikirlerine daha çok güvenebilir. Uzun vadeli planlar için zihinsel zemin uygun.",
+      "neIcinUygun": [
+        "Bir sınava ya da sertifikaya hazırlanmak",
+        "Bir anlaşmanın ayrıntılarını netleştirmek",
+        "Fikirlerini yazıya dökmek"
+      ],
+      "nelereDikkat": [
+        "Fazla katı ve eleştirel olmak",
+        "Esnekliği kaybetmek"
+      ],
+      "kendineSor": "Bu dönemde hangi bilgiyi kalıcı bir beceriye çevirebilirim?"
+    },
+    "saturn.kavusum.venus": {
+      "baslik": "İlişkilerde ciddiyet",
+      "tema": "Sevgiyi, ilişkilerini ve değerlerini ciddiyetle gözden geçirdiğin bir dönem.",
+      "nasilHissettirebilir": "İlişkilerde hafiflikten çok bağlılık ve güven arayabilirsin. Bazı ilişkiler derinleşir, bazılarının sana uymadığı netleşir. Keyif ve harcama konusunda da daha seçici olabilirsin.",
+      "neIcinUygun": [
+        "Bir ilişkide bağlılığı konuşmak",
+        "Kendi değerini yeniden tanımlamak",
+        "Harcama alışkanlıklarını sadeleştirmek"
+      ],
+      "nelereDikkat": [
+        "Sevgiyi bir sınav gibi görmek",
+        "Kendini değersiz hissetmek"
+      ],
+      "kendineSor": "Bir ilişkide benim için gerçekten vazgeçilmez olan ne?"
+    },
+    "saturn.zorlayici.venus": {
+      "baslik": "Sevgide sınır",
+      "tema": "İlişkilerde mesafe, beklenti ya da eksiklik hissedebileceğin bir dönem.",
+      "nasilHissettirebilir": "Sevildiğini hissetmek zorlaşabilir ya da ilişkide bir dengesizlik öne çıkabilir. Keyif aldığın şeyler bir süre geri planda kalabilir. Bu dönem, kendine ve sevdiklerine dair gerçekçi beklentiler kurmayı öğretir.",
+      "neIcinUygun": [
+        "İlişkideki beklentileri açıkça konuşmak",
+        "Kendine şefkat göstermek",
+        "Harcamalarını gözden geçirmek"
+      ],
+      "nelereDikkat": [
+        "Mesafeyi reddedilme sanmak",
+        "Yalnızlık korkusuyla karar vermek"
+      ],
+      "kendineSor": "Sevgiden ne bekliyorum, bu beklenti gerçekçi mi?"
+    },
+    "saturn.destekleyici.venus": {
+      "baslik": "Kalıcı bağlar",
+      "tema": "İlişkilerde güvenin ve sadakatin güçlendiği, uzun vadeli bağlar için uygun bir dönem.",
+      "nasilHissettirebilir": "Sevginde daha sakin ve olgun bir hâl olabilir. İlişkilerde ortak bir gelecek konuşmak kolaylaşır. Estetik ve maddi konularda da kalıcı seçimler yapmaya yatkın olabilirsin.",
+      "neIcinUygun": [
+        "Bir ilişkiyi derinleştirmek",
+        "Kaliteli ve uzun ömürlü bir şey seçmek",
+        "Eski bir dostlukla bağı tazelemek"
+      ],
+      "nelereDikkat": [
+        "Romantizmi fazla ciddiyete kurban etmek",
+        "Rutine sıkışmak"
+      ],
+      "kendineSor": "Hangi bağımı daha kalıcı kılmak istiyorum?"
+    },
+    "saturn.kavusum.mars": {
+      "baslik": "Disiplinli güç",
+      "tema": "Enerjini ve öfkeni nasıl kullandığını yeniden düzenlediğin bir dönem.",
+      "nasilHissettirebilir": "Enerjin bir süre düşük ya da kısıtlanmış gibi gelebilir. Aceleyle değil, planlı ve sabırla ilerlemen gerektiğini hissedersin. Doğru yönlendirildiğinde bu dönem dayanıklılığını artırır.",
+      "neIcinUygun": [
+        "Uzun soluklu bir hareket rutini",
+        "Bir projeyi adım adım ilerletmek",
+        "Öfkeni yapıcı bir hedefe çevirmek"
+      ],
+      "nelereDikkat": [
+        "Kendini zorlayıp yorgun düşmek",
+        "Bastırılmış öfkeyi biriktirmek"
+      ],
+      "kendineSor": "Enerjimi hangi tek hedefe yönlendirmeliyim?"
+    },
+    "saturn.zorlayici.mars": {
+      "baslik": "Sabır sınavı",
+      "tema": "İsteklerinin önüne engeller çıktığını, harekete geçmenin zorlaştığını hissedebileceğin bir dönem.",
+      "nasilHissettirebilir": "Hızla ilerlemek istediğin yerde frene basılmış gibi hissedebilirsin; bu da gerginlik yaratabilir. Bu dönem, gücünü acele yerine stratejiyle kullanmayı öğretir.",
+      "neIcinUygun": [
+        "Hedefini küçük adımlara bölmek",
+        "Gerginliği hareketle atmak",
+        "Mücadele edeceğin alanları seçmek"
+      ],
+      "nelereDikkat": [
+        "Öfkeyle ani tepkiler vermek",
+        "Fiziksel sınırlarını zorlamak"
+      ],
+      "kendineSor": "Hangi mücadele gerçekten enerjime değer?"
+    },
+    "saturn.destekleyici.mars": {
+      "baslik": "Kararlı ilerleme",
+      "tema": "Enerjinin istikrarlı aktığı, emekle büyük işleri bitirebileceğin bir dönem.",
+      "nasilHissettirebilir": "Disiplin ve azim kolaylaşır; uzun süre odaklanabilirsin. Zor işler bile adım adım tamamlanabilir hâle gelir. Dayanıklılığın da artabilir.",
+      "neIcinUygun": [
+        "Zorlu bir projeyi bitirmek",
+        "Yeni bir antrenman programı başlatmak",
+        "Cesaret gerektiren bir adımı planlı atmak"
+      ],
+      "nelereDikkat": [
+        "İşi her şeyin önüne koymak",
+        "Esnekliği kaybetmek"
+      ],
+      "kendineSor": "Şu an hangi zor işi bitirmeye hazırım?"
+    },
+    "jupiter.kavusum.gunes": {
+      "baslik": "Büyüme yılı",
+      "tema": "Kendine güveninin arttığı, hayatını genişletmek için kapıların aralandığı bir dönem.",
+      "nasilHissettirebilir": "Daha iyimser, daha cesur ve görünür hissedebilirsin. İnsanlar sana daha kolay ulaşır, fırsatlar daha sık karşına çıkar. Kim olduğunu daha büyük bir ölçekte ifade etmek için iyi bir zaman.",
+      "neIcinUygun": [
+        "Yeni bir projeye ya da yola başlamak",
+        "Kendini görünür kılacak bir adım atmak",
+        "Bir eğitim ya da yolculuk planlamak"
+      ],
+      "nelereDikkat": [
+        "Gücünü abartıp fazla iş üstlenmek",
+        "Her fırsata aynı anda evet demek"
+      ],
+      "kendineSor": "Hayatımın hangi alanını gerçekten büyütmek istiyorum?"
+    },
+    "jupiter.zorlayici.gunes": {
+      "baslik": "Fazlalık uyarısı",
+      "tema": "İyimserliğin ve isteklerin gerçekçi sınırları aşmaya meyilli olduğu bir dönem.",
+      "nasilHissettirebilir": "Her şey mümkün gibi görünebilir; bu güzel bir enerji, ama ölçüyü kaçırmak da kolaylaşır. Fazla söz vermek, fazla harcamak ya da fazla yüklenmek bu dönemin tipik tuzaklarıdır. Büyüme isteğini bir plana bağladığında kazançlı çıkarsın.",
+      "neIcinUygun": [
+        "Hedeflerini önceliklendirmek",
+        "Büyük bir planı aşamalara bölmek",
+        "Kendine nefes alanı bırakmak"
+      ],
+      "nelereDikkat": [
+        "Söz verdiklerinin altında kalmak",
+        "Riskleri hafife almak"
+      ],
+      "kendineSor": "Şu an hangi 'evet' aslında bir 'hayır' olmalı?"
+    },
+    "jupiter.destekleyici.gunes": {
+      "baslik": "Akan şans",
+      "tema": "İşlerin kendiliğinden yoluna girdiği, desteğin ve fırsatın kolay geldiği bir dönem.",
+      "nasilHissettirebilir": "Rahat ve kendinden emin hissedebilirsin. Doğru kişilerle tanışmak, doğru anda doğru yerde olmak kolaylaşır. Bu akışı değerlendirmek için küçük bir adım bile yetebilir.",
+      "neIcinUygun": [
+        "Ertelediğin bir başvuruyu yapmak",
+        "Yeni insanlarla bağlantı kurmak",
+        "Bir yeteneğini öne çıkarmak"
+      ],
+      "nelereDikkat": [
+        "Rahatlığa kapılıp hiçbir şey yapmamak",
+        "Şansı kalıcı sanmak"
+      ],
+      "kendineSor": "Bu rüzgârı hangi hedefim için kullanabilirim?"
+    },
+    "jupiter.kavusum.ay": {
+      "baslik": "Duygusal ferahlık",
+      "tema": "İç dünyanın genişlediği, kendini daha güvende ve cömert hissettiğin bir dönem.",
+      "nasilHissettirebilir": "Duyguların daha sıcak ve açık olabilir. Ev, aile ve yakın çevreyle ilgili güzel gelişmeler gündeme gelebilir. Kendine ve başkalarına şefkat göstermek kolaylaşır.",
+      "neIcinUygun": [
+        "Evini güzelleştirmek ya da taşınmayı düşünmek",
+        "Ailenle bağları güçlendirmek",
+        "Sana iyi gelen alışkanlıklara zaman ayırmak"
+      ],
+      "nelereDikkat": [
+        "Duygusal boşluğu yemekle ya da alışverişle doldurmak",
+        "Herkesin derdini üstlenmek"
+      ],
+      "kendineSor": "Beni gerçekten besleyen şey ne?"
+    },
+    "jupiter.zorlayici.ay": {
+      "baslik": "Duygusal taşma",
+      "tema": "Duygularının büyüdüğü, ihtiyaçlarınla sorumlulukların arasında denge kurmanın zorlaştığı bir dönem.",
+      "nasilHissettirebilir": "Hisler olduğundan büyük gelebilir: sevinç de kırgınlık da. Aile ya da ev konularında beklentiler artabilir. Bu dönem, duygusal ihtiyaçlarını abartmadan ama görmezden de gelmeden tanımayı öğretir.",
+      "neIcinUygun": [
+        "Duygularını yazıya dökmek",
+        "Ev ve aile planlarını gerçekçi tutmak",
+        "İhtiyacını açıkça dile getirmek"
+      ],
+      "nelereDikkat": [
+        "Duygusal kararları aceleyle vermek",
+        "Kendini ödüllendirmeyi aşırıya kaçırmak"
+      ],
+      "kendineSor": "Bu duygu bana neyi büyütmem gerektiğini söylüyor?"
+    },
+    "jupiter.destekleyici.ay": {
+      "baslik": "İç huzur",
+      "tema": "Duygusal olarak dengede, desteklenmiş ve iyimser hissedebileceğin bir dönem.",
+      "nasilHissettirebilir": "İçinde bir rahatlama ve güven duygusu olabilir. Ailenle ya da yakın çevrenle ilişkiler kolay akar. Kendine iyi bakmak için motivasyon bulmak kolaylaşır.",
+      "neIcinUygun": [
+        "Aile içi bir buluşma ya da kutlama",
+        "Evinde güzel bir yenilik",
+        "Kendine dinlenme ve keyif alanı açmak"
+      ],
+      "nelereDikkat": [
+        "Huzurun içinde gelişmeyi ertelemek",
+        "Rahatlığa fazla bağlanmak"
+      ],
+      "kendineSor": "Bu rahatlığı kalıcı kılmak için neyi sürdürmeliyim?"
+    },
+    "jupiter.kavusum.yukselen": {
+      "baslik": "Görünür olma zamanı",
+      "tema": "Kişisel çekiciliğinin ve özgüveninin arttığı, yeni başlangıçlara açık bir dönem.",
+      "nasilHissettirebilir": "İnsanlar sana daha çok ilgi gösterebilir, sen de kendini daha rahat ifade edersin. Yeni bir görünüm, yeni bir ortam ya da yeni bir rol cazip gelebilir. Kendini dünyaya tanıtmak için güçlü bir pencere.",
+      "neIcinUygun": [
+        "Kişisel bir projeyi duyurmak",
+        "Tarzını ya da imajını yenilemek",
+        "Yeni bir şehri ya da ortamı keşfetmek"
+      ],
+      "nelereDikkat": [
+        "Fazla söz vermek",
+        "Kendini yoracak kadar dağılmak"
+      ],
+      "kendineSor": "İnsanların beni nasıl tanımasını istiyorum?"
+    },
+    "jupiter.zorlayici.yukselen": {
+      "baslik": "İlişkilerde abartı",
+      "tema": "Başkalarıyla ilişkilerinde beklentilerin büyüdüğü, dengeyi korumanın önem kazandığı bir dönem.",
+      "nasilHissettirebilir": "Ortaklıklarda ya da ilişkilerde fazla iyimser olabilir, insanları gözünde büyütebilirsin. Kendi isteklerinle diğerlerininki arasında çekişme yaşanabilir. Gerçekçi beklentiler bu dönemi verimli kılar.",
+      "neIcinUygun": [
+        "Ortaklıklarda koşulları netleştirmek",
+        "İlişkilerde dengeyi konuşmak",
+        "Kendi önceliklerini hatırlamak"
+      ],
+      "nelereDikkat": [
+        "Herkese yetişmeye çalışmak",
+        "Abartılı vaatlere kapılmak"
+      ],
+      "kendineSor": "Bu ilişkiden gerçekçi olarak ne bekliyorum?"
+    },
+    "jupiter.destekleyici.yukselen": {
+      "baslik": "Doğal çekim",
+      "tema": "Rahat, sıcak ve kendinden emin bir enerjiyle insanları kendine çektiğin bir dönem.",
+      "nasilHissettirebilir": "Tanıştığın insanlarla bağ kurmak kolaylaşır, ilk izlenimin güçlü olur. Kendini olduğun gibi göstermek sana fırsat getirir. Daha canlı ve enerjik de hissedebilirsin.",
+      "neIcinUygun": [
+        "Yeni insanlarla tanışmak",
+        "Bir sunum ya da görüşme yapmak",
+        "Sana iyi gelen yeni bir alışkanlık başlatmak"
+      ],
+      "nelereDikkat": [
+        "Fazla rahat davranıp ayrıntıları kaçırmak",
+        "Kendini aşırı dağıtmak"
+      ],
+      "kendineSor": "Hangi ortam bende en iyi hâlimi ortaya çıkarıyor?"
+    },
+    "jupiter.kavusum.mc": {
+      "baslik": "Kariyerde yükseliş",
+      "tema": "Kariyerinde görünürlüğün, tanınmanın ve fırsatların arttığı bir dönem.",
+      "nasilHissettirebilir": "Emeğin fark edilebilir; yeni bir rol, terfi ya da daha geniş bir sahne gündeme gelebilir. Hedeflerin büyür, kendini daha iddialı hissedersin. Doğru adımlarla bu dönemin etkisi yıllarca sürebilir.",
+      "neIcinUygun": [
+        "Yeni bir pozisyon için başvurmak",
+        "Kariyer hedeflerini büyütmek",
+        "İşini daha geniş bir kitleye göstermek"
+      ],
+      "nelereDikkat": [
+        "Fazla iş yükü üstlenmek",
+        "Özel hayatı tamamen ihmal etmek"
+      ],
+      "kendineSor": "Kariyerimde bir sonraki büyük adım ne olmalı?"
+    },
+    "jupiter.zorlayici.mc": {
+      "baslik": "Hırs dengesi",
+      "tema": "Kariyer hedeflerinin büyüdüğü ama gerçekçi planlama gerektirdiği bir dönem.",
+      "nasilHissettirebilir": "Daha fazlasını isteyebilir, mevcut işini dar bulabilirsin. Büyük vaatler ya da aceleci kararlar cazip gelebilir. Hırsını iyi bir plana bağladığında bu gerilim seni ileri taşır.",
+      "neIcinUygun": [
+        "Kariyer hedeflerini somut adımlara çevirmek",
+        "Teklifleri dikkatle değerlendirmek",
+        "İş ve özel hayat dengesini gözden geçirmek"
+      ],
+      "nelereDikkat": [
+        "Her teklife hemen atlamak",
+        "Görünür olmaya çalışırken yorulmak"
+      ],
+      "kendineSor": "Bu hırs gerçekten benim mi, yoksa başkalarının beklentisi mi?"
+    },
+    "jupiter.destekleyici.mc": {
+      "baslik": "Rüzgâr arkanda",
+      "tema": "Kariyerinde işlerin kolay ilerlediği, desteğin ve fırsatın yakın olduğu bir dönem.",
+      "nasilHissettirebilir": "Üstlerinden ya da çevrenden olumlu geri bildirimler alabilirsin. Mesleki itibarını güçlendirecek fırsatlar karşına çıkabilir. Fazla zorlamadan da ilerleme kaydedebilirsin.",
+      "neIcinUygun": [
+        "Bir projeni öne çıkarmak",
+        "Mesleki çevreni genişletmek",
+        "Bir eğitimle uzmanlığını derinleştirmek"
+      ],
+      "nelereDikkat": [
+        "Kolaylığa güvenip hazırlığı ihmal etmek",
+        "Fırsatları değerlendirmeden geçirmek"
+      ],
+      "kendineSor": "Bu dönemi kariyerimde hangi izi bırakmak için kullanabilirim?"
+    },
+    "jupiter.kavusum.merkur": {
+      "baslik": "Fikir bolluğu",
+      "tema": "Zihninin genişlediği, öğrenmeye ve paylaşmaya açık olduğun bir dönem.",
+      "nasilHissettirebilir": "Yeni fikirler, planlar ve bağlantılar hızla çoğalabilir. Konuşmak, yazmak, öğretmek ya da öğrenmek her zamankinden keyifli gelir. Büyük resmi görmek kolaylaşır.",
+      "neIcinUygun": [
+        "Bir kursa ya da eğitime başlamak",
+        "Fikirlerini yazıya ya da içeriğe dökmek",
+        "Önemli bir görüşme yapmak"
+      ],
+      "nelereDikkat": [
+        "Ayrıntıları gözden kaçırmak",
+        "Fazla konuşup az dinlemek"
+      ],
+      "kendineSor": "Hangi fikrim büyümeyi hak ediyor?"
+    },
+    "jupiter.zorlayici.merkur": {
+      "baslik": "Dağılan zihin",
+      "tema": "Fikirlerin ve planların çoğaldığı ama odaklanmanın zorlaşabileceği bir dönem.",
+      "nasilHissettirebilir": "Aynı anda çok fazla şeyi düşünebilir, söyleyebilir ya da planlayabilirsin. Abartılı yorumlar ya da aceleyle verilen sözler yanlış anlaşılmalara yol açabilir. Seçici olduğunda bu zihinsel bolluk verimliliğe dönüşür.",
+      "neIcinUygun": [
+        "Öncelik listesi yapmak",
+        "Sözleşmeleri dikkatle okumak",
+        "Fikirlerini bir süzgeçten geçirmek"
+      ],
+      "nelereDikkat": [
+        "Fazla iyimser tahminler yapmak",
+        "Ayrıntıları kontrol etmeden imzalamak"
+      ],
+      "kendineSor": "Hangi fikre şimdi gerçekten odaklanmalıyım?"
+    },
+    "jupiter.destekleyici.merkur": {
+      "baslik": "Akıcı iletişim",
+      "tema": "Söylediklerinin karşılık bulduğu, öğrenmenin ve anlaşmanın kolaylaştığı bir dönem.",
+      "nasilHissettirebilir": "Kendini net ve ikna edici biçimde ifade edebilirsin. Yazışmalar, görüşmeler ve pazarlıklar olumlu ilerleyebilir. Merak ettiğin bir konuyu derinleştirmek için çok uygun bir zaman.",
+      "neIcinUygun": [
+        "Bir sunum ya da yazı hazırlamak",
+        "Bir pazarlık ya da anlaşma yürütmek",
+        "Yeni bir dil ya da beceri öğrenmek"
+      ],
+      "nelereDikkat": [
+        "Rahatlayıp hazırlığı atlamak",
+        "Herkese her şeyi anlatmak"
+      ],
+      "kendineSor": "Bu dönemde hangi konuşmayı yapmalıyım?"
+    },
+    "jupiter.kavusum.venus": {
+      "baslik": "Sevgi bolluğu",
+      "tema": "Sevginin, keyfin ve güzelliğin hayatına daha çok girdiği bir dönem.",
+      "nasilHissettirebilir": "İlişkilerde sıcaklık ve cömertlik artabilir; yeni bir aşk ya da var olan ilişkide tazelenme gündeme gelebilir. Sanat, estetik ve keyif veren şeyler sana daha çok iyi gelir. Kendini değerli hissetmek kolaylaşır.",
+      "neIcinUygun": [
+        "Yeni insanlarla tanışmak",
+        "İlişkine zaman ve özen ayırmak",
+        "Yaratıcı bir uğraşa başlamak"
+      ],
+      "nelereDikkat": [
+        "Keyif harcamalarını abartmak",
+        "Romantik beklentileri fazla büyütmek"
+      ],
+      "kendineSor": "Hayatıma daha çok hangi güzelliği almak istiyorum?"
+    },
+    "jupiter.zorlayici.venus": {
+      "baslik": "Keyifte ölçü",
+      "tema": "Sevgi ve keyif isteğinin arttığı, ölçüyü korumanın önem kazandığı bir dönem.",
+      "nasilHissettirebilir": "Romantik beklentiler, harcamalar ya da keyif arayışı ölçüyü aşabilir. İlişkileri fazla idealize etmek hayal kırıklığı getirebilir. Kendine iyi davranmakla kendini şımartmak arasındaki çizgiyi bulmak bu dönemin konusu.",
+      "neIcinUygun": [
+        "Bütçeni gözden geçirmek",
+        "İlişkide beklentileri konuşmak",
+        "Keyfi sade şeylerde aramak"
+      ],
+      "nelereDikkat": [
+        "Dürtüsel alışveriş",
+        "Birini gözünde fazla büyütmek"
+      ],
+      "kendineSor": "Beni gerçekten mutlu eden şeyi anlık keyiften nasıl ayırabilirim?"
+    },
+    "jupiter.destekleyici.venus": {
+      "baslik": "Uyumlu bağlar",
+      "tema": "İlişkilerinin ve sosyal hayatının kolay ve keyifli aktığı bir dönem.",
+      "nasilHissettirebilir": "Sevgi vermek ve almak doğal gelir; çevrende uyum ve destek hissedersin. Sosyal davetler, güzel buluşmalar ve yaratıcı ilham çoğalabilir. Kendine ve ilişkilerine yatırım yapmak için güzel bir zaman.",
+      "neIcinUygun": [
+        "Bir ilişkiyi ilerletmek",
+        "Sosyal çevreni genişletmek",
+        "Sanatla ya da tasarımla uğraşmak"
+      ],
+      "nelereDikkat": [
+        "Yalnızca kolay olanı seçmek",
+        "Gerekli konuşmaları ertelemek"
+      ],
+      "kendineSor": "Hangi ilişkim daha fazla özeni hak ediyor?"
+    },
+    "jupiter.kavusum.mars": {
+      "baslik": "Cesaret dalgası",
+      "tema": "Enerjinin, cesaretinin ve harekete geçme isteğinin arttığı bir dönem.",
+      "nasilHissettirebilir": "Kendini güçlü, girişken ve rekabetçi hissedebilirsin. Uzun süredir yapmak isteyip ertelediğin şeylere başlamak kolaylaşır. Bu enerjiyi bir hedefe yönlendirdiğinde büyük işler başarabilirsin.",
+      "neIcinUygun": [
+        "Yeni bir spor ya da hareket alışkanlığı",
+        "Cesaret isteyen bir girişim",
+        "Rekabetçi bir projede yer almak"
+      ],
+      "nelereDikkat": [
+        "Aşırı risk almak",
+        "Sabırsızlıkla başkalarını ezmek"
+      ],
+      "kendineSor": "Bu enerjiyi hangi cesur adım için kullanacağım?"
+    },
+    "jupiter.zorlayici.mars": {
+      "baslik": "Aşırı hız",
+      "tema": "Enerjinin taşabileceği, acele ve aşırılığa meyilli olduğun bir dönem.",
+      "nasilHissettirebilir": "Her şeyi hemen ve büyük yapmak isteyebilirsin. Bu da gereksiz çatışmalara, yorgunluğa ya da riskli kararlara yol açabilir. Enerjini planlı kullandığında bu dönem çok verimli olur.",
+      "neIcinUygun": [
+        "Enerjini fiziksel aktiviteye yönlendirmek",
+        "Kararlarını bir gün bekletmek",
+        "Bir hedefi aşamalı ilerletmek"
+      ],
+      "nelereDikkat": [
+        "Öfkeyle hareket etmek",
+        "Kendini fiziksel olarak zorlamak"
+      ],
+      "kendineSor": "Acele etmeden ilerlesem neyi kaybederim?"
+    },
+    "jupiter.destekleyici.mars": {
+      "baslik": "Verimli güç",
+      "tema": "Enerjinin dengeli ve etkili aktığı, emeğinin sonuç verdiği bir dönem.",
+      "nasilHissettirebilir": "Motivasyonun yüksek ve odaklı olabilir. Fiziksel olarak da enerjik hissedebilirsin. Girişimlerin destek bulur, çabalarının karşılığını daha hızlı alırsın.",
+      "neIcinUygun": [
+        "Bir hedefe tam odaklanmak",
+        "Yeni bir antrenman başlatmak",
+        "Liderlik gerektiren bir işi üstlenmek"
+      ],
+      "nelereDikkat": [
+        "Başarıyı cebinde sanıp gevşemek",
+        "Başkalarının hızını görmezden gelmek"
+      ],
+      "kendineSor": "Şu an en çok neye enerji vermek istiyorum?"
+    },
+    "uranus.kavusum.gunes": {
+      "baslik": "Özgürleşme",
+      "tema": "Kim olduğunu yeniden keşfettiğin, alışkanlıklarının dışına çıkmak istediğin bir dönem.",
+      "nasilHissettirebilir": "İçinde bir huzursuzluk ve \"artık böyle devam edemem\" hissi büyüyebilir. Hayatında beklenmedik değişiklikler olabilir ya da sen bilinçli olarak değişiklik yaratırsın. Bu dönem, sana gerçekten uyan hayata doğru bir sıçrama olabilir.",
+      "neIcinUygun": [
+        "Yeni bir yola cesaretle girmek",
+        "Seni kısıtlayan bir alışkanlığı bırakmak",
+        "Hiç denemediğin bir şeyi denemek"
+      ],
+      "nelereDikkat": [
+        "Her şeyi bir anda yıkmak",
+        "Değişimi yalnızca kaçış için istemek"
+      ],
+      "kendineSor": "Hayatımda artık bana ait olmayan kalıp hangisi?"
+    },
+    "uranus.zorlayici.gunes": {
+      "baslik": "Beklenmedik sarsıntı",
+      "tema": "Planlarının ani değişikliklerle sınanabileceği, esneklik gerektiren bir dönem.",
+      "nasilHissettirebilir": "Kontrol edemediğin gelişmeler gündemine girebilir; bu bazen gergin, bazen heyecan verici olur. İçindeki özgürlük isteğiyle sorumlulukların çatışabilir. Esnek kaldığında bu sarsıntı yeni kapılar açar.",
+      "neIcinUygun": [
+        "Planlarına esneklik payı bırakmak",
+        "Değişime açık olmak",
+        "Yeni bir bakış açısı denemek"
+      ],
+      "nelereDikkat": [
+        "Ani ve düşünülmemiş kararlar",
+        "Sırf isyan için kapıyı çarpmak"
+      ],
+      "kendineSor": "Bu değişim bana hangi özgürlüğü gösteriyor?"
+    },
+    "uranus.destekleyici.gunes": {
+      "baslik": "Taze başlangıçlar",
+      "tema": "Değişimin kolay ve heyecan verici geldiği, yeniliklere açık olduğun bir dönem.",
+      "nasilHissettirebilir": "Yeni fikirler, yeni insanlar ve yeni fırsatlar hayatına akabilir. Kendini her zamankinden özgür ve yaratıcı hissedebilirsin. Ertelediğin bir değişikliği yapmak için çok uygun bir zaman.",
+      "neIcinUygun": [
+        "Yeni bir beceri ya da teknoloji öğrenmek",
+        "Farklı bir ortama girmek",
+        "Yaratıcı bir projeye başlamak"
+      ],
+      "nelereDikkat": [
+        "Heyecana kapılıp işleri yarım bırakmak",
+        "Her yeniliğe atlamak"
+      ],
+      "kendineSor": "Hangi yeniliği hayatıma bilinçli olarak davet etmek istiyorum?"
+    },
+    "uranus.kavusum.ay": {
+      "baslik": "Duygusal uyanış",
+      "tema": "İç dünyanda ve ev hayatında beklenmedik değişikliklerin gündeme gelebileceği bir dönem.",
+      "nasilHissettirebilir": "Duyguların daha değişken, ihtiyaçların daha farklı olabilir. Ev, aile ya da yaşam düzeninde ani değişiklikler gündeme gelebilir. Bu dönem, sana gerçekten iyi gelen duygusal özgürlüğü keşfetmeni sağlar.",
+      "neIcinUygun": [
+        "Yaşam alanını değiştirmek ya da yenilemek",
+        "Duygusal kalıplarını fark etmek",
+        "Kendine özgür bir alan açmak"
+      ],
+      "nelereDikkat": [
+        "Duygularından kaçmak",
+        "Huzursuzlukla aceleci kararlar almak"
+      ],
+      "kendineSor": "Duygusal olarak neyin dışına çıkmak istiyorum?"
+    },
+    "uranus.zorlayici.ay": {
+      "baslik": "Huzursuz kalp",
+      "tema": "Güven ihtiyacınla özgürlük isteğin arasında gidip gelebileceğin bir dönem.",
+      "nasilHissettirebilir": "Ruh hâlin beklenmedik biçimde değişebilir, yerinde duramama hissi artabilir. Ev ya da aile düzeninde sürprizler yaşanabilir. Bu dönem, güveni değişimin içinde bulmayı öğretir.",
+      "neIcinUygun": [
+        "Günlük rutinine esneklik katmak",
+        "Duygularını açıkça paylaşmak",
+        "Seni sakinleştiren alışkanlıklar edinmek"
+      ],
+      "nelereDikkat": [
+        "Gerginliği yakınlarına yansıtmak",
+        "Her şeyi aynı anda değiştirmeye çalışmak"
+      ],
+      "kendineSor": "Değişimin ortasında beni güvende hissettiren ne?"
+    },
+    "uranus.destekleyici.ay": {
+      "baslik": "Ferahlatan değişim",
+      "tema": "Duygusal olarak yenilenmeye ve hayatını hafifletmeye açık olduğun bir dönem.",
+      "nasilHissettirebilir": "Ev ya da aile hayatında olumlu değişiklikler kolayca gerçekleşebilir. Duygusal olarak daha özgür ve açık hissedersin. Eski alışkanlıkları bırakmak bu dönem sana daha az zor gelir.",
+      "neIcinUygun": [
+        "Evinde yeni bir düzen kurmak",
+        "Farklı bir yaşam tarzı denemek",
+        "Seni yoran bağları hafifletmek"
+      ],
+      "nelereDikkat": [
+        "Duygusal yakınlıktan uzaklaşmak",
+        "Değişimi gereğinden fazla zorlamak"
+      ],
+      "kendineSor": "Hangi değişiklik iç dünyama nefes aldırır?"
+    },
+    "uranus.kavusum.yukselen": {
+      "baslik": "Yeni ben",
+      "tema": "Görünümünü, tarzını ve hayata bakışını cesurca değiştirebileceğin bir dönem.",
+      "nasilHissettirebilir": "Kendini farklı ifade etme isteği güçlenebilir; tarzın, çevren ya da yaşam biçimin değişebilir. İnsanlar seni beklenmedik bir yönünle tanıyabilir. Bu dönem, özgün kimliğini ortaya koymak için güçlü bir fırsat.",
+      "neIcinUygun": [
+        "Tarzını ya da imajını değiştirmek",
+        "Yeni bir ortama ya da şehre açılmak",
+        "Kendini farklı bir alanda denemek"
+      ],
+      "nelereDikkat": [
+        "Sırf farklı olmak için değişmek",
+        "İlişkileri aniden kesip atmak"
+      ],
+      "kendineSor": "Gerçekten bana ait olan ifade biçimi hangisi?"
+    },
+    "uranus.zorlayici.yukselen": {
+      "baslik": "İlişkilerde dalgalanma",
+      "tema": "İlişkilerinde ve ortaklıklarında beklenmedik değişikliklerin olabileceği bir dönem.",
+      "nasilHissettirebilir": "Özgürlük ihtiyacınla ilişkilerin arasında gerilim hissedebilirsin. Ortaklıklar ya da yakın ilişkiler ani dönüşler yaşayabilir. Bu dönem, ilişkilerde alan tanımayı ve alan istemeyi öğretir.",
+      "neIcinUygun": [
+        "İlişkilerde alan ihtiyacını konuşmak",
+        "Ortaklıkların koşullarını yeniden düzenlemek",
+        "Esnek olmak"
+      ],
+      "nelereDikkat": [
+        "Ani ayrılık kararları",
+        "Karşı tarafı dinlemeden tepki vermek"
+      ],
+      "kendineSor": "Bir ilişkide özgür hissetmek için neye ihtiyacım var?"
+    },
+    "uranus.destekleyici.yukselen": {
+      "baslik": "Özgün çekicilik",
+      "tema": "Farklılığınla dikkat çektiğin, yeni insanlarla kolayca bağ kurduğun bir dönem.",
+      "nasilHissettirebilir": "Kendini olduğun gibi göstermek sana fırsat getirebilir. İlginç ve beklenmedik insanlarla tanışabilirsin. Yeni deneyimler sana enerji ve canlılık verir.",
+      "neIcinUygun": [
+        "Farklı topluluklara katılmak",
+        "Kendini cesurca ifade etmek",
+        "Yeni bir hobiye başlamak"
+      ],
+      "nelereDikkat": [
+        "Fazla dağılmak",
+        "Köklü bağları ihmal etmek"
+      ],
+      "kendineSor": "Hangi yönümü daha cesurca göstermek istiyorum?"
+    },
+    "uranus.kavusum.mc": {
+      "baslik": "Kariyerde kırılma noktası",
+      "tema": "Kariyerinde ve hayat yönünde beklenmedik değişikliklerin yaşanabileceği bir dönem.",
+      "nasilHissettirebilir": "Mevcut işin sana dar gelebilir ya da ani bir fırsat seni farklı bir yöne çekebilir. Bağımsız çalışma, yeni bir alan ya da beklenmedik bir rol gündeme gelebilir. Bu dönem, kariyerini daha özgün bir zemine taşıma fırsatıdır.",
+      "neIcinUygun": [
+        "Yeni bir kariyer yolunu araştırmak",
+        "Bağımsız bir proje başlatmak",
+        "Yeniliklerle ilgili beceriler edinmek"
+      ],
+      "nelereDikkat": [
+        "Plansız istifa ya da ani kararlar",
+        "Güvenli zemini tamamen bırakmak"
+      ],
+      "kendineSor": "Kariyerimde beni gerçekten heyecanlandıran yön ne?"
+    },
+    "uranus.zorlayici.mc": {
+      "baslik": "İş hayatında sürprizler",
+      "tema": "Kariyerinde ani değişikliklerle ve otoriteyle gerilimle karşılaşabileceğin bir dönem.",
+      "nasilHissettirebilir": "İş ortamında beklenmedik gelişmeler, yönetim değişiklikleri ya da bozulan planlar olabilir. Kurallara karşı sabrın azalabilir. Esnek ve hazırlıklı olduğunda bu dönem seni sana daha uygun bir yere taşıyabilir.",
+      "neIcinUygun": [
+        "Bir B planı hazırlamak",
+        "Becerilerini güncellemek",
+        "İşteki değişiklikleri sakin değerlendirmek"
+      ],
+      "nelereDikkat": [
+        "Öfkeyle köprüleri atmak",
+        "Değişime direnirken fırsatı kaçırmak"
+      ],
+      "kendineSor": "Bu sarsıntı bana kariyerim hakkında ne söylüyor?"
+    },
+    "uranus.destekleyici.mc": {
+      "baslik": "Yenilikçi ilerleme",
+      "tema": "Kariyerinde yeni fikirlerin ve değişikliklerin olumlu karşılandığı bir dönem.",
+      "nasilHissettirebilir": "Farklı yaklaşımların iş hayatında fark edilebilir. Yeni bir teknoloji, yöntem ya da alan sana kapı açabilir. Değişiklik yapmak için şartlar elverişli.",
+      "neIcinUygun": [
+        "İşinde yeni bir yöntem önermek",
+        "Farklı bir alana geçişi planlamak",
+        "Mesleki çevrene yeni insanlar katmak"
+      ],
+      "nelereDikkat": [
+        "Fazla hızlı ilerleyip ayrıntıları atlamak",
+        "Sürekli değişim arayışına girmek"
+      ],
+      "kendineSor": "İşime hangi yeniliği getirebilirim?"
+    },
+    "uranus.kavusum.merkur": {
+      "baslik": "Zihinsel uyanış",
+      "tema": "Düşünce biçiminin değiştiği, ani fikirlerin ve keşiflerin geldiği bir dönem.",
+      "nasilHissettirebilir": "Beklenmedik içgörüler, parlak fikirler ve yeni ilgi alanları ortaya çıkabilir. Alışık olduğun düşünce kalıpları sana dar gelebilir. Yeni bilgiler hayatına farklı bir pencere açar.",
+      "neIcinUygun": [
+        "Yeni bir alan ya da teknoloji öğrenmek",
+        "Fikirlerini yazıya geçirmek",
+        "Farklı düşünen insanlarla konuşmak"
+      ],
+      "nelereDikkat": [
+        "Odaklanmayı kaybetmek",
+        "Fikirleri aceleyle hayata geçirmek"
+      ],
+      "kendineSor": "Hangi düşünce kalıbımı değiştirmeye hazırım?"
+    },
+    "uranus.zorlayici.merkur": {
+      "baslik": "Gergin zihin",
+      "tema": "Zihninin hızlandığı, gerginliğin ve ani tepkilerin artabileceği bir dönem.",
+      "nasilHissettirebilir": "Düşüncelerin çok hızlı akabilir; sabırsızlık ve dikkat dağınıklığı artabilir. Ani sözler ya da plan değişiklikleri yanlış anlaşılmalara yol açabilir. Zihnini sakinleştiren yöntemler bu dönemde çok değerli.",
+      "neIcinUygun": [
+        "Önemli kararları bir gün bekletmek",
+        "Zihinsel molalar vermek",
+        "Yazışmaları göndermeden önce okumak"
+      ],
+      "nelereDikkat": [
+        "Ani ve sert sözler",
+        "Teknik aksaklıklara karşı hazırlıksız olmak"
+      ],
+      "kendineSor": "Şu an zihnimi gerçekten ne meşgul ediyor?"
+    },
+    "uranus.destekleyici.merkur": {
+      "baslik": "Parlak fikirler",
+      "tema": "Yaratıcı ve yenilikçi düşüncenin kolayca aktığı bir dönem.",
+      "nasilHissettirebilir": "Sorunlara alışılmadık çözümler bulabilirsin. Teknoloji, yazı ya da iletişimle ilgili işler kolaylaşabilir. Merakın canlı, öğrenme isteğin yüksek.",
+      "neIcinUygun": [
+        "Yeni bir proje fikrini geliştirmek",
+        "Bir araç ya da teknoloji öğrenmek",
+        "Farklı bir konuda eğitim almak"
+      ],
+      "nelereDikkat": [
+        "Fikirleri hayata geçirmeden bırakmak",
+        "Herkesi ikna etmeye çalışmak"
+      ],
+      "kendineSor": "Bu dönemde hangi fikrimi gerçeğe dönüştürebilirim?"
+    },
+    "uranus.kavusum.venus": {
+      "baslik": "Aşkta sürpriz",
+      "tema": "İlişkilerinde ve zevklerinde beklenmedik değişikliklerin yaşanabileceği bir dönem.",
+      "nasilHissettirebilir": "Beklenmedik bir çekim, yeni bir ilişki ya da var olan ilişkide değişim gündeme gelebilir. Zevklerin, tarzın ve değer verdiğin şeyler farklılaşabilir. Bu dönem, sevgide özgürlüğün senin için ne anlama geldiğini keşfettirir.",
+      "neIcinUygun": [
+        "Yeni insanlarla tanışmak",
+        "İlişkinde yeni deneyimler paylaşmak",
+        "Tarzını ya da zevklerini yenilemek"
+      ],
+      "nelereDikkat": [
+        "Heyecan uğruna sağlam bağları riske atmak",
+        "Ani maddi kararlar"
+      ],
+      "kendineSor": "Sevgide özgürlük benim için ne demek?"
+    },
+    "uranus.zorlayici.venus": {
+      "baslik": "Duygusal dalgalanma",
+      "tema": "İlişkilerde mesafe, belirsizlik ya da ani değişikliklerin olabileceği bir dönem.",
+      "nasilHissettirebilir": "Yakınlık ve özgürlük ihtiyaçların çatışabilir. İlişkilerde beklenmedik kopukluklar ya da sürprizler yaşanabilir; harcamalarda dürtüsellik de artabilir. Bu dönem, ilişkilerde esnekliği ve dürüstlüğü öğretir.",
+      "neIcinUygun": [
+        "Duygusal ihtiyaçlarını açıkça konuşmak",
+        "İlişkiye nefes alanı tanımak",
+        "Bütçeni kontrol altında tutmak"
+      ],
+      "nelereDikkat": [
+        "Ani kopuşlar",
+        "Sıkıntıyı yeni bir heyecanla bastırmak"
+      ],
+      "kendineSor": "Bu ilişkide gerçekten neyi değiştirmek istiyorum?"
+    },
+    "uranus.destekleyici.venus": {
+      "baslik": "Taze bağlar",
+      "tema": "Sosyal hayatında ve ilişkilerinde yeniliğin ve heyecanın kolay geldiği bir dönem.",
+      "nasilHissettirebilir": "Farklı ve ilginç insanlarla tanışabilir, ilişkine yeni bir canlılık katabilirsin. Yaratıcılığın ve estetik zevkin tazelenir. Güzel sürprizlere açık bir dönem.",
+      "neIcinUygun": [
+        "Yeni bir sosyal çevreye katılmak",
+        "İlişkine yeni bir aktivite katmak",
+        "Yaratıcı bir projeye başlamak"
+      ],
+      "nelereDikkat": [
+        "Yüzeysel ilişkilere dağılmak",
+        "Yeniliği sürekli kovalamak"
+      ],
+      "kendineSor": "İlişkilerime hangi yeniliği katabilirim?"
+    },
+    "uranus.kavusum.mars": {
+      "baslik": "Ani enerji",
+      "tema": "Harekete geçme isteğinin ani ve güçlü biçimde yükseldiği bir dönem.",
+      "nasilHissettirebilir": "İçinde bir hızlanma ve sabırsızlık hissedebilirsin. Beklenmedik cesaretler, ani kararlar ve yeni girişimler gündeme gelebilir. Bu enerjiyi bilinçli yönlendirdiğinde seni kısıtlayan şeyleri aşabilirsin.",
+      "neIcinUygun": [
+        "Yeni ve farklı bir spor denemek",
+        "Cesur bir girişim başlatmak",
+        "Kendi yolunda bağımsız hareket etmek"
+      ],
+      "nelereDikkat": [
+        "Aceleden kaynaklanan dikkatsizlikler",
+        "Öfkeyle ani tepkiler"
+      ],
+      "kendineSor": "Bu ani enerji beni nereye çağırıyor?"
+    },
+    "uranus.zorlayici.mars": {
+      "baslik": "Sınırda gerginlik",
+      "tema": "Gerginliğin, sabırsızlığın ve ani çatışmaların artabileceği bir dönem.",
+      "nasilHissettirebilir": "Engellere karşı tahammülün azalabilir; öfke beklenmedik anlarda yükselebilir. Riskli hareketlere ya da ani kararlara meyilli olabilirsin. Enerjini güvenli kanallara aktardığında bu dönem sana güç kazandırır.",
+      "neIcinUygun": [
+        "Gerginliği yoğun hareketle atmak",
+        "Tartışmalarda mola vermek",
+        "Riskleri önceden düşünmek"
+      ],
+      "nelereDikkat": [
+        "Trafikte ve fiziksel işlerde dikkatsizlik",
+        "Çatışmayı tırmandırmak"
+      ],
+      "kendineSor": "Gerginliğimi hangi yapıcı işe dönüştürebilirim?"
+    },
+    "uranus.destekleyici.mars": {
+      "baslik": "Cesur yenilik",
+      "tema": "Enerjinin yenilikçi ve özgür biçimde aktığı, cesur adımların kolaylaştığı bir dönem.",
+      "nasilHissettirebilir": "Yeni yöntemler denemek, kendi yolunu çizmek ve hızlı hareket etmek kolaylaşır. Canlı ve enerjik hissedebilirsin. Girişimlerin beklenmedik destek bulabilir.",
+      "neIcinUygun": [
+        "Yeni bir girişime başlamak",
+        "Farklı bir antrenman tarzı denemek",
+        "Bağımsızlık gerektiren bir işi üstlenmek"
+      ],
+      "nelereDikkat": [
+        "Ani heveslerle işleri yarım bırakmak",
+        "Kuralları gereksiz yere çiğnemek"
+      ],
+      "kendineSor": "Hangi cesur adımı şimdi atabilirim?"
+    },
+    "neptun.kavusum.gunes": {
+      "baslik": "Kimlikte sis",
+      "tema": "Ne istediğin konusunda netliğin azalırken sezgilerinin güçlendiği bir dönem.",
+      "nasilHissettirebilir": "Eski hedefler anlamını yitirebilir; yerine daha derin ama henüz belirsiz bir arayış gelebilir. Yaratıcılığın ve şefkatin artar, enerjin ise dalgalanabilir. Bu dönem ruhunu besleyen şeyi keşfetmek içindir, onu aceleyle tanımlamak için değil.",
+      "neIcinUygun": [
+        "Sanat, müzik ya da yaratıcı bir uğraş",
+        "Meditasyon ya da iç gözlem",
+        "Gönüllülük ya da yardım amaçlı işler"
+      ],
+      "nelereDikkat": [
+        "Önemli kararları belirsizlik içinde almak",
+        "Başkalarının beklentilerinde kaybolmak"
+      ],
+      "kendineSor": "Ruhumu gerçekten besleyen şey ne?"
+    },
+    "neptun.zorlayici.gunes": {
+      "baslik": "Belirsizlik dönemi",
+      "tema": "Hedeflerinin bulanıklaşabileceği, yanılsamalara ve hayal kırıklıklarına açık olduğun bir dönem.",
+      "nasilHissettirebilir": "Kendine güvenin ve yön duygun sarsılabilir; bazı şeyler göründüğü gibi çıkmayabilir. Enerjin düşük ve dağınık olabilir. Bu dönem, gerçekçi kalırken sezgine güvenmeyi öğretir.",
+      "neIcinUygun": [
+        "Önemli belgeleri ve anlaşmaları dikkatle incelemek",
+        "Güvendiğin insanlardan görüş almak",
+        "Dinlenmeye öncelik vermek"
+      ],
+      "nelereDikkat": [
+        "Gerçeklerden kaçmak",
+        "Kendini fedakârlıkta tüketmek"
+      ],
+      "kendineSor": "Neyi görmek istemediğim için görmezden geliyorum?"
+    },
+    "neptun.destekleyici.gunes": {
+      "baslik": "İlham akışı",
+      "tema": "Sezgilerinin, hayal gücünün ve şefkatinin güçlendiği bir dönem.",
+      "nasilHissettirebilir": "Yaratıcılığın kolayca akar; ilham beklenmedik yerlerden gelebilir. Başkalarına karşı anlayışın ve empatin derinleşir. Ruhsal ya da sanatsal arayışlar için çok uygun bir zaman.",
+      "neIcinUygun": [
+        "Yaratıcı bir proje başlatmak",
+        "Ruhsal bir pratiği derinleştirmek",
+        "Dayanışma işlerine katılmak"
+      ],
+      "nelereDikkat": [
+        "Hayallerde kalıp harekete geçmemek",
+        "Sınırlarını unutmak"
+      ],
+      "kendineSor": "Hangi ilhamı somut bir şeye dönüştürebilirim?"
+    },
+    "neptun.kavusum.ay": {
+      "baslik": "Duygusal derinlik",
+      "tema": "Duygularının ve sezgilerinin yoğunlaştığı, hassasiyetinin arttığı bir dönem.",
+      "nasilHissettirebilir": "Başkalarının duygularını kendininkiler gibi hissedebilirsin. Rüyaların, sezgilerin ve hayal gücün canlanır. Bu güzel bir hassasiyet, ama kendini korumayı da gerektirir.",
+      "neIcinUygun": [
+        "Rüyalarını ve hislerini not etmek",
+        "Sakin ve dingin ortamlar yaratmak",
+        "Duygularını sanatla ya da müzikle ifade etmek"
+      ],
+      "nelereDikkat": [
+        "Başkalarının yükünü üstlenmek",
+        "Duygusal sınırlarını kaybetmek"
+      ],
+      "kendineSor": "Hangi duygu gerçekten bana ait?"
+    },
+    "neptun.zorlayici.ay": {
+      "baslik": "Duygusal sis",
+      "tema": "Duygusal netliğin azalabileceği, hassasiyetinin ve kafa karışıklığının artabileceği bir dönem.",
+      "nasilHissettirebilir": "Ne hissettiğini tam adlandıramayabilir, kolayca incinebilirsin. Ev ya da ailede belirsizlikler gündeme gelebilir. Bu dönem, kendine şefkatle yaklaşmayı ve sınır koymayı öğretir.",
+      "neIcinUygun": [
+        "Kendine bolca dinlenme alanı açmak",
+        "Güvendiğin biriyle duygularını paylaşmak",
+        "Sınırlarını net ifade etmek"
+      ],
+      "nelereDikkat": [
+        "Kaçış yollarına sığınmak",
+        "Herkesi kurtarmaya çalışmak"
+      ],
+      "kendineSor": "Kendimi korumak için hangi sınıra ihtiyacım var?"
+    },
+    "neptun.destekleyici.ay": {
+      "baslik": "Şefkatli iç dünya",
+      "tema": "Duygularının yumuşadığı, iç huzurun ve şefkatin kolay geldiği bir dönem.",
+      "nasilHissettirebilir": "İç dünyanda bir dinginlik ve anlam duygusu hissedebilirsin. Aile ve yakınlarınla duygusal bağ derinleşir. Sezgilerin bu dönem sana iyi yol gösterir.",
+      "neIcinUygun": [
+        "Aileyle duygusal bağları güçlendirmek",
+        "Ruhsal bir pratiğe zaman ayırmak",
+        "Evini huzurlu bir alana dönüştürmek"
+      ],
+      "nelereDikkat": [
+        "Gerçek sorunları görmezden gelmek",
+        "Fazla içe kapanmak"
+      ],
+      "kendineSor": "Bu dinginliği günlük hayatıma nasıl taşıyabilirim?"
+    },
+    "neptun.kavusum.yukselen": {
+      "baslik": "Akışkan kimlik",
+      "tema": "Kendini nasıl algıladığın ve nasıl göründüğün konusunda yumuşama ve belirsizlik yaşayabileceğin bir dönem.",
+      "nasilHissettirebilir": "İnsanlar seni birbirinden farklı biçimlerde algılayabilir; sen de kendini daha esnek ve değişken hissedebilirsin. Sanatsal, şefkatli ve sezgisel yönün öne çıkar. Bu dönem, kimliğini katı tanımlardan kurtarmana yardım eder.",
+      "neIcinUygun": [
+        "Yaratıcı bir ifade biçimi bulmak",
+        "Bedenini dinlemek ve dinlenmek",
+        "Şefkat gerektiren işlerde yer almak"
+      ],
+      "nelereDikkat": [
+        "Başkalarının yansıttığı imajda kaybolmak",
+        "Sınırlarını belirsizleştirmek"
+      ],
+      "kendineSor": "Başkalarının beklentileri dışında ben kimim?"
+    },
+    "neptun.zorlayici.yukselen": {
+      "baslik": "İlişkilerde yanılsama",
+      "tema": "İlişkilerde netliğin azalabileceği, insanları idealize etmeye meyilli olduğun bir dönem.",
+      "nasilHissettirebilir": "Bir kişiyi ya da ilişkiyi olduğundan farklı görebilirsin. Ortaklıklarda belirsizlikler ya da hayal kırıklıkları gündeme gelebilir. Bu dönem, sevgiyle gerçekçiliği birlikte taşımayı öğretir.",
+      "neIcinUygun": [
+        "İlişkilerde beklentileri açıkça konuşmak",
+        "Ortaklıklarda yazılı anlaşmalar yapmak",
+        "Güvendiğin birinden dışarıdan görüş almak"
+      ],
+      "nelereDikkat": [
+        "Birini kurtarmaya çalışmak",
+        "Uyarı işaretlerini görmezden gelmek"
+      ],
+      "kendineSor": "Bu ilişkiyi olduğu gibi mi, olmasını istediğim gibi mi görüyorum?"
+    },
+    "neptun.destekleyici.yukselen": {
+      "baslik": "Sezgisel çekim",
+      "tema": "Şefkatinin ve hassasiyetinin insanları sana yakınlaştırdığı bir dönem.",
+      "nasilHissettirebilir": "İnsanlar sende bir yumuşaklık ve anlayış bulabilir. Sanatsal ya da yaratıcı ifaden güçlenir. Sezgilerin, ilişkilerde doğru insanları seçmene yardım eder.",
+      "neIcinUygun": [
+        "Yaratıcı bir projede görünür olmak",
+        "Dayanışma işlerinde yer almak",
+        "Sezgine güvenerek yeni bağlar kurmak"
+      ],
+      "nelereDikkat": [
+        "Her isteğe evet demek",
+        "Fazla uyumlu olup kendini kaybetmek"
+      ],
+      "kendineSor": "Hangi hassasiyetim bir güç olarak öne çıkabilir?"
+    },
+    "neptun.kavusum.mc": {
+      "baslik": "Anlam arayışı",
+      "tema": "Kariyerinde ve hayat yönünde daha derin bir anlam aradığın, hedeflerinin değiştiği bir dönem.",
+      "nasilHissettirebilir": "Eski kariyer hedefleri sana anlamsız gelebilir; daha yaratıcı, şefkatli ya da ruhsal bir yöne çekilebilirsin. Bu süreç zaman zaman belirsiz hissettirebilir. Aceleyle karar vermeden keşfetmek bu dönemin anahtarı.",
+      "neIcinUygun": [
+        "Yaratıcı ya da insanlara yardım eden işleri keşfetmek",
+        "Kariyer değerlerini yeniden düşünmek",
+        "Yeni alanı bir yan projeyle denemek"
+      ],
+      "nelereDikkat": [
+        "Mevcut işini plansızca bırakmak",
+        "İşte belirsiz anlaşmalara girmek"
+      ],
+      "kendineSor": "Hangi iş bana anlam katardı?"
+    },
+    "neptun.zorlayici.mc": {
+      "baslik": "Kariyerde bulanıklık",
+      "tema": "İş hayatında belirsizliklerin, yanlış anlaşılmaların ya da hayal kırıklıklarının yaşanabileceği bir dönem.",
+      "nasilHissettirebilir": "Yön duygun azalabilir; neyi istediğini netleştirmek zorlaşabilir. İş ortamında belirsiz roller ya da güven sorunları gündeme gelebilir. Bu dönem, sezgiyle gerçekçi kontrolü bir arada kullanmayı öğretir.",
+      "neIcinUygun": [
+        "Görev ve sorumlulukları yazılı olarak netleştirmek",
+        "Kariyer kararlarını acele etmeden vermek",
+        "Güvendiğin bir mentora danışmak"
+      ],
+      "nelereDikkat": [
+        "Gerçekçi olmayan vaatlere inanmak",
+        "Kendini işte tüketmek"
+      ],
+      "kendineSor": "Kariyerimde neyi netleştirmem gerekiyor?"
+    },
+    "neptun.destekleyici.mc": {
+      "baslik": "İlham veren yol",
+      "tema": "Kariyerinde yaratıcılığının ve sezgilerinin seni doğru yöne taşıdığı bir dönem.",
+      "nasilHissettirebilir": "Sanat, tasarım ya da insanlara yardım eden alanlarda fırsatlar belirebilir. İşine daha fazla anlam ve ilham katabilirsin. İtibarın yumuşak ama kalıcı biçimde güçlenebilir.",
+      "neIcinUygun": [
+        "Yaratıcı bir projeni öne çıkarmak",
+        "İşine anlam katan bir rol üstlenmek",
+        "Vizyonunu paylaşmak"
+      ],
+      "nelereDikkat": [
+        "Somut adımlar atmayı unutmak",
+        "Fazla idealist olmak"
+      ],
+      "kendineSor": "İşimde hangi vizyonu hayata geçirebilirim?"
+    },
+    "neptun.kavusum.merkur": {
+      "baslik": "Sezgisel zihin",
+      "tema": "Düşüncelerinin sezgiyle ve hayal gücüyle derinleştiği bir dönem.",
+      "nasilHissettirebilir": "Mantıktan çok imgelerle ve hislerle düşünebilirsin. Yazı, şiir, müzik ya da sanatla ifade kolaylaşır. Ayrıntılara odaklanmak ve net konuşmak ise zaman zaman zorlaşabilir.",
+      "neIcinUygun": [
+        "Yaratıcı yazı ya da sanat",
+        "Rüya ve sezgi günlüğü tutmak",
+        "Sana ilham veren konularda okumak"
+      ],
+      "nelereDikkat": [
+        "Önemli belgeleri dikkatsizce okumak",
+        "Belirsiz sözler vermek"
+      ],
+      "kendineSor": "Sezgilerim bana ne söylüyor?"
+    },
+    "neptun.zorlayici.merkur": {
+      "baslik": "Kafa karışıklığı",
+      "tema": "Bilgilerin bulanıklaşabileceği, yanlış anlaşılmaların ve unutkanlığın artabileceği bir dönem.",
+      "nasilHissettirebilir": "Odaklanmak zorlaşabilir; söylenenle duyulan arasında farklar oluşabilir. Eksik bilgi ya da belirsiz anlaşmalar gündeme gelebilir. Bu dönem, iletişimde dikkatli ve net olmayı öğretir.",
+      "neIcinUygun": [
+        "Her şeyi yazılı kayda geçirmek",
+        "Önemli bilgileri iki kez doğrulamak",
+        "Zihnini dinlendirmek"
+      ],
+      "nelereDikkat": [
+        "Söylentilere inanmak",
+        "Dikkatsizce imza atmak"
+      ],
+      "kendineSor": "Hangi bilgiyi doğrulamadan kabul ediyorum?"
+    },
+    "neptun.destekleyici.merkur": {
+      "baslik": "Hayal gücü",
+      "tema": "Yaratıcı düşüncenin ve sezgisel iletişimin güçlendiği bir dönem.",
+      "nasilHissettirebilir": "Kelimelerin ve fikirlerin daha şiirsel ve etkileyici olabilir. İnsanların söylemediklerini sezmek kolaylaşır. Yaratıcı yazı, tasarım ya da anlatım işleri için verimli bir dönem.",
+      "neIcinUygun": [
+        "Bir hikâye ya da içerik üretmek",
+        "Zor bir konuşmayı empatiyle yapmak",
+        "İlham veren bir eğitime katılmak"
+      ],
+      "nelereDikkat": [
+        "Gerçeklerden kopmak",
+        "Ayrıntıları ihmal etmek"
+      ],
+      "kendineSor": "Hangi hikâyeyi anlatmak istiyorum?"
+    },
+    "neptun.kavusum.venus": {
+      "baslik": "Romantik ideal",
+      "tema": "Sevgide idealizmin, romantizmin ve hayal gücünün arttığı bir dönem.",
+      "nasilHissettirebilir": "Aşk masalsı ve büyülü gelebilir; ruh eşi arayışı ya da derin bir bağ gündeme gelebilir. Sanata ve güzelliğe karşı hassasiyetin artar. İdeal ile gerçeği ayırt etmek bu dönem önem kazanır.",
+      "neIcinUygun": [
+        "Sanatla ve güzellikle ilgilenmek",
+        "İlişkine romantizm katmak",
+        "Şefkatli bağlar kurmak"
+      ],
+      "nelereDikkat": [
+        "Birini gözünde ideal hâle getirmek",
+        "Belirsiz maddi anlaşmalar"
+      ],
+      "kendineSor": "Sevgide hayal ettiğimle yaşadığım arasında nasıl bir fark var?"
+    },
+    "neptun.zorlayici.venus": {
+      "baslik": "Aşkta hayal kırıklığı",
+      "tema": "İlişkilerde belirsizliğin, yanılsamanın ya da hayal kırıklığının yaşanabileceği bir dönem.",
+      "nasilHissettirebilir": "Bir ilişki ya da kişi beklediğin gibi çıkmayabilir. Kendini fazla verip karşılık alamadığını hissedebilirsin; maddi konularda da belirsizlikler olabilir. Bu dönem, sevgide gerçekçiliği ve öz değeri öğretir.",
+      "neIcinUygun": [
+        "İlişkilerde net konuşmak",
+        "Kendine değer vermek",
+        "Maddi kararları ertelemek ya da danışmak"
+      ],
+      "nelereDikkat": [
+        "Fedakârlıkta kaybolmak",
+        "Uyarı işaretlerini görmezden gelmek"
+      ],
+      "kendineSor": "Sevgide kendimi nerede kaybediyorum?"
+    },
+    "neptun.destekleyici.venus": {
+      "baslik": "Şefkatli sevgi",
+      "tema": "Sevginin yumuşak, şefkatli ve ilham verici biçimde aktığı bir dönem.",
+      "nasilHissettirebilir": "İlişkilerinde derin bir anlayış ve yakınlık hissedebilirsin. Sanatsal ve estetik zevkin güçlenir. Koşulsuz sevgi ve bağışlama kolaylaşır.",
+      "neIcinUygun": [
+        "İlişkinde duygusal derinliği artırmak",
+        "Sanatla ya da müzikle ilgilenmek",
+        "Eski bir kırgınlığı bağışlamak"
+      ],
+      "nelereDikkat": [
+        "Sınırlarını unutmak",
+        "Gerçekçi beklentilerden uzaklaşmak"
+      ],
+      "kendineSor": "Kimi ya da neyi bağışlamaya hazırım?"
+    },
+    "neptun.kavusum.mars": {
+      "baslik": "Yön arayan enerji",
+      "tema": "Motivasyonunun dalgalanabileceği, harekete geçme biçiminin değiştiği bir dönem.",
+      "nasilHissettirebilir": "Eski hedeflerine olan isteğin azalabilir; daha anlamlı bir şey için çabalamak isteyebilirsin. Enerjin dalgalı olabilir. Bu dönem, gücünü daha büyük bir amaca, yaratıcılığa ya da yardıma yönlendirmeyi öğretir.",
+      "neIcinUygun": [
+        "Yaratıcı ya da ruhsal bir uğraşa enerji vermek",
+        "Yoga, yüzme gibi akışkan hareketler",
+        "Bir amaç için gönüllü çalışmak"
+      ],
+      "nelereDikkat": [
+        "Motivasyon düşüklüğünü tembellik sanmak",
+        "Belirsiz hedeflere enerji harcamak"
+      ],
+      "kendineSor": "Enerjimi gerçekten neye adamak istiyorum?"
+    },
+    "neptun.zorlayici.mars": {
+      "baslik": "Dağınık enerji",
+      "tema": "Motivasyonunun düşebileceği, ne istediğini netleştirmenin zorlaşabileceği bir dönem.",
+      "nasilHissettirebilir": "Yorgunluk, isteksizlik ya da yönsüzlük hissedebilirsin. Çatışmalarda dolaylı yollara başvurmak ya da pasif kalmak kolaylaşabilir. Bu dönem, enerjini korumayı ve ne için mücadele ettiğini netleştirmeyi öğretir.",
+      "neIcinUygun": [
+        "Dinlenmeye ve uykuya öncelik vermek",
+        "Hedeflerini küçük ve net tutmak",
+        "Duygularını açıkça ifade etmek"
+      ],
+      "nelereDikkat": [
+        "Pasif-agresif davranmak",
+        "Kaçış yollarına sığınmak"
+      ],
+      "kendineSor": "Enerjimi nereye sızdırıyorum?"
+    },
+    "neptun.destekleyici.mars": {
+      "baslik": "İlhamlı eylem",
+      "tema": "Eylemlerinin sezgi ve ilhamla desteklendiği, akışta hareket ettiğin bir dönem.",
+      "nasilHissettirebilir": "Zorlamadan, akışa güvenerek ilerleyebilirsin. Yaratıcı ya da yardım amaçlı işlerde enerjin artar. Doğru zamanda doğru hamleyi sezgisel olarak bulabilirsin.",
+      "neIcinUygun": [
+        "Yaratıcı bir projeyi hayata geçirmek",
+        "Dans, yüzme gibi akışkan hareketler",
+        "Bir amaç için harekete geçmek"
+      ],
+      "nelereDikkat": [
+        "Planlamayı tamamen bırakmak",
+        "Fazla fedakârlık yapmak"
+      ],
+      "kendineSor": "Sezgimle hangi adımı atmalıyım?"
+    },
+    "pluton.kavusum.gunes": {
+      "baslik": "Yeniden doğuş",
+      "tema": "Kimliğinin derinden dönüştüğü, eski hâlinin yerini yenisine bıraktığı uzun bir dönem.",
+      "nasilHissettirebilir": "Hayatında köklü değişimler yaşanabilir; bazı şeyler sona ererken yenileri doğar. Gücün, kararlılığın ve iç derinliğin artar. Bu dönemi yaşayanlar çoğu zaman sonunda kendilerini yeniden doğmuş gibi hisseder.",
+      "neIcinUygun": [
+        "Hayatındaki büyük bir değişimi bilinçli yönetmek",
+        "Derin bir iç çalışma ya da terapi",
+        "Uzun vadeli bir dönüşüm hedefi koymak"
+      ],
+      "nelereDikkat": [
+        "Her şeyi kontrol etmeye çalışmak",
+        "Değişime direnirken yıpranmak"
+      ],
+      "kendineSor": "Hayatımda neyin bitmesine izin vermeliyim?"
+    },
+    "pluton.zorlayici.gunes": {
+      "baslik": "Güç sınavı",
+      "tema": "Güç dengeleriyle, kontrolle ve derin değişimle yüzleştiğin bir dönem.",
+      "nasilHissettirebilir": "Otorite figürleriyle, güç mücadeleleriyle ya da kontrol edemediğin durumlarla karşılaşabilirsin. Yoğun bir dönem olabilir. Sonunda ise kendi gücünü daha bilinçli kullanmayı öğrenirsin.",
+      "neIcinUygun": [
+        "Güç dinamiklerini fark etmek",
+        "Sınırlarını kararlılıkla korumak",
+        "Derin bir iç dönüşüm için destek almak"
+      ],
+      "nelereDikkat": [
+        "Güç mücadelelerine kapılmak",
+        "Kontrolü kaybetme korkusuyla katılaşmak"
+      ],
+      "kendineSor": "Gerçek gücüm nerede?"
+    },
+    "pluton.destekleyici.gunes": {
+      "baslik": "Derin güç",
+      "tema": "İç gücünün ve kararlılığının arttığı, köklü değişimleri kolayca yönetebildiğin bir dönem.",
+      "nasilHissettirebilir": "Dönüştürmek istediğin şeyleri değiştirmek için gücün var. Etkili, odaklı ve derin hissedebilirsin. Uzun vadeli hedeflerinde kalıcı ilerleme kaydedebilirsin.",
+      "neIcinUygun": [
+        "Büyük bir hedefe derinlemesine odaklanmak",
+        "Eski alışkanlıkları kalıcı olarak bırakmak",
+        "Etkili bir liderlik rolü üstlenmek"
+      ],
+      "nelereDikkat": [
+        "Gücü başkaları üzerinde kullanmak",
+        "Fazla yoğunlaşıp dengeyi kaybetmek"
+      ],
+      "kendineSor": "Bu gücü neyi dönüştürmek için kullanacağım?"
+    },
+    "pluton.kavusum.ay": {
+      "baslik": "Duygusal dönüşüm",
+      "tema": "Duygusal dünyanda ve köklerinde derin bir dönüşüm yaşadığın bir dönem.",
+      "nasilHissettirebilir": "Geçmişten gelen duygular, aile konuları ya da derin korkular yüzeye çıkabilir. Yoğun ama iyileştirici bir süreç olabilir. Bu dönem, duygusal köklerini yeniden inşa etme fırsatıdır.",
+      "neIcinUygun": [
+        "Derin bir duygusal çalışma ya da terapi",
+        "Aile geçmişinle barışmak",
+        "Ev hayatını yeniden yapılandırmak"
+      ],
+      "nelereDikkat": [
+        "Duyguları bastırmak",
+        "Yakınlarını kontrol etmeye çalışmak"
+      ],
+      "kendineSor": "Hangi eski duygu iyileşmek için yüzeye çıkıyor?"
+    },
+    "pluton.zorlayici.ay": {
+      "baslik": "Duygusal yoğunluk",
+      "tema": "Duygularının yoğunlaştığı, aile ve yakın ilişkilerde güç dinamiklerinin öne çıktığı bir dönem.",
+      "nasilHissettirebilir": "Kıskançlık, kaybetme korkusu ya da kontrol ihtiyacı gibi derin duygular gündeme gelebilir. Aile içinde gerilimler yaşanabilir. Bu dönem, duygularını dönüştürmeyi ve bırakmayı öğretir.",
+      "neIcinUygun": [
+        "Duygularını güvenli bir alanda ifade etmek",
+        "Aile içi dinamikleri fark etmek",
+        "Profesyonel destek almak"
+      ],
+      "nelereDikkat": [
+        "Duygusal manipülasyona kapılmak",
+        "Yakınlarını kontrol için zorlamak"
+      ],
+      "kendineSor": "Bırakmaktan korktuğum şey ne?"
+    },
+    "pluton.destekleyici.ay": {
+      "baslik": "Duygusal güç",
+      "tema": "Duygusal derinliğinin ve dayanıklılığının arttığı, iyileşmenin kolaylaştığı bir dönem.",
+      "nasilHissettirebilir": "Duygularını daha derinden anlayabilir, eski yaralarını iyileştirebilirsin. Yakın ilişkilerin derinleşir. Ev ve aile konularında köklü ve olumlu değişiklikler için uygun bir dönem.",
+      "neIcinUygun": [
+        "Aile bağlarını derinleştirmek",
+        "Evle ilgili köklü bir değişiklik",
+        "Duygusal iyileşme çalışması"
+      ],
+      "nelereDikkat": [
+        "Fazla içe kapanmak",
+        "Duygusal yoğunluğu başkalarına yüklemek"
+      ],
+      "kendineSor": "Hangi duygusal yaramı iyileştirmeye hazırım?"
+    },
+    "pluton.kavusum.yukselen": {
+      "baslik": "Köklü değişim",
+      "tema": "Kendini dünyaya nasıl sunduğunun ve kişisel gücünün derinden dönüştüğü bir dönem.",
+      "nasilHissettirebilir": "Görünümün, duruşun ve yaşam biçimin köklü biçimde değişebilir. İnsanlar seni daha güçlü ve etkili algılayabilir. Bu dönem, kendini yeniden yaratman için uzun ama güçlü bir süreç.",
+      "neIcinUygun": [
+        "Yaşam tarzını köklü biçimde değiştirmek",
+        "Kişisel gücünü fark edip kullanmak",
+        "Bedenine ve sağlıklı alışkanlıklara özen göstermek"
+      ],
+      "nelereDikkat": [
+        "Fazla kontrolcü görünmek",
+        "Değişime direnmek"
+      ],
+      "kendineSor": "Kendimi nasıl yeniden yaratmak istiyorum?"
+    },
+    "pluton.zorlayici.yukselen": {
+      "baslik": "İlişkilerde güç dengesi",
+      "tema": "İlişkilerde ve ortaklıklarda güç ve kontrol konularının öne çıktığı bir dönem.",
+      "nasilHissettirebilir": "Yakın ilişkiler ya da iş ortaklıkları yoğun ve dönüştürücü olabilir. Güç mücadeleleri ya da derin yüzleşmeler yaşanabilir. Bu dönem, ilişkilerde eşitliği ve sağlıklı sınırları öğretir.",
+      "neIcinUygun": [
+        "İlişkilerde güç dengesini konuşmak",
+        "Sağlıklı sınırlar koymak",
+        "Gerekirse profesyonel destek almak"
+      ],
+      "nelereDikkat": [
+        "Kontrol oyunlarına girmek",
+        "Kendi gücünü başkasına teslim etmek"
+      ],
+      "kendineSor": "Bu ilişkide gücü nasıl paylaşıyoruz?"
+    },
+    "pluton.destekleyici.yukselen": {
+      "baslik": "Manyetik etki",
+      "tema": "Kişisel etkinin ve karizmanın güçlendiği bir dönem.",
+      "nasilHissettirebilir": "Varlığın daha çok hissedilir; insanlar seni etkileyici ve güçlü bulabilir. Kendini dönüştürmek için gereken kararlılık sende var. Derin ve anlamlı bağlar kurmak kolaylaşır.",
+      "neIcinUygun": [
+        "Etkili bir rol üstlenmek",
+        "Köklü bir kişisel değişim başlatmak",
+        "Derin ve anlamlı ilişkiler kurmak"
+      ],
+      "nelereDikkat": [
+        "Gücünü başkalarını yönlendirmek için kullanmak",
+        "Fazla yoğun görünmek"
+      ],
+      "kendineSor": "Etkimi nasıl ve nerede kullanmak istiyorum?"
+    },
+    "pluton.kavusum.mc": {
+      "baslik": "Kariyerde dönüşüm",
+      "tema": "Kariyerinde ve toplumdaki yerinde köklü bir dönüşüm yaşadığın uzun bir dönem.",
+      "nasilHissettirebilir": "Kariyer yolun derinden değişebilir; bir dönem kapanırken yenisi başlar. Gücün, sorumluluğun ve etki alanın büyüyebilir. Bu dönemde kurduğun kariyer zemini seni yıllarca taşır.",
+      "neIcinUygun": [
+        "Kariyerinde köklü bir yön değişikliği planlamak",
+        "Etki gerektiren bir rol üstlenmek",
+        "Mesleki gücünü yeniden tanımlamak"
+      ],
+      "nelereDikkat": [
+        "Güç oyunlarına kapılmak",
+        "İş uğruna her şeyi feda etmek"
+      ],
+      "kendineSor": "Kariyerimde nasıl bir iz bırakmak istiyorum?"
+    },
+    "pluton.zorlayici.mc": {
+      "baslik": "Otoriteyle yüzleşme",
+      "tema": "İş hayatında güç mücadeleleriyle, yapısal değişimlerle ya da baskıyla karşılaşabileceğin bir dönem.",
+      "nasilHissettirebilir": "Yöneticilerle ya da kurumlarla güç gerilimleri yaşanabilir. İş yerinde köklü yapısal değişiklikler gündeme gelebilir. Bu dönem, gücünü bilinçli kullanmayı ve gerekeni bırakmayı öğretir.",
+      "neIcinUygun": [
+        "İş ortamındaki dinamikleri dikkatle izlemek",
+        "Haklarını sakin ama kararlı korumak",
+        "Uzun vadeli bir kariyer stratejisi yapmak"
+      ],
+      "nelereDikkat": [
+        "Güç mücadelesini kişiselleştirmek",
+        "Tükenene kadar direnmek"
+      ],
+      "kendineSor": "Bu güç mücadelesi bana neyi bırakmam gerektiğini gösteriyor?"
+    },
+    "pluton.destekleyici.mc": {
+      "baslik": "Etki alanı",
+      "tema": "Kariyerinde gücünün, etkinin ve itibarının kalıcı biçimde arttığı bir dönem.",
+      "nasilHissettirebilir": "İşinde derin ve kalıcı bir etki bırakabilirsin. Stratejik kararların sonuç verir. Kariyerinde köklü ve olumlu değişiklikler için çok uygun bir dönem.",
+      "neIcinUygun": [
+        "Stratejik bir kariyer hamlesi yapmak",
+        "Liderlik pozisyonuna adım atmak",
+        "Uzmanlığını derinleştirmek"
+      ],
+      "nelereDikkat": [
+        "Gücü kötüye kullanmak",
+        "İşi her şeyin önüne koymak"
+      ],
+      "kendineSor": "Gücümü hangi değişimi yaratmak için kullanabilirim?"
+    },
+    "pluton.kavusum.merkur": {
+      "baslik": "Derin düşünce",
+      "tema": "Düşünme biçiminin derinleştiği, yüzeyin altını görme isteğinin arttığı bir dönem.",
+      "nasilHissettirebilir": "Gizli kalmış bilgileri ve derin konuları merak edebilirsin. Söylediklerin daha etkili ve keskin olur. Bu dönem, zihinsel olarak kendini dönüştürmek için güçlü bir fırsat.",
+      "neIcinUygun": [
+        "Bir araştırma ya da derin bir konu çalışmak",
+        "Psikoloji ya da insan doğası üzerine okumak",
+        "Önemli bir konuşmayı cesaretle yapmak"
+      ],
+      "nelereDikkat": [
+        "Takıntılı düşünceler",
+        "Sözlerle başkalarını kontrol etmeye çalışmak"
+      ],
+      "kendineSor": "Hangi gerçeği daha derinden anlamak istiyorum?"
+    },
+    "pluton.zorlayici.merkur": {
+      "baslik": "Zihinsel baskı",
+      "tema": "Düşüncelerinin yoğunlaşabileceği, iletişimde güç mücadelelerinin yaşanabileceği bir dönem.",
+      "nasilHissettirebilir": "Takılıp kalan düşünceler ya da ikna çabaları yorucu olabilir. Önemli konuşmalar gergin geçebilir. Bu dönem, sözün gücünü sorumlulukla kullanmayı öğretir.",
+      "neIcinUygun": [
+        "Zihnini rahatlatan pratikler",
+        "Zor konuşmalara hazırlıklı girmek",
+        "Düşüncelerini yazarak boşaltmak"
+      ],
+      "nelereDikkat": [
+        "Tartışmayı kazanmak için her şeyi yapmak",
+        "Şüpheciliği abartmak"
+      ],
+      "kendineSor": "Hangi düşünceyi bırakmam gerekiyor?"
+    },
+    "pluton.destekleyici.merkur": {
+      "baslik": "Keskin zihin",
+      "tema": "Analiz gücünün, odağının ve ikna yeteneğinin arttığı bir dönem.",
+      "nasilHissettirebilir": "Karmaşık konuları çözmek, araştırmak ve derinlemesine düşünmek kolaylaşır. Sözlerin insanları etkileyebilir. Stratejik planlama için çok uygun bir dönem.",
+      "neIcinUygun": [
+        "Bir araştırma ya da analiz projesi",
+        "Önemli bir müzakere yürütmek",
+        "Derin bir konuyu öğrenmek"
+      ],
+      "nelereDikkat": [
+        "Fazla eleştirel olmak",
+        "İkna gücünü kötüye kullanmak"
+      ],
+      "kendineSor": "Bu odağı hangi soruyu çözmek için kullanacağım?"
+    },
+    "pluton.kavusum.venus": {
+      "baslik": "Aşkta dönüşüm",
+      "tema": "Sevgi, değerler ve ilişkiler alanında derin bir dönüşüm yaşadığın bir dönem.",
+      "nasilHissettirebilir": "Yoğun ve dönüştürücü bir ilişki gündeme gelebilir ya da var olan ilişkin derinden değişebilir. Neye değer verdiğin köklü biçimde değişebilir. Bu dönem, sevginin en derin hâlini deneyimlemeni sağlar.",
+      "neIcinUygun": [
+        "İlişkinde derin bir bağ kurmak",
+        "Değerlerini yeniden tanımlamak",
+        "Maddi konularda köklü bir düzenleme"
+      ],
+      "nelereDikkat": [
+        "Kıskançlık ve sahiplenme",
+        "Takıntılı bağlanma"
+      ],
+      "kendineSor": "Sevgide neyi dönüştürmeye hazırım?"
+    },
+    "pluton.zorlayici.venus": {
+      "baslik": "Yoğun duygular",
+      "tema": "İlişkilerde kıskançlık, güç ve kontrol konularının öne çıkabileceği bir dönem.",
+      "nasilHissettirebilir": "Sevgi ilişkilerinde yoğunluk, sahiplenme ya da güç mücadeleleri yaşanabilir; maddi konularda da gerilim olabilir. Bu dönem, sağlıklı sevgiyi ve öz değeri öğretir.",
+      "neIcinUygun": [
+        "İlişkideki güç dengesini konuşmak",
+        "Kendi değerini başkasına bağlamamak",
+        "Maddi konularda şeffaf olmak"
+      ],
+      "nelereDikkat": [
+        "Kontrol ve kıskançlık",
+        "Seni küçülten ilişkilerde kalmak"
+      ],
+      "kendineSor": "Sevgide kendimi nerede küçültüyorum?"
+    },
+    "pluton.destekleyici.venus": {
+      "baslik": "Derin bağ",
+      "tema": "İlişkilerde derinliğin, tutkunun ve sadakatin güçlendiği bir dönem.",
+      "nasilHissettirebilir": "İlişkilerin daha anlamlı ve köklü hâle gelebilir. Tutku ve yakınlık derinleşir. Maddi konularda da uzun vadeli ve güçlü adımlar atabilirsin.",
+      "neIcinUygun": [
+        "İlişkini bir sonraki aşamaya taşımak",
+        "Uzun vadeli bir maddi plan yapmak",
+        "Derin ve anlamlı bir dostluk kurmak"
+      ],
+      "nelereDikkat": [
+        "Yoğunluğu sahiplenmeye dönüştürmek",
+        "Fazla ciddiyetle keyfi kaçırmak"
+      ],
+      "kendineSor": "Hangi bağı derinleştirmek istiyorum?"
+    },
+    "pluton.kavusum.mars": {
+      "baslik": "Güçlü irade",
+      "tema": "Enerjinin, iradenin ve kararlılığının çok yoğunlaştığı bir dönem.",
+      "nasilHissettirebilir": "Kendini güçlü, kararlı ve durdurulamaz hissedebilirsin. Hedeflerine derin bir tutkuyla bağlanırsın. Bu gücü yapıcı kullandığında büyük dönüşümler yaratabilirsin.",
+      "neIcinUygun": [
+        "Büyük ve zorlu bir hedefe odaklanmak",
+        "Dayanıklılığını artıran bir antrenman",
+        "Uzun süredir değiştirmek istediğin bir şeyi değiştirmek"
+      ],
+      "nelereDikkat": [
+        "Öfke ve kontrol",
+        "Kendini fiziksel olarak aşırı zorlamak"
+      ],
+      "kendineSor": "Bu iradeyi hangi dönüşüm için kullanacağım?"
+    },
+    "pluton.zorlayici.mars": {
+      "baslik": "Güç çatışması",
+      "tema": "Güç mücadelelerinin, öfkenin ve yoğun çatışmaların gündeme gelebileceği bir dönem.",
+      "nasilHissettirebilir": "Başkalarıyla güç çatışmaları yaşayabilir ya da içinde yoğun bir öfke hissedebilirsin. Engellenmek seni çok zorlayabilir. Bu dönem, öfkeyi dönüştürmeyi ve gücü bilinçli kullanmayı öğretir.",
+      "neIcinUygun": [
+        "Öfkeni fiziksel aktiviteyle atmak",
+        "Çatışmalarda geri çekilip düşünmek",
+        "Gerekirse destek almak"
+      ],
+      "nelereDikkat": [
+        "Güç savaşlarına girmek",
+        "Riskli davranışlar"
+      ],
+      "kendineSor": "Öfkem bana neyi korumam gerektiğini söylüyor?"
+    },
+    "pluton.destekleyici.mars": {
+      "baslik": "Kararlı dönüşüm",
+      "tema": "Kararlılığının ve dayanıklılığının arttığı, büyük işleri başarabileceğin bir dönem.",
+      "nasilHissettirebilir": "Zorlu hedefleri gerçekleştirmek için gereken irade sende var. Enerjin odaklı ve derin. Uzun vadeli projelerde kalıcı sonuçlar alabilirsin.",
+      "neIcinUygun": [
+        "Zorlu bir projeyi tamamlamak",
+        "Kötü bir alışkanlığı kalıcı olarak bırakmak",
+        "Fiziksel bir hedefe çalışmak"
+      ],
+      "nelereDikkat": [
+        "Aşırı hırslı olmak",
+        "Başkalarının sınırlarını zorlamak"
+      ],
+      "kendineSor": "Hangi büyük işi şimdi başarabilirim?"
+    },
+    "mars.kavusum.gunes": {
+      "baslik": "Enerji patlaması",
+      "tema": "Enerjinin, cesaretinin ve harekete geçme isteğinin yükseldiği kısa ve canlı bir dönem.",
+      "nasilHissettirebilir": "Kendini güçlü, kararlı ve rekabetçi hissedebilirsin. Ertelediğin işlere başlamak kolaylaşır. Sabırsızlık da artabilir; enerjini bir hedefe bağlamak bu dönemi verimli kılar.",
+      "neIcinUygun": [
+        "Yeni bir işe başlamak",
+        "Fiziksel olarak aktif olmak",
+        "Kendin için cesur bir adım atmak"
+      ],
+      "nelereDikkat": [
+        "Aceleyle hata yapmak",
+        "Çatışmaya hızla girmek"
+      ],
+      "kendineSor": "Bu enerjiyi hangi işe vereceğim?"
+    },
+    "mars.zorlayici.gunes": {
+      "baslik": "Gergin günler",
+      "tema": "Sabırsızlığın ve çatışma olasılığının arttığı kısa bir dönem.",
+      "nasilHissettirebilir": "Engellere karşı tahammülün azalabilir, başkalarıyla sürtüşmeler yaşanabilir. Yorgunluk ve gerginlik bir arada gelebilir. Enerjini fiziksel aktiviteye yönlendirmek sana iyi gelir.",
+      "neIcinUygun": [
+        "Spor ya da yoğun hareket",
+        "Tartışmalarda mola vermek",
+        "İş yükünü dengelemek"
+      ],
+      "nelereDikkat": [
+        "Öfkeyle konuşmak",
+        "Dikkatsizlikten doğan küçük kazalar"
+      ],
+      "kendineSor": "Beni gerçekten ne sinirlendiriyor?"
+    },
+    "mars.destekleyici.gunes": {
+      "baslik": "Motivasyon desteği",
+      "tema": "Enerjinin dengeli aktığı, işlerini kolayca ilerlettiğin bir dönem.",
+      "nasilHissettirebilir": "Motivasyonun yüksek, kendine güvenin yerinde olabilir. Fiziksel olarak da kendini iyi hissedebilirsin. Küçük ama etkili adımlar atmak için güzel bir zaman.",
+      "neIcinUygun": [
+        "Bir projeyi hızlandırmak",
+        "Yeni bir spor alışkanlığı başlatmak",
+        "Kendini öne çıkarmak"
+      ],
+      "nelereDikkat": [
+        "Enerjini dağıtmak",
+        "Fazla iş üstlenmek"
+      ],
+      "kendineSor": "Bu hafta neyi bitirmek istiyorum?"
+    },
+    "mars.kavusum.ay": {
+      "baslik": "Duygusal hareketlilik",
+      "tema": "Duygularının hızlandığı, ev ve aile konularında harekete geçmek istediğin kısa bir dönem.",
+      "nasilHissettirebilir": "Duyguların daha ateşli ve tepkisel olabilir. Evde düzenleme, tamir ya da yenileme isteği doğabilir. Duygularını açıkça ifade etmek bu dönem kolaylaşır.",
+      "neIcinUygun": [
+        "Evde bir düzenleme yapmak",
+        "Duygularını açıkça söylemek",
+        "Ailevi bir konuyu çözmek"
+      ],
+      "nelereDikkat": [
+        "Ani duygusal tepkiler",
+        "Aile içinde tartışma"
+      ],
+      "kendineSor": "Hangi duyguyu ifade etmem gerekiyor?"
+    },
+    "mars.zorlayici.ay": {
+      "baslik": "Hassas sinirler",
+      "tema": "Duygusal olarak alıngan ve tepkisel olabileceğin kısa bir dönem.",
+      "nasilHissettirebilir": "Küçük şeyler büyük tepkilere yol açabilir. Evde ya da ailede gerginlik yaşanabilir. Kendine biraz alan ve dinlenme tanımak bu dönemi kolaylaştırır.",
+      "neIcinUygun": [
+        "Kendine yalnız zaman ayırmak",
+        "Gerginliği hareketle atmak",
+        "Tepki vermeden önce durmak"
+      ],
+      "nelereDikkat": [
+        "Kırıcı sözler",
+        "Duyguları biriktirip patlatmak"
+      ],
+      "kendineSor": "Bu tepkinin altında hangi ihtiyaç var?"
+    },
+    "mars.destekleyici.ay": {
+      "baslik": "Koruyucu güç",
+      "tema": "Duygusal cesaretinin ve sevdiklerini koruma isteğinin arttığı bir dönem.",
+      "nasilHissettirebilir": "Duygularını harekete dönüştürmek kolaylaşır. Ev ve aile için bir şeyler yapmak sana iyi gelir. Duygusal olarak kendini güçlü hissedebilirsin.",
+      "neIcinUygun": [
+        "Evle ilgili bir işi tamamlamak",
+        "Sevdiklerin için bir şey yapmak",
+        "Duygusal bir konuyu cesaretle açmak"
+      ],
+      "nelereDikkat": [
+        "Aşırı koruyucu olmak",
+        "Başkalarının yerine karar vermek"
+      ],
+      "kendineSor": "Kimi ya da neyi korumak istiyorum?"
+    },
+    "mars.kavusum.yukselen": {
+      "baslik": "Hızlı başlangıç",
+      "tema": "Kendini cesurca ortaya koyduğun, fiziksel enerjinin yükseldiği kısa bir dönem.",
+      "nasilHissettirebilir": "Daha girişken, doğrudan ve hareketli olabilirsin. Yeni bir şeye başlamak için itici gücün var. İnsanlar seni daha iddialı algılayabilir.",
+      "neIcinUygun": [
+        "Yeni bir başlangıç yapmak",
+        "Fiziksel aktiviteyi artırmak",
+        "Kendini savunmak"
+      ],
+      "nelereDikkat": [
+        "Fazla sert görünmek",
+        "Aceleden doğan dikkatsizlikler"
+      ],
+      "kendineSor": "Hangi başlangıcı yapmaya hazırım?"
+    },
+    "mars.zorlayici.yukselen": {
+      "baslik": "Sürtüşme",
+      "tema": "Başkalarıyla çatışma ve rekabetin artabileceği kısa bir dönem.",
+      "nasilHissettirebilir": "İlişkilerde ya da ortaklıklarda gerilim yaşanabilir; karşındakiler daha iddialı görünebilir. Sabrın azalabilir. Tartışmaları yapıcı tutmak bu dönemin anahtarı.",
+      "neIcinUygun": [
+        "Sınırlarını sakin ama net koymak",
+        "Çatışmaları ertelemek yerine çözmek",
+        "Enerjini sporla dengelemek"
+      ],
+      "nelereDikkat": [
+        "Kızgınlıkla karar vermek",
+        "Rekabeti kişiselleştirmek"
+      ],
+      "kendineSor": "Bu çatışmada gerçekten neyi savunuyorum?"
+    },
+    "mars.destekleyici.yukselen": {
+      "baslik": "Canlı enerji",
+      "tema": "Kendini enerjik, cesur ve çekici hissettiğin bir dönem.",
+      "nasilHissettirebilir": "Fiziksel olarak canlı ve hareketli olabilirsin. İnsanlar girişkenliğinden etkilenebilir. Kendini ifade etmek için cesaretin yerinde.",
+      "neIcinUygun": [
+        "Yeni bir spor denemek",
+        "Kendini öne çıkaracak bir adım atmak",
+        "Yeni insanlarla tanışmak"
+      ],
+      "nelereDikkat": [
+        "Sabırsızlık",
+        "Enerjini boşa harcamak"
+      ],
+      "kendineSor": "Enerjimi nasıl görünür kılmak istiyorum?"
+    },
+    "mars.kavusum.mc": {
+      "baslik": "Kariyerde atak",
+      "tema": "Kariyerinde harekete geçme ve öne çıkma isteğinin arttığı bir dönem.",
+      "nasilHissettirebilir": "İş hayatında hırslı ve rekabetçi hissedebilirsin. Önemli bir projeye hız kazandırmak ya da inisiyatif almak için uygun bir zaman. Otoriteyle gerilim yaşamamaya dikkat etmek gerekebilir.",
+      "neIcinUygun": [
+        "Bir projede inisiyatif almak",
+        "Kariyer hedefin için somut bir adım atmak",
+        "Liderlik göstermek"
+      ],
+      "nelereDikkat": [
+        "Yöneticilerle çatışmak",
+        "Tükenene kadar çalışmak"
+      ],
+      "kendineSor": "Kariyerimde hangi hamleyi yapmalıyım?"
+    },
+    "mars.zorlayici.mc": {
+      "baslik": "İşte gerilim",
+      "tema": "İş hayatında baskının, çatışmanın ya da rekabetin artabileceği kısa bir dönem.",
+      "nasilHissettirebilir": "Yöneticilerle, iş arkadaşlarıyla ya da iş yüküyle gerilim yaşanabilir. Ev ile iş arasında sıkışmış hissedebilirsin. Sakin kalmak ve öncelik belirlemek bu dönemi kolaylaştırır.",
+      "neIcinUygun": [
+        "Öncelikleri netleştirmek",
+        "Gerginliği spor ya da hareketle atmak",
+        "Zor konuşmaları planlı yapmak"
+      ],
+      "nelereDikkat": [
+        "İş yerinde öfkeyle tepki vermek",
+        "Aceleyle büyük kararlar almak"
+      ],
+      "kendineSor": "İşte beni bu kadar zorlayan ne?"
+    },
+    "mars.destekleyici.mc": {
+      "baslik": "Verimli çalışma",
+      "tema": "Kariyerinde enerjinin ve verimliliğin arttığı, işlerin hızla ilerlediği bir dönem.",
+      "nasilHissettirebilir": "Çalışma motivasyonun yüksek, hedeflerine odaklanman kolay. Emeğin fark edilebilir. Kısa sürede somut sonuçlar alabilirsin.",
+      "neIcinUygun": [
+        "Zor bir işi bitirmek",
+        "Yeni bir sorumluluk almak",
+        "Kariyer hedefini hızlandırmak"
+      ],
+      "nelereDikkat": [
+        "İlerlerken başkalarını kırmak",
+        "Dinlenmeyi ihmal etmek"
+      ],
+      "kendineSor": "Bu verimliliği hangi hedef için kullanacağım?"
+    },
+    "mars.kavusum.merkur": {
+      "baslik": "Keskin söz",
+      "tema": "Zihninin hızlandığı, düşüncelerini doğrudan ve cesurca ifade ettiğin bir dönem.",
+      "nasilHissettirebilir": "Hızlı düşünür, hızlı konuşur, hızlı karar verirsin. Tartışmalara ve fikir mücadelelerine girme isteğin artabilir. Sözlerin etkili ama keskin olabilir.",
+      "neIcinUygun": [
+        "Bir fikri savunmak",
+        "Hızlı karar gerektiren işler",
+        "Bir yazıya ya da sunuma odaklanmak"
+      ],
+      "nelereDikkat": [
+        "Kırıcı sözler",
+        "Aceleyle karar vermek"
+      ],
+      "kendineSor": "Hangi fikrimi cesurca söylemeliyim?"
+    },
+    "mars.zorlayici.merkur": {
+      "baslik": "Tartışmalı günler",
+      "tema": "İletişimde gerginliğin ve tartışmaların artabileceği kısa bir dönem.",
+      "nasilHissettirebilir": "Sözler kolayca yanlış anlaşılabilir, tartışmalar alevlenebilir. Zihinsel olarak gergin ve sabırsız hissedebilirsin. Önemli konuşmaları sakin bir ana bırakmak iyi olur.",
+      "neIcinUygun": [
+        "Yazışmaları göndermeden önce okumak",
+        "Tartışmalarda önce dinlemek",
+        "Zihnini hareketle rahatlatmak"
+      ],
+      "nelereDikkat": [
+        "Öfkeyle mesaj göndermek",
+        "Yolda ve trafikte dikkatsizlik"
+      ],
+      "kendineSor": "Bu tartışmada kazanmak mı istiyorum, anlaşmak mı?"
+    },
+    "mars.destekleyici.merkur": {
+      "baslik": "Hızlı zihin",
+      "tema": "Zihinsel enerjinin, kararlılığın ve iletişim gücünün arttığı bir dönem.",
+      "nasilHissettirebilir": "Kararlarını hızlı ve net verebilirsin. Fikirlerini savunmak, pazarlık yapmak ya da yazmak kolaylaşır. Zihinsel olarak verimli ve keskinsin.",
+      "neIcinUygun": [
+        "Bir müzakere yürütmek",
+        "Bir yazıyı ya da sunumu bitirmek",
+        "Hızlı öğrenme gerektiren bir işe girişmek"
+      ],
+      "nelereDikkat": [
+        "Fazla hızlı konuşmak",
+        "Ayrıntıları atlamak"
+      ],
+      "kendineSor": "Bu hafta hangi konuşmayı yapmalıyım?"
+    },
+    "mars.kavusum.venus": {
+      "baslik": "Tutku zamanı",
+      "tema": "Çekimin, tutkunun ve sosyal enerjinin arttığı kısa bir dönem.",
+      "nasilHissettirebilir": "Romantik ve fiziksel çekim güçlenebilir. İlişkilerde daha istekli ve girişken olabilirsin. Sosyal hayatın hareketlenir.",
+      "neIcinUygun": [
+        "İlişkine tutku katmak",
+        "Hoşlandığın kişiye adım atmak",
+        "Yaratıcı bir işe enerji vermek"
+      ],
+      "nelereDikkat": [
+        "Dürtüsel harcamalar",
+        "İlişkide aceleci davranmak"
+      ],
+      "kendineSor": "Neyi gerçekten arzuluyorum?"
+    },
+    "mars.zorlayici.venus": {
+      "baslik": "İlişkide sürtüşme",
+      "tema": "İlişkilerde gerginliğin, kıskançlığın ya da isteklerin çatışmasının artabileceği bir dönem.",
+      "nasilHissettirebilir": "Partnerinle ya da yakınlarınla küçük çatışmalar yaşanabilir. İstekler ve ihtiyaçlar çatışabilir; harcamalarda dürtüsellik de artabilir.",
+      "neIcinUygun": [
+        "İhtiyaçlarını açıkça konuşmak",
+        "İlişkide ortak bir aktivite yapmak",
+        "Büyük harcamaları ertelemek"
+      ],
+      "nelereDikkat": [
+        "Kıskançlıkla hareket etmek",
+        "Kırgınlıkları biriktirmek"
+      ],
+      "kendineSor": "Bu ilişkide gerçekten neye ihtiyacım var?"
+    },
+    "mars.destekleyici.venus": {
+      "baslik": "Sıcak bağlar",
+      "tema": "İlişkilerde ve sosyal hayatta canlılığın ve uyumun arttığı bir dönem.",
+      "nasilHissettirebilir": "Sevgini ifade etmek ve istediğini dile getirmek kolaylaşır. Sosyal etkinlikler ve romantik buluşmalar keyifli geçebilir. Yaratıcı enerjin de yüksek.",
+      "neIcinUygun": [
+        "Romantik bir plan yapmak",
+        "Sosyal bir etkinlik düzenlemek",
+        "Yaratıcı bir projeye başlamak"
+      ],
+      "nelereDikkat": [
+        "Fazla harcamak",
+        "Yalnızca keyfe odaklanmak"
+      ],
+      "kendineSor": "Sevdiklerime nasıl daha çok zaman ayırabilirim?"
+    },
+    "mars.kavusum.mars": {
+      "baslik": "Yeni enerji döngüsü",
+      "tema": "Mars'ın doğduğun andaki yerine döndüğü, yaklaşık iki yıllık yeni bir enerji döngüsünün başladığı dönem.",
+      "nasilHissettirebilir": "Kendini yenilenmiş, istekli ve harekete hazır hissedebilirsin. Önümüzdeki iki yıl için hedef belirlemenin tam zamanı. Bu dönemde başlattığın şeyler uzun süre enerji taşır.",
+      "neIcinUygun": [
+        "Yeni hedefler koymak",
+        "Yeni bir spor ya da hareket rutini",
+        "Uzun süredir ertelediğin bir işe başlamak"
+      ],
+      "nelereDikkat": [
+        "Her şeye aynı anda başlamak",
+        "Sabırsızlık"
+      ],
+      "kendineSor": "Önümüzdeki iki yıl enerjimi neye adayacağım?"
+    },
+    "mars.zorlayici.mars": {
+      "baslik": "Enerji sınavı",
+      "tema": "Eylemlerinin ve motivasyonunun sınandığı, gerginliğin artabileceği kısa bir dönem.",
+      "nasilHissettirebilir": "Planladığın gibi ilerleyemediğini hissedebilir, kendinle ya da başkalarıyla çatışabilirsin. Bu sürtünme, enerjini nasıl kullandığını gözden geçirmeni sağlar.",
+      "neIcinUygun": [
+        "Hedeflerini gözden geçirmek",
+        "Gerginliği hareketle atmak",
+        "Stratejini yenilemek"
+      ],
+      "nelereDikkat": [
+        "Öfkeyle hareket etmek",
+        "Kendini aşırı zorlamak"
+      ],
+      "kendineSor": "Enerjimi nerede boşa harcıyorum?"
+    },
+    "mars.destekleyici.mars": {
+      "baslik": "Akan güç",
+      "tema": "Enerjinin doğal ve dengeli aktığı, eylemlerinin kolayca sonuç verdiği bir dönem.",
+      "nasilHissettirebilir": "Kendini motive ve odaklı hissedebilirsin. Fiziksel olarak da formda olabilirsin. Başladığın işleri bitirmek kolaylaşır.",
+      "neIcinUygun": [
+        "Bir projeyi tamamlamak",
+        "Fiziksel hedefine yaklaşmak",
+        "Cesaret isteyen bir adım atmak"
+      ],
+      "nelereDikkat": [
+        "Enerjini dağıtmak",
+        "Fazla iş yüklenmek"
+      ],
+      "kendineSor": "Şu an neye enerji vermek bana en çok iyi gelir?"
+    }
+  }
+}

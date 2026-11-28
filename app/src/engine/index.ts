@@ -38,7 +38,18 @@ export type SignPeriod = {
 export type AspectKey = 'conjunction' | 'sextile' | 'square' | 'trine' | 'opposition';
 export type Aspect = { key: AspectKey; name: string; angle: number; orb: number };
 
+export type TransitGroup = 'kavusum' | 'zorlayici' | 'destekleyici';
+export type TransitPhase = 'yaklasiyor' | 'zirvede' | 'cozuluyor';
+export type TransitPeriod = {
+  planet: BodyKey; planetName: string; point: BodyKey | 'asc' | 'mc'; group: TransitGroup;
+  aspect: AspectKey; angle: number; orb: number;
+  start: Date; end: Date; entersAt: Date; startEstimated: boolean; endEstimated: boolean;
+  passes: number; exacts: Date[]; peakStart: Date; peakEnd: Date;
+  status: 'active' | 'upcoming'; phase: TransitPhase; orbNow: number | null; progress: number; score: number;
+};
+
 export type ZodiaEngine = {
+  transitPeriods(chart: Chart, date?: Date, opts?: { horizonMonths?: number }): TransitPeriod[];
   ASPECTS: { key: AspectKey; name: string; angle: number }[];
   aspectBetween(a: number, b: number, orb?: number): Aspect | null;
   houseOf(lon: number, cusps: number[]): number;

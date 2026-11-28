@@ -9,7 +9,7 @@ const projectRoot = __dirname;
 const repoRoot = path.resolve(projectRoot, '..');
 
 const config = getDefaultConfig(projectRoot);
-config.watchFolders = [path.join(repoRoot, 'engine'), path.join(repoRoot, 'vendor')];
+config.watchFolders = [path.join(repoRoot, 'engine'), path.join(repoRoot, 'vendor'), path.join(repoRoot, 'content')];
 config.resolver.nodeModulesPaths = [path.join(projectRoot, 'node_modules')];
 
 module.exports = config;
