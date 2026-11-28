@@ -4,7 +4,6 @@
  * Bu metinler şimdilik şablon; AI yorumları yol haritası 3. adımda gelecek.
  */
 
-
 export type SignData = {
   el: string;
   ruler: string;
@@ -316,3 +315,73 @@ export const A_TONE: Record<string, string> = {
   square: 'zorlanarak büyüyor',
   opposition: 'denge arayışına giriyor',
 };
+
+// ── Uyum tabloları (index.html'den aktarıldı) ──
+export const MODALITIES: Record<string, string> = {
+  Koç: 'Kardinal',
+  Boğa: 'Sabit',
+  İkizler: 'Değişken',
+  Yengeç: 'Kardinal',
+  Aslan: 'Sabit',
+  Başak: 'Değişken',
+  Terazi: 'Kardinal',
+  Akrep: 'Sabit',
+  Yay: 'Değişken',
+  Oğlak: 'Kardinal',
+  Kova: 'Sabit',
+  Balık: 'Değişken',
+};
+
+export const EL_COMPAT: Record<string, Record<string, number>> = {
+  Ateş: { Ateş: 90, Hava: 85, Toprak: 50, Su: 45 },
+  Hava: { Ateş: 85, Hava: 80, Toprak: 55, Su: 60 },
+  Toprak: { Ateş: 50, Hava: 55, Toprak: 88, Su: 85 },
+  Su: { Ateş: 45, Hava: 60, Toprak: 85, Su: 90 },
+};
+
+export const MOD_COMPAT: Record<string, Record<string, number>> = {
+  Kardinal: { Kardinal: 65, Sabit: 70, Değişken: 80 },
+  Sabit: { Kardinal: 70, Sabit: 60, Değişken: 75 },
+  Değişken: { Kardinal: 80, Sabit: 75, Değişken: 70 },
+};
+
+export const SYN_DESC: Record<string, Record<string, string>> = {
+  'sun-moon': {
+    at: 'Güneş enerjin, diğer kişinin duygusal dünyasını besliyor — birbirinizi tamamlıyorsunuz.',
+    trine: 'Güneş-Ay trinesi: ilişkide doğal bir akış ve duygusal uyum var.',
+    sextile: 'Güneş-Ay sekstili: birbirinizi desteklemek için iyi bir temel.',
+    square: 'Güneş-Ay karesi: ego ile duygular zaman zaman çatışabilir.',
+    opposition: 'Güneş-Ay karşıtlığı: birbirinizi tamamlıyorsunuz ama denge gerekiyor.',
+    conjunction: 'Güneş-Ay kavuşumu: birbirinizle derin bir rezonans hissediyorsunuz.',
+  },
+  'venus-mars': {
+    trine: 'Venüs-Mars trinesi: fiziksel ve duygusal çekim çok güçlü.',
+    sextile: 'Venüs-Mars sekstili: aralarındaki çekim doğal ve akıcı.',
+    square: 'Venüs-Mars karesi: güçlü bir çekim var ama sürtüşme de kaçınılmaz.',
+    opposition: 'Venüs-Mars karşıtlığı: manyetik bir çekim, ama farklı ihtiyaçlar.',
+    conjunction: 'Venüs-Mars kavuşumu: tutkulu ve yoğun bir bağ.',
+  },
+  'sun-sun': {
+    trine: 'Aynı elementi paylaşıyorsunuz — değerleriniz ve yaşam felsefeleri benzer.',
+    sextile: 'Güneş sekstili: birbirinizin büyümesini destekliyorsunuz.',
+    square: 'Güneş karesi: birbirinizi meydan okutuyorsunuz — büyütücü ama zorlu.',
+    opposition: 'Güneş karşıtlığı: farklı kişilikler, ama birbirini tamamlama potansiyeli.',
+    conjunction: 'Aynı güneş burcu: benzer değerler ve yaşam yönü.',
+  },
+  'moon-moon': {
+    conjunction: 'Ay kavuşumu: duygusal dünyanız birbirine çok yakın, derin bir anlayış var.',
+    trine: 'Ay trinesi: birbirinizin iç dünyasını sezgisel olarak anlıyorsunuz.',
+    sextile: 'Ay sekstili: duygusal destek doğal geliyor.',
+    square: 'Ay karesi: farklı duygusal ihtiyaçlar — anlayış gerektirir.',
+    opposition: 'Ay karşıtlığı: farklı duygusal tepkiler, ama tamamlayıcı olabilir.',
+  },
+};
+
+export const COMPAT_TEASERS: ((a: string, b: string, score: number) => string)[] = [
+  (a: string, b: string, score: number) =>
+    `${a} ve ${b} arasındaki dinamik düşündüğünden ${score > 65 ? 'çok daha' : 'biraz daha'} karmaşık. Element uyumunun ötesinde, Mars ve Venüs açıları ilişkinin gerçek dokusunu belirliyor.`,
+  (a: string, b: string, score: number) =>
+    `İlk bakışta ${score > 70 ? 'güçlü bir uyum' : 'zorlu bir gerilim'} görünüyor — ama asıl hikaye Ay bağlantılarında gizli. ${a}'in iç dünyası ile ${b}'in enerjisi gerçekte nasıl konuşuyor?`,
+  (a: string, b: string, score: number) =>
+    `Bu iki harita arasında ${score > 65 ? 'sıradan dışı bir rezonans' : 'ilginç bir karşıtlık'} var. Derin analiz, hangi alanda büyüyeceğinizi ve nerede kendiniz kalacağınızı gösteriyor.`,
+];
