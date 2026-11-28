@@ -31,18 +31,7 @@ export type BirthInfo = {
 };
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const pad = (n: number) => String(n).padStart(2, '0');
 
-export const toDateValue = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export const toTimeValue = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-export const fromDateValue = (v: string) => {
-  const [y, m, d] = v.split('-').map(Number);
-  return new Date(y, m - 1, d, 12, 0);
-};
-export const fromTimeValue = (v: string) => {
-  const [h, m] = v.split(':').map(Number);
-  return new Date(2000, 0, 1, h, m);
-};
 
 /** "1994-03-14" → "14 Mart 1994" */
 export function formatDateTR(v: string) {

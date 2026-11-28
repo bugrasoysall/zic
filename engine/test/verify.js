@@ -95,5 +95,31 @@ console.log('7) Döngüler (28 Kas 2026): ' + ['sun', 'jupiter', 'saturn', 'nort
 ok(cy.saturn.sign === 'Koç' && cy.saturn.start.toISOString().startsWith('2026-02-1'), 'Satürn Koç girişi 14 Şub 2026 bekleniyordu');
 ok(cy.jupiter.sign === 'Aslan', 'Jüpiter Aslan bekleniyordu');
 
+// 8) Gece yarısına yakın saatler × 2016 öncesi yaz/kış tarihleri
+// Kullanıcının girdiği yerel saat aynen motora gider; UTC'ye çeviriyi yalnızca motor yapar.
+// Beklenen UTC bağımsız kaynaktan: Node/ICU saat dilimi veritabanı (Europe/Istanbul).
+console.log('8) Gece yarısı saatleri (00:05, 00:50, 23:50) × yaz/kış tarihleri');
+const icuWall = (ms) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+};
+const midDates = [[1975, 1, 15], [1975, 7, 15], [1983, 7, 20], [1994, 3, 14], [1994, 7, 14], [2000, 1, 1], [2007, 10, 28], [2015, 11, 8], [2016, 1, 15], [2016, 9, 7], [2026, 11, 28]];
+const midTimes = [[0, 5], [0, 50], [23, 50]];
+let midN = 0;
+for (const [y, mo, d] of midDates) for (const [h, mi] of midTimes) {
+  const wall = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')} ${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`;
+  // ICU'ya göre bu yerel saate denk gelen UTC anları (belirsiz saatte iki aday olabilir)
+  const cands = [120, 180, 240].map(o => Date.UTC(y, mo - 1, d, h, mi) - o * 60000).filter(ms => icuWall(ms) === wall);
+  const ch = E.computeChart({ year: y, month: mo, day: d, hour: h, minute: mi, lat: 41.0082, lon: 28.9784 });
+  const got = new Date(ch.utc).getTime();
+  ok(cands.length > 0 && cands.includes(got), `${wall} İstanbul → motor ${new Date(got).toISOString()} (UTC+${ch.utcOffsetMinutes / 60}), ICU adayları ${cands.map(ms => new Date(ms).toISOString()).join(' / ')}`);
+  // Motor, girilen yerel saati olduğu gibi geri vermeli (UTC + ofset = girilen saat)
+  const back = new Date(got + ch.utcOffsetMinutes * 60000);
+  ok(back.getUTCHours() === h && back.getUTCMinutes() === mi && back.getUTCDate() === d, `${wall}: yerel saat geri dönüşte değişti`);
+  midN++;
+}
+console.log(`   ${midN} durum ICU ile karşılaştırıldı (örnek: 1994-03-14 00:50 → ${new Date(E.computeChart({ year: 1994, month: 3, day: 14, hour: 0, minute: 50, lat: 41, lon: 29 }).utc).toISOString().slice(0, 16)}Z, UTC+2)`);
+
 console.log(fails ? `\nSONUÇ: ${fails} kontrol BAŞARISIZ` : '\nSONUÇ: tüm kontroller geçti ✓');
 process.exit(fails ? 1 : 0);

@@ -1,7 +1,15 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { createElement, useState } from 'react';
 import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
-import { formatDateTR, fromDateValue, fromTimeValue, MAX_YEAR, MIN_YEAR, toDateValue, toTimeValue } from '../data/birth';
+import { formatDateTR, MAX_YEAR, MIN_YEAR } from '../data/birth';
+import {
+  dateValueToPickerDate,
+  PICKER_TIME_ZONE,
+  pickerDateToDateValue,
+  pickerDateToTimeValue,
+  timeValueToPickerDate,
+  todayPickerDate,
+} from '../data/time';
 import { color, font, radius } from '../theme';
 import { InputField } from './InputField';
 import { Sheet } from './Sheet';
@@ -26,9 +34,10 @@ export function DateTimeField({ mode, label, value, onChange, error, defaultValu
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Date>(() => parse(value || defaultValue));
   const display = value ? (mode === 'date' ? formatDateTR(value) : value) : 'Seç';
-  const serialize = (d: Date) => (mode === 'date' ? toDateValue(d) : toTimeValue(d));
+  // Saat/tarih metin olarak saklanır; seçiciyle konuşurken saat diliminden bağımsız UTC çerçevesi kullanılır (data/time.ts).
+  const serialize = (d: Date) => (mode === 'date' ? pickerDateToDateValue(d) : pickerDateToTimeValue(d));
   function parse(v: string) {
-    return mode === 'date' ? fromDateValue(v) : fromTimeValue(v);
+    return mode === 'date' ? dateValueToPickerDate(v) : timeValueToPickerDate(v);
   }
 
   const openPicker = () => {
@@ -36,7 +45,7 @@ export function DateTimeField({ mode, label, value, onChange, error, defaultValu
     setOpen(true);
   };
 
-  const limits = mode === 'date' ? { minimumDate: new Date(MIN_YEAR, 0, 1), maximumDate: new Date() } : {};
+  const limits = mode === 'date' ? { minimumDate: dateValueToPickerDate(`${MIN_YEAR}-01-01`), maximumDate: todayPickerDate() } : {};
 
   return (
     <View style={style}>
@@ -54,6 +63,7 @@ export function DateTimeField({ mode, label, value, onChange, error, defaultValu
           mode={mode}
           value={draft}
           is24Hour
+          timeZoneName={PICKER_TIME_ZONE}
           {...limits}
           onValueChange={(_, d) => {
             setOpen(false);
@@ -90,6 +100,7 @@ export function DateTimeField({ mode, label, value, onChange, error, defaultValu
               value={draft}
               locale="tr-TR"
               is24Hour
+          timeZoneName={PICKER_TIME_ZONE}
               themeVariant="dark"
               textColor={color.text}
               {...limits}
