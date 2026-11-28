@@ -40,7 +40,11 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Alt menü: 4 sekme (Harita, Kişilik, Uyum, Döngüler), ikonsuz kelimeler; aktif sekme sarı pill, 900 italik.
 - Dokunma alanları en az 44 px. Parıltı/gölge ve gradyan yok.
 
-**İkon:** "Z + Orbital" bu paletle: mor zemin, beyaz Z, sarı yörünge yayı ve nokta (Açılış ekranındaki gibi). Figma'da final çıktıları henüz üretilmedi.
+**İkon: "Ay ısırığı" (B2), 28 Kasım 2026'da üretildi.** İtalik kalın Z; sağ üst köşesinden ay gibi bir "ısırık" alınmış, yanında Elektrik Mor (`#9D6BFF`) nokta. Mağaza ikonunda sarı zemin (`#E6FF2B`) üstünde Gece Moru Z; koyu zeminde sarı Z.
+- Paket: `~/Desktop/Claude/App Developer/Zodia/zodia-ikon-paketi/` (kaynak SVG'ler, ios, android, web, expo klasörleri; açıklama `BENIOKU.md`).
+- Expo'ya bağlandı (`app/assets/`, `app/app.json`): `icon.png`, iOS karanlık mod `icon-dark.png` (paketteki `AppIcon-1024-koyu.png`), Android uyarlanabilir ikon `adaptive-icon.png` + zemin `#E6FF2B` + tek renk `monochrome-icon.png`, açılış görseli `splash-icon.png` zemin `#150A2B`, web `favicon.png`.
+- Mağaza ikonları köşesi yuvarlatılmadan ve saydamlık olmadan verilir; köşeleri iOS ve Android keser.
+- Uygulama içindeki logo (Açılış ve Karşılama ekranlarındaki `Logo` bileşeni) hâlâ eski "Z + Orbital" çizimi; yeni işarete geçip geçmeyeceği Buğra'nın kararı.
 
 **Reddedilenler:** Arctic Ink (siyah-beyaz + mavi), altın/siyah "Vogue", Cormorant Garamond, DM Sans, Sora.
 
@@ -50,6 +54,15 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Hesaplar motordan gelir: `chartFromInputs()` adaptörü → `ZodiaEngine.computeChart()`. Çark `drawWheel()` (Placidus evleri; Yükselen solda). Harita üstündeki küçük çark B3'teki gibi dekoratiftir.
 - Kayıt `localStorage`: `zodia_chart` (yalnızca ad, tarih, saat, şehir; açılışta yeniden hesaplanır) ve `zodia_compat_profiles`.
 - Claude API çağrısı kaldırıldı (anahtarsız ve güvensizdi). AI yorumları yol haritası 3. adımda Supabase Edge Function ile gelecek; o zamana kadar "Bugün" ve "Döngüler" metinleri motorun gerçek konumlarından şablonla üretiliyor.
+
+## Expo uygulaması (`app/`, yol haritası 2. adım, 28 Kasım 2026'da başladı)
+- Expo SDK 58, TypeScript, Expo Router. Çalıştırma: `cd app && npx expo start`, iPhone'da Expo Go ile QR okut. Kontrol: `npx tsc --noEmit`, `npx expo lint`.
+- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik`, `uyum`, `donguler` şimdilik "sıradaki adımda" yer tutucusu.
+- Veri `app/src/data/`: `birth.ts` (şehirler, AsyncStorage `zodia_chart`), `content.ts` (index.html'den aktarılan metin tabloları: SD, PLANET_INFO, MOON_DAY, ekler), `reading.ts` (açılar, Bugün metni, derece biçimi), `use-birth-chart.ts`.
+- Tema: `app/src/theme/tokens.ts` (color/radius/space) ve `typography.ts` (metin stilleri: `Display/Sign`, `Heading/L`...). Figma adlarıyla eşleşmesi henüz doğrulanmadı (yalnızca `color/bg` okundu); Figma sınırı açılınca `get_variable_defs` ile kontrol et. RN'de her ağırlık/italik ayrı font dosyası; `font.*` kullan.
+- Bileşenler `app/src/components/`: Button (Primary/Secondary/OnAccent), Chip, NavItem, NavBar, InputField, SignCell; ayrıca Logo, StarField, AppText, BackButton, Sheet (alttan panel, Figma'da yok), DateTimeField, CityField, OrbitLoader, DecoWheel/ChartWheel.
+- Motor kopyalanmadı: `app/src/engine/index.ts` kökteki `engine/zodia-engine.js`'i `require` eder (index.html ile tek kopya). `metro.config.js` bu yüzden `engine/` ve `vendor/` klasörlerini izler.
+- Figma MCP Starter planında günlük çağrı sınırı düşük; sınır dolunca canvas dosyaları (keşif arşivi) yedek referanstır. Bileşen ölçüleri şimdilik canvas + index.html'den alındı; sınır açılınca Figma ile karşılaştırılacak.
 
 ## Hesap motoru (Kasım 2026'da yazıldı)
 - `engine/zodia-engine.js` (Astronomy Engine üzerine; `vendor/` içinde). Test: `node engine/test/verify.js`.
@@ -65,7 +78,7 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 
 ## Yol haritası
 1. **Hesap motoru:** jeosentrik gezegen konumları (Astronomy Engine — MIT lisansı; Swiss Ephemeris AGPL olduğu için kullanma), gerçek Rx (hıza göre), ev sistemi (Placidus, yüksek enlemde Whole Sign'a düş), tarihe göre Türkiye saat dilimi, dinamik transitler. Bilinen haritalarla doğrula. Motoru UI'dan ayrı bir modül olarak yaz ki taşınabilsin.
-2. **Yeni yapı:** Expo (React Native) — iOS, Android ve web tek kod. Mor Sis tasarım sistemini tema dosyasına ve bileşenlere çevir, ekranları canvas'taki referanslara göre kur, harita çarkını detaylandır. Mevcut `index.html` de Mor Sis'te; Expo'ya taşırken ekran yapısı ve metinler oradan alınabilir.
+2. **Yeni yapı:** Expo (React Native) — iOS, Android ve web tek kod. Mor Sis tasarım sistemini tema dosyasına ve bileşenlere çevir, ekranları Figma dosyasındaki ekranlara göre kur, harita çarkını detaylandır. Mevcut `index.html` de Mor Sis'te; Expo'ya taşırken ekran yapısı ve metinler oradan alınabilir.
 3. **Backend:** Supabase — üyelik, profil senkronu; Claude API çağrıları Supabase Edge Function üzerinden (anahtar asla istemcide olmasın). KVKK metni (doğum verisi kişisel veri).
 4. **Farklılaşan içerik:** The Pattern tarzı derin analiz, uyum raporu, zamanlama/döngüler.
 5. **Premium ve yayın:** RevenueCat ile abonelik; önce Google Play, sonra App Store.
