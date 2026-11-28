@@ -73,8 +73,7 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - **Açı çizgisi yok.** Açı gezegenin yerinden okunur: kavuşumda öğenin üstünde, zorlayıcıda karşı köşede, destekleyicide çapraz yakında.
 - **Faz = ışık:** yaklaşıyor şafak, zirvede gece, çözülüyor alacakaranlık.
 - Gradyan/parıltı yok; hacim sağ altta düz renkli gölge hilaliyle, ışık sol üstten. Gezegen manzaraya ve sol üstteki geri butonuna değmez.
-- Dosyalar: `assets/illustrasyon/` (kurallar `BENIOKU.md`, uygulama katmanları `expo/`; Figma örnek sahneleri ve matrisler Buğra'daki `zodia-dongu-illustrasyon` paketinde). Yerleşim `yerlesim.ts` (doğrudan kullanılır; `sahneler.json` ile 126/126 aynı). SVG'ler `cd app && npm run illustrasyon` ile `app/src/illustration/layers.ts`'e aktarılır; SVG değişince bunu çalıştır, `npm test` eşitliği denetler.
-- Kod: `app/src/illustration/scene.ts` katmanları sırayla tek SVG'de birleştirir ve her sahnedeki kimlikleri (`clipPath`) benzersiz yapar; bileşen `<TransitSahnesi gezegen nokta grup faz />`. Detay ekranı `app/src/app/dongu/[id].tsx`.
+- Kod (29.11.2026, Buğra'nın verdiği tek dosya çözüm): `app/src/components/donguler/sahneSvg.ts` (katmanlar metin olarak + `yerlesim()`) ve `TransitSahnesi.tsx` (SvgXml). Bu iki dosyanın içeriği DEĞİŞTİRİLMEZ. Değerler transit anahtarından (`saturn.zorlayici.ay` → gezegen, grup, nokta) ve dönemin fazından; her ekran `uid` ile benzersiz clipPath kimliği verir. Detay ekranı `app/src/app/dongu/[id].tsx`. Eski `assets/illustrasyon` sistemi kaldırıldı (Git geçmişinde).
 
 ## Hesap motoru (Kasım 2026'da yazıldı)
 - `engine/zodia-engine.js` (Astronomy Engine üzerine; `vendor/` içinde). Test: `node engine/test/verify.js`.

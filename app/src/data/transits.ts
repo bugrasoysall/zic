@@ -5,6 +5,7 @@
  */
 import library from '../../../content/transits.tr.json';
 import Engine, { type Chart, type TransitPeriod, type TransitPhase } from '../engine';
+import type { Faz, Gezegen, Grup, Nokta } from '../components/donguler/sahneSvg';
 import { AY_KISA, AY_UZUN, DAT } from './content';
 
 export type TransitText = {
@@ -72,14 +73,10 @@ export function getCyclePeriods(birthKey: string, chart: Chart, now: Date): Cycl
 export const cachedCyclePeriods = (birthKey: string, now: Date) =>
   cache?.key === `${birthKey}|${now.toDateString()}` ? cache.periods : null;
 
-/** İllüstrasyon anahtarları (assets/illustrasyon ile aynı adlar). */
+/** İllüstrasyon değerleri transit anahtarından: "saturn.zorlayici.ay" → gezegen, grup, nokta; faz dönemin fazı. */
 export function sceneOf(p: CyclePeriod) {
-  return {
-    gezegen: PLANET_KEY[p.planet] as 'jupiter' | 'saturn' | 'uranus' | 'neptun' | 'pluton' | 'mars',
-    nokta: POINT_KEY[p.point] as 'gunes' | 'ay' | 'yukselen' | 'mc' | 'merkur' | 'venus' | 'mars',
-    grup: p.group,
-    faz: p.phase,
-  };
+  const [gezegen, grup, nokta] = p.key.split('.') as [Gezegen, Grup, Nokta];
+  return { gezegen, grup, nokta, faz: p.phase as Faz };
 }
 
 // Kavuşum cümlesi için "-la/-le" hâli: "Satürn, Ay'ınla kavuşuyor"

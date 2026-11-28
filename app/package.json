@@ -36,7 +36,6 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "test": "node --import ./test/register.mjs --test test/*.test.ts",
-    "illustrasyon": "node scripts/build-illustrasyon.mjs",
     "web:build": "expo export --platform web --clear && node scripts/web-postbuild.mjs",
     "yayinla": "bash scripts/deploy-web.sh"
   },

@@ -1,16 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { AppText } from '../../components';
 import { aspectSentence, cachedCyclePeriods, dateRange, getCyclePeriods, periodId, sceneOf, type CyclePeriod } from '../../data/transits';
 import { useBirthChart } from '../../data/use-birth-chart';
-import { TransitSahnesi } from '../../illustration/TransitSahnesi';
+import TransitSahnesi from '../../components/donguler/TransitSahnesi';
 import { color, font, highlightCorners, minTouch, radius, space } from '../../theme';
 
 /**
- * Döngü detay ekranı. Üstte "ruh hâli peyzajı" sahnesi (assets/illustrasyon), altında
+ * Döngü detay ekranı. Üstte "ruh hâli peyzajı" sahnesi (components/donguler/TransitSahnesi), altında
  * tarih aralığı, başlık, açı cümlesi, 3 parçalı faz çubuğu ve content/transits.tr.json metinleri.
  * Bölümler kart değil, ince çizgilerle ayrılır.
  */
@@ -59,11 +59,12 @@ const PHASES = [
 
 function Detail({ p }: { p: CyclePeriod }) {
   const insets = useSafeAreaInsets();
+  const sceneUid = `s${useId().replace(/[^a-zA-Z0-9]/g, '')}`; // aynı ekranda birden fazla sahne olursa clipPath kimlikleri çakışmasın
   const t = p.text;
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + space.xxxl }}>
       <View>
-        <TransitSahnesi {...sceneOf(p)} />
+        <TransitSahnesi {...sceneOf(p)} uid={sceneUid} />
         <BackPill />
       </View>
 
