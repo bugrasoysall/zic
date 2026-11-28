@@ -28,6 +28,8 @@ export type BirthInfo = {
   date: string; // YYYY-AA-GG
   time: string; // SS:DD
   city: CityKey;
+  /** false: eski sitede saat boş bırakılmış (12:00 varsayıldı). Uygulamanın formu saati her zaman ister. */
+  timeKnown?: boolean;
 };
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -56,7 +58,7 @@ export function chartFromBirth(b: BirthInfo): Chart {
   const [year, month, day] = b.date.split('-').map(Number);
   const [hour, minute] = b.time.split(':').map(Number);
   const { lat, lon } = CITIES[b.city];
-  return Engine.computeChart({ year, month, day, hour, minute, lat, lon, timeKnown: true });
+  return Engine.computeChart({ year, month, day, hour, minute, lat, lon, timeKnown: b.timeKnown !== false });
 }
 
 // ── Kayıt: yalnızca bu cihazda. Harita her açılışta yeniden hesaplanır. ──
@@ -76,10 +78,11 @@ export function normalizeBirth(v: unknown): BirthInfo | null {
   const o = v as Record<string, unknown>;
   const date = String(o.date ?? o.dateV ?? '');
   const rawTime = String(o.time ?? o.timeV ?? '');
-  const time = /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : '12:00';
+  const known = /^\d{2}:\d{2}$/.test(rawTime);
+  const time = known ? rawTime : '12:00';
   const city = String(o.city ?? '');
   if (!validDate(date) || !(city in CITIES)) return null;
-  return { name: String(o.name ?? ''), date, time, city: city as CityKey };
+  return { name: String(o.name ?? ''), date, time, city: city as CityKey, ...(known && o.timeKnown !== false ? {} : { timeKnown: false }) };
 }
 
 export async function loadBirth(): Promise<BirthInfo | null> {

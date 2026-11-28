@@ -1,0 +1,291 @@
+{
+ "versiyon": "0.1.0",
+ "dil": "tr",
+ "durum": "Güneş 12 burç tamam (28.11.2026). Ay, Yükselen ve gezegenler yazılıyor; eksik anahtarlar için ekran bölümü gizlenir.",
+ "burclar": {
+  "koc": "Koç",
+  "boga": "Boğa",
+  "ikizler": "İkizler",
+  "yengec": "Yengeç",
+  "aslan": "Aslan",
+  "basak": "Başak",
+  "terazi": "Terazi",
+  "akrep": "Akrep",
+  "yay": "Yay",
+  "oglak": "Oğlak",
+  "kova": "Kova",
+  "balik": "Balık"
+ },
+ "katmanlar": {
+  "gunes": {
+   "ad": "Güneş",
+   "soru": "Kim olmak istiyorsun?",
+   "aciklama": "Kimliğin, yaşam enerjin ve seni canlı hissettiren şey.",
+   "sira": 1,
+   "durum": "tamam"
+  },
+  "ay": {
+   "ad": "Ay",
+   "soru": "Neye ihtiyaç duyuyorsun?",
+   "aciklama": "Duygusal ihtiyaçların ve kendini güvende hissettiren şey.",
+   "sira": 2,
+   "durum": "yaziliyor"
+  },
+  "yukselen": {
+   "ad": "Yükselen",
+   "soru": "Dünyaya nasıl görünüyorsun?",
+   "aciklama": "İlk izlenimin ve hayata yaklaşma biçimin. Doğum saati gerektirir.",
+   "sira": 3,
+   "durum": "yaziliyor",
+   "dogumSaatiGerekir": true
+  },
+  "merkur": {
+   "ad": "Merkür",
+   "soru": "Nasıl düşünüp konuşuyorsun?",
+   "sira": 4,
+   "durum": "planlandi"
+  },
+  "venus": {
+   "ad": "Venüs",
+   "soru": "Nasıl seviyor, neye değer veriyorsun?",
+   "sira": 5,
+   "durum": "planlandi"
+  },
+  "mars": {
+   "ad": "Mars",
+   "soru": "Nasıl harekete geçiyorsun?",
+   "sira": 6,
+   "durum": "planlandi"
+  },
+  "jupiter": {
+   "ad": "Jüpiter",
+   "soru": "Nerede büyüyorsun?",
+   "sira": 7,
+   "durum": "planlandi"
+  },
+  "saturn": {
+   "ad": "Satürn",
+   "soru": "Nerede olgunlaşıyorsun?",
+   "sira": 8,
+   "durum": "planlandi"
+  }
+ },
+ "alanlar": {
+  "baslik": "Arketip adı",
+  "ozet": "Tek cümlelik çekirdek (kalın gösterilir)",
+  "nasilGorunur": "Ana paragraf",
+  "gucluYanlar": "Güçlü yanların (3 madde)",
+  "golgeTaraf": "Gölge tarafın (2 madde)",
+  "buyumeYonu": "Büyüme yönü (1 cümle)",
+  "kendineSor": "Kendine sor (1 soru)"
+ },
+ "sentez": {
+  "girdi": "gunes, ay, yukselen anahtarları ve bu metinler; doğum saati kesin değilse yukselen gönderilmez",
+  "cikti": {
+   "portre": "120–160 kelime, 2. tekil şahıs",
+   "motto": "3 kelime"
+  },
+  "kurallar": [
+   "Yeni bilgi uydurma; yalnızca verilen üç metindeki temaları birleştir ya da gerilime sok.",
+   "Kesin kehanet, sağlık, para ya da ilişki hükmü yok.",
+   "Yasaklı kelimeler: kesinlikle, ölüm, hastalık, olacak, garanti, kader.",
+   "Claude'a ad, e-posta, doğum tarihi, saati ya da yeri gönderilmez; yalnızca yerleşim anahtarları ve metinler.",
+   "Yalnızca kullanıcı yapay zekâ onayı verdiyse çağrılır; sonuç hesapta saklanır."
+  ],
+  "sistem_istemi": "Sen Zodia uygulamasının Türkçe yazarısın. Sana bir kişinin Güneş, Ay ve (varsa) Yükselen yerleşimine ait onaylı metinler verilecek. Bu metinleri tek bir kişisel portrede birleştir: 120–160 kelime, \"sen\" diye hitap et, sıcak ama abartısız bir ton kullan. Yerleşimler arasındaki uyumu ya da gerilimi somut bir cümleyle göster (ör. \"Güneş'in hız isterken Ay'ın güven istiyor\"). Metinlerde olmayan bir özellik ekleme. Kehanette bulunma; sağlık, para ve ilişki hakkında kesin hüküm verme. \"kesinlikle, ölüm, hastalık, olacak, garanti, kader\" kelimelerini kullanma. Son olarak bu kişiyi anlatan 3 kelimelik bir motto yaz. Çıktıyı yalnızca şu JSON biçiminde ver: {\"portre\": \"...\", \"motto\": \"...\"}"
+ },
+ "metinler": {
+  "gunes.koc": {
+   "baslik": "Öncü ateş",
+   "ozet": "Kim olduğunu harekete geçerek keşfeden, ilk adımı atmaktan çekinmeyen bir öz.",
+   "nasilGorunur": "Bir şeyi düşünmekle yapmak arasındaki mesafe sende kısadır. Kendini en canlı, bir başlangıcın tam ortasındayken hissedebilirsin. Engel gördüğünde geri çekilmek yerine doğrudan üzerine gitme eğilimin var. Bu cesaret çevrendekilere de güç verir; çoğu zaman yolu ilk açan kişi sen olursun. Kimliğin, beklemekte değil denemekte şekillenir.",
+   "gucluYanlar": [
+    "Hızlı karar verip harekete geçebilmek",
+    "Zor durumlarda öne çıkacak cesaret",
+    "Yeniden başlama gücü"
+   ],
+   "golgeTaraf": [
+    "Başladığını bitirmeden yenisine geçmek",
+    "Sabırsızlığın başkalarını aceleye getirmesi"
+   ],
+   "buyumeYonu": "Başlattığın bir işi sonuna kadar götürmek, cesaretini kalıcı bir güce dönüştürür.",
+   "kendineSor": "Şu an hangi işe başlamak yerine onu bitirmeye ihtiyacım var?"
+  },
+  "gunes.boga": {
+   "baslik": "Sağlam toprak",
+   "ozet": "Kendini istikrar, güven ve somut değer yaratarak tanımlayan, sabırlı bir öz.",
+   "nasilGorunur": "Senin için anlamlı olan şey zamanla büyüyen şeydir. Acele etmeden, adım adım ve kalıcı olanı kurmayı seçebilirsin. Duyularınla dünyaya bağlanırsın: güzel bir yemek, iyi bir kumaş, sakin bir ev sana iyi gelir. Bir kez karar verdiğinde kolay kolay vazgeçmezsin. Bu sadakat ve dayanıklılık, çevrendekilere güvenilir bir liman sunar.",
+   "gucluYanlar": [
+    "Sabırla sonuç alabilmek",
+    "Güvenilir ve sadık olmak",
+    "Somut değer ve konfor yaratabilmek"
+   ],
+   "golgeTaraf": [
+    "Değişime direnirken fırsatları kaçırmak",
+    "Alışkanlıklara fazla bağlanmak"
+   ],
+   "buyumeYonu": "Değişimi tehdit değil, kurduğun zemini genişletme fırsatı olarak gördüğünde gücün katlanır.",
+   "kendineSor": "Hangi alışkanlığım beni korumak yerine artık beni tutuyor?"
+  },
+  "gunes.ikizler": {
+   "baslik": "Meraklı zihin",
+   "ozet": "Kendini sorular, bağlantılar ve fikir alışverişi üzerinden keşfeden hareketli bir öz.",
+   "nasilGorunur": "Zihnin aynı anda birden fazla yöne bakabilir. Yeni bir bilgi, ilginç bir insan ya da farklı bir bakış açısı seni hemen canlandırır. Kendini konuşarak, yazarak ve öğrenerek tanırsın. Uyum sağlama becerin yüksektir; farklı ortamlarda kolayca yer bulabilirsin. Bir konuya bağlanıp kalmaktansa, konular arasında köprü kurmak sana daha doğal gelir.",
+   "gucluYanlar": [
+    "Hızlı öğrenip uyum sağlayabilmek",
+    "İnsanları ve fikirleri birbirine bağlamak",
+    "Esnek ve esprili bir iletişim"
+   ],
+   "golgeTaraf": [
+    "Dağılıp derinleşmeyi ertelemek",
+    "Duyguları düşünceyle geçiştirmek"
+   ],
+   "buyumeYonu": "Merakını bir konuda derinleştirmeye izin verdiğinde, bildiklerin bilgelik hâline gelir.",
+   "kendineSor": "Hangi konuya yüzeyde kalmadan gerçekten dalmak istiyorum?"
+  },
+  "gunes.yengec": {
+   "baslik": "Koruyan kalp",
+   "ozet": "Kendini aidiyet, şefkat ve sevdiklerini kollamak üzerinden tanımlayan duyarlı bir öz.",
+   "nasilGorunur": "Senin için kimlik, kime ve nereye ait olduğunla iç içedir. İnsanların ruh hâlini çabuk sezer, onları korumak için doğal bir istek duyabilirsin. Dışarıdan sakin görünsen de iç dünyan derin ve hareketlidir. Geçmişe, anılara ve aileye değer verirsin. Kendini güvende hissettiğinde son derece cömert, sıcak ve besleyici bir insan olursun.",
+   "gucluYanlar": [
+    "Güçlü sezgi ve duygusal zekâ",
+    "Başkalarına güven veren sıcaklık",
+    "Sevdiklerine sadakat"
+   ],
+   "golgeTaraf": [
+    "Kırılınca içine kapanmak",
+    "Başkalarını korurken kendi ihtiyacını unutmak"
+   ],
+   "buyumeYonu": "Kendine gösterdiğin şefkat, başkalarına verdiğin kadar arttığında iç güvenin sağlamlaşır.",
+   "kendineSor": "Bugün kendime nasıl bakım verebilirim?"
+  },
+  "gunes.aslan": {
+   "baslik": "Parlayan merkez",
+   "ozet": "Kendini yaratıcılık, cömertlik ve kalbini ortaya koyarak ifade eden sıcak bir öz.",
+   "nasilGorunur": "İçinde dışarıya taşmak isteyen bir ışık vardır. Yaptığın işte kendinden bir parça görmek, emeğinin fark edilmesi senin için önemlidir. Sevdiğinde bütün kalbinle sever, desteklediğin insanları cömertçe yüreklendirirsin. Sahneye çıkmak ya da bir ortamın enerjisini yükseltmek sana doğal gelebilir. Kimliğin, içtenlikle yarattığın şeylerde parlar.",
+   "gucluYanlar": [
+    "Yaratıcı ve içten bir ifade",
+    "Başkalarını yüreklendiren cömertlik",
+    "Doğal liderlik ve özgüven"
+   ],
+   "golgeTaraf": [
+    "Takdir görmeyince kendini değersiz hissetmek",
+    "Gururun hatayı kabul etmeyi zorlaştırması"
+   ],
+   "buyumeYonu": "Değerini alkıştan bağımsız hissettiğinde, ışığın daha sakin ve daha kalıcı yanar.",
+   "kendineSor": "Kimse görmese de yapmaktan keyif alacağım şey ne?"
+  },
+  "gunes.basak": {
+   "baslik": "Özenli el",
+   "ozet": "Kendini işe yarar olmak, düzen kurmak ve sürekli gelişmek üzerinden tanımlayan titiz bir öz.",
+   "nasilGorunur": "Ayrıntıları başkalarından önce fark edebilirsin. Bir şeyi daha iyi, daha düzenli, daha işlevsel hâle getirmek sana derin bir tatmin verir. Yardım etmeyi sessizce, gösteriş yapmadan seversin. Zihnin sürekli analiz eder ve geliştirir. Bu yetenek senin en büyük gücündür, ama aynı titizliği kendine yönelttiğinde fazla sert bir eleştirmene dönüşebilir.",
+   "gucluYanlar": [
+    "Ayrıntıyı görme ve düzen kurma",
+    "Güvenilir ve pratik bir yardımseverlik",
+    "Sürekli gelişme isteği"
+   ],
+   "golgeTaraf": [
+    "Kendini hiçbir zaman yeterli bulmamak",
+    "Mükemmeli beklerken başlamayı ertelemek"
+   ],
+   "buyumeYonu": "\"Yeterince iyi\" olanı kabul etmek, emeğinin keyfini çıkarmanın kapısını açar.",
+   "kendineSor": "Kendime bugün hangi konuda daha az sert olabilirim?"
+  },
+  "gunes.terazi": {
+   "baslik": "Denge arayan",
+   "ozet": "Kendini ilişkiler, uyum ve adil olanı bulmak üzerinden keşfeden zarif bir öz.",
+   "nasilGorunur": "Bir ortamdaki dengesizliği hemen hissedebilirsin. İnsanları bir araya getirmek, farklı görüşleri dinleyip ortak bir zemin bulmak sana doğal gelir. Estetik duygun güçlüdür; güzel ve uyumlu olan seni besler. Kendini çoğu zaman başkalarıyla kurduğun bağlar üzerinden tanırsın. Adalet duygun, sessiz ama sağlam bir pusula gibi çalışır.",
+   "gucluYanlar": [
+    "Diplomasi ve arabuluculuk",
+    "Güçlü estetik duygusu",
+    "Adalet ve denge arayışı"
+   ],
+   "golgeTaraf": [
+    "Herkesi memnun etmeye çalışırken kendini kaybetmek",
+    "Karar vermeyi uzun süre ertelemek"
+   ],
+   "buyumeYonu": "Kendi isteğini de terazinin bir kefesine koyduğunda, kurduğun denge gerçek olur.",
+   "kendineSor": "Başkalarını bir kenara bıraktığımda ben ne istiyorum?"
+  },
+  "gunes.akrep": {
+   "baslik": "Derin dönüşüm",
+   "ozet": "Kendini yoğunluk, sadakat ve yüzeyin altındaki gerçeği arayarak tanımlayan güçlü bir öz.",
+   "nasilGorunur": "Yüzeyde kalan ilişkiler ve konuşmalar seni pek tatmin etmez. Bir şeyin ya da birinin özüne inmek istersin. Duyguların yoğundur ama bunları herkese göstermezsin. Zor dönemlerden geçip kendini yeniden kurma gücün vardır. Güvendiğin insanlara derin bir sadakatle bağlanırsın. Kimliğin, yaşadığın dönüşümlerle keskinleşir.",
+   "gucluYanlar": [
+    "Krizlerden güçlenerek çıkabilmek",
+    "Derin sezgi ve gözlem gücü",
+    "Sarsılmaz sadakat"
+   ],
+   "golgeTaraf": [
+    "Güvenmekte zorlanıp kontrolü bırakamamak",
+    "Kırgınlıkları uzun süre taşımak"
+   ],
+   "buyumeYonu": "Kontrolü biraz gevşettiğinde, yoğunluğun seni yormak yerine derinleştirmeye başlar.",
+   "kendineSor": "Hangi kırgınlığı artık bırakmaya hazırım?"
+  },
+  "gunes.yay": {
+   "baslik": "Ufuk yolcusu",
+   "ozet": "Kendini anlam arayışı, özgürlük ve yeni ufuklar keşfederek tanımlayan iyimser bir öz.",
+   "nasilGorunur": "Bildiğinin ötesini merak edersin: başka kültürler, başka fikirler, başka yollar. Hayata büyük resimden bakabilir, zor zamanlarda bile umudu koruyabilirsin. Dürüstlüğün ve neşen insanları kendine çeker. Kısıtlanmış hissettiğinde huzursuzlanırsın; hareket ve öğrenme sana nefes aldırır. Kimliğin, inandığın şeylerin peşinden gittikçe genişler.",
+   "gucluYanlar": [
+    "İyimserlik ve ilham verme gücü",
+    "Öğrenmeye ve keşfe açıklık",
+    "Dürüst ve açık sözlü olmak"
+   ],
+   "golgeTaraf": [
+    "Taahhütten kaçıp yarım bırakmak",
+    "Açık sözlülüğün kırıcı olabilmesi"
+   ],
+   "buyumeYonu": "Özgürlüğünü bir hedefe bağladığında, ufkun yalnızca uzaklaşmaz, yakınlaşır da.",
+   "kendineSor": "Peşinden gittiğim anlam şu an hayatımın neresinde?"
+  },
+  "gunes.oglak": {
+   "baslik": "Sabırlı tırmanış",
+   "ozet": "Kendini sorumluluk, emek ve uzun vadeli hedefler üzerinden tanımlayan kararlı bir öz.",
+   "nasilGorunur": "Zirveye giden yolun uzun olduğunu bilir, yine de yürürsün. Disiplinin ve sorumluluk duygun, genç yaşta bile seni olgun gösterebilir. Somut sonuç almak, söz verdiğini yerine getirmek senin için onur meselesidir. Duygularını hemen göstermesen de güvendiğin insanlar için sağlam bir dayanaksın. Kimliğin zamanla, emeğinle birlikte yükselir.",
+   "gucluYanlar": [
+    "Disiplin ve dayanıklılık",
+    "Güvenilir bir sorumluluk duygusu",
+    "Uzun vadeli planlama"
+   ],
+   "golgeTaraf": [
+    "Kendini yalnızca başarılarıyla ölçmek",
+    "Dinlenmeyi bir zayıflık sanmak"
+   ],
+   "buyumeYonu": "Yolculuğun kendisinden keyif almaya izin verdiğinde, zirve daha az yalnız hissettirir.",
+   "kendineSor": "Hiçbir şey başarmadığım bir günde de kendimi değerli hissedebiliyor muyum?"
+  },
+  "gunes.kova": {
+   "baslik": "Özgün düşünür",
+   "ozet": "Kendini bağımsızlık, yenilik ve topluluk için fark yaratarak tanımlayan özgün bir öz.",
+   "nasilGorunur": "Kalabalığın gittiği yöne sorgusuz gitmek sana uymaz. Alışılmış olanı sorgular, yeni bir yol önerebilirsin. Fikirlerin çoğu zaman zamanının biraz ilerisindedir. İnsanlara ve topluma karşı güçlü bir sorumluluk hissedersin, ama birebir yakınlıkta mesafeni korumayı seversin. Kimliğin, kendin olmakta ısrar ettikçe netleşir.",
+   "gucluYanlar": [
+    "Özgün ve yenilikçi düşünce",
+    "Topluluk ve dostluk bilinci",
+    "Bağımsız duruş"
+   ],
+   "golgeTaraf": [
+    "Duygusal yakınlıktan uzak durmak",
+    "Farklı olmayı bir savunmaya dönüştürmek"
+   ],
+   "buyumeYonu": "Duygularına da fikirlerine gösterdiğin merakı gösterdiğinde, bağların derinleşir.",
+   "kendineSor": "Kendimi gerçekten yakın hissetmeme ne engel oluyor?"
+  },
+  "gunes.balik": {
+   "baslik": "Sınırsız deniz",
+   "ozet": "Kendini hayal gücü, empati ve görünmeyene duyduğu bağ üzerinden tanımlayan duyarlı bir öz.",
+   "nasilGorunur": "Başkalarının hislerini neredeyse kendi hislerin gibi duyabilirsin. Hayal gücün zengindir; müzik, sanat ya da bir hikâye seni başka dünyalara taşır. Sezgilerin güçlüdür, çoğu zaman mantık açıklamadan önce bir şeyi bilirsin. Şefkatin geniştir. Kimliğin keskin çizgilerle değil, akışkan ve sürekli değişen bir bütün olarak var olur.",
+   "gucluYanlar": [
+    "Derin empati ve şefkat",
+    "Zengin hayal gücü ve yaratıcılık",
+    "Güçlü sezgi"
+   ],
+   "golgeTaraf": [
+    "Sınır koymakta zorlanmak",
+    "Zor gerçeklerden hayale kaçmak"
+   ],
+   "buyumeYonu": "Sınırlarını çizdiğinde empatin seni tüketmez, başkalarına daha sağlam bir destek olur.",
+   "kendineSor": "Hangi ilişkide kendi sınırımı daha net çizmeliyim?"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+/**
+ * Kişilik katmanları: content/kisilik.tr.json ile eşleme.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { personalitySections, type PersonalityLibrary } from '../src/data/personality';
+
+const req = createRequire(import.meta.url);
+const LIB = req('../../content/kisilik.tr.json') as PersonalityLibrary;
+const SIGNS = Object.values(LIB.burclar);
+
+// Testte yalnızca katmanların okuduğu alanları içeren sahte harita
+const chartFor = (sun: string, moon = 'Ay-yok', asc = 'Asc-yok', timeKnown = true) =>
+  ({
+    bodies: Object.fromEntries(['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].map((k) => [k, { sign: k === 'sun' ? sun : k === 'moon' ? moon : 'yok' }])),
+    angles: { asc: { sign: asc } },
+    timeKnown,
+  }) as never;
+
+test('12 Güneş burcunun her biri kendi metnini birebir getiriyor', () => {
+  for (const [key, name] of Object.entries(LIB.burclar)) {
+    const s = personalitySections(LIB, chartFor(name));
+    const sun = s.find((x) => x.katman === 'gunes');
+    assert.ok(sun && sun.kind === 'text', name);
+    assert.deepEqual(sun.text, LIB.metinler[`gunes.${key}`]);
+    assert.equal(sun.ad, 'Güneş');
+    assert.equal(sun.soru, LIB.katmanlar.gunes.soru);
+  }
+  assert.equal(SIGNS.length, 12);
+});
+
+test('metni olmayan katmanlar gizleniyor, hata yok', () => {
+  const s = personalitySections(LIB, chartFor('Koç', 'Boğa', 'İkizler'));
+  for (const x of s) assert.ok(Object.keys(LIB.metinler).some((k) => k.startsWith(`${x.katman}.`)));
+});
+
+test('sıra "sira" alanına göre', () => {
+  const lib: PersonalityLibrary = {
+    ...LIB,
+    metinler: { ...LIB.metinler, 'ay.boga': LIB.metinler['gunes.boga'], 'yukselen.ikizler': LIB.metinler['gunes.ikizler'] },
+  };
+  const order = personalitySections(lib, chartFor('Koç', 'Boğa', 'İkizler')).map((x) => x.katman);
+  assert.deepEqual(order, ['gunes', 'ay', 'yukselen']);
+});
+
+test('doğum saati yoksa Yükselen yerine "saat gerekiyor" satırı', () => {
+  const lib: PersonalityLibrary = { ...LIB, metinler: { ...LIB.metinler, 'yukselen.ikizler': LIB.metinler['gunes.ikizler'] } };
+  const s = personalitySections(lib, chartFor('Koç', 'Ay-yok', 'İkizler', false));
+  const y = s.find((x) => x.katman === 'yukselen');
+  assert.equal(y?.kind, 'needsTime');
+  // Kütüphanede Yükselen metni hiç yoksa satır da çıkmaz
+  assert.equal(personalitySections(LIB, chartFor('Koç', 'Ay-yok', 'İkizler', false)).some((x) => x.katman === 'yukselen'), false);
+});
