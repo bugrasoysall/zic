@@ -80,7 +80,7 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - `engine/zodia-engine.js` (Astronomy Engine üzerine; `vendor/` içinde). Test: `node engine/test/verify.js`.
 - Aşağıdaki 1–5 numaralı hatalar bu motorla giderildi; çark geometrisi hatası da Mor Sis geçişinde düzeltildi.
 - Kişisel transitler: `transitPeriods(chart, date)` Expo Döngüler sekmesinin kaynağı (28.11.2026). Kurallar motorda `TRANSIT_RULES`: transit Jüpiter, Satürn, Uranüs, Neptün, Plüton, Mars; noktalar Güneş, Ay, Yükselen, MC, Merkür, Venüs, Mars; gruplar kavuşum 0°, zorlayıcı 90/180°, destekleyici 60/120°; orblar Buğra'nın seçtiği "dengeli" set (yavaş: 3/2/1,5°, Mars 1°); 18 ay ufuk; geri hareketle aynı açı tek dönem; faz yaklasiyor/zirvede/cozuluyor (zirve = orb/3 içi + ilk–son tam açı arası); güç puanı = gezegen × grup × nokta ağırlığı × yakınlık. Etkin = şu an orb içinde ya da ilk tam açı geçmiş. Test: `node engine/test/verify-transits.js` (JPL Horizons ile; `--fetch` referansı yeniler). Eski `activeTransits`/`upcomingTransits` yalnız index.html'de.
-- Kişilik metinleri: `content/kisilik.tr.json` (şu an 12 Güneş metni; Ay, Yükselen, gezegenler aynı yapıyla eklenecek, kod değişmeden görünür).
+- Kişilik metinleri: `content/kisilik.tr.json` (0.2.0: Güneş, Ay, Yükselen 36 metin; gezegenler aynı yapıyla eklenecek, kod değişmeden görünür).
 - Transit metinleri: `content/transits.tr.json` (126 metin, Buğra onaylı, astrolog kontrolü bekliyor). DEĞİŞTİRME. Anahtar `gezegen.grup.nokta` (neptun, pluton, gunes, ay, yukselen, merkur…); eşleme `app/src/data/transits.ts`. JSON'da orb yok; orblar motorda.
 
 ## Bilinen kritik hatalar (öncelik sırasıyla; motorla giderildi)

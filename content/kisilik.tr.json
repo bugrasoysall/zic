@@ -1,7 +1,7 @@
 {
- "versiyon": "0.1.0",
+ "versiyon": "0.2.0",
  "dil": "tr",
- "durum": "Güneş 12 burç tamam (28.11.2026). Ay, Yükselen ve gezegenler yazılıyor; eksik anahtarlar için ekran bölümü gizlenir.",
+ "durum": "Üçlü çekirdek tamam: Güneş, Ay, Yükselen (36 metin, 29.11.2026). Gezegenler yazılıyor; eksik anahtarlar için ekran bölümü gizlenir.",
  "burclar": {
   "koc": "Koç",
   "boga": "Boğa",
@@ -29,14 +29,14 @@
    "soru": "Neye ihtiyaç duyuyorsun?",
    "aciklama": "Duygusal ihtiyaçların ve kendini güvende hissettiren şey.",
    "sira": 2,
-   "durum": "yaziliyor"
+   "durum": "tamam"
   },
   "yukselen": {
    "ad": "Yükselen",
    "soru": "Dünyaya nasıl görünüyorsun?",
    "aciklama": "İlk izlenimin ve hayata yaklaşma biçimin. Doğum saati gerektirir.",
    "sira": 3,
-   "durum": "yaziliyor",
+   "durum": "tamam",
    "dogumSaatiGerekir": true
   },
   "merkur": {
@@ -286,6 +286,390 @@
    ],
    "buyumeYonu": "Sınırlarını çizdiğinde empatin seni tüketmez, başkalarına daha sağlam bir destek olur.",
    "kendineSor": "Hangi ilişkide kendi sınırımı daha net çizmeliyim?"
+  },
+  "ay.koc": {
+   "baslik": "Hızlı kıvılcım",
+   "ozet": "Duygularını anında yaşayan, rahatlamak için harekete geçmeye ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Bir his geldiğinde onu bekletmezsin; öfke de sevinç de sende hızla yükselip hızla geçer. Sıkıştığında konuşmak yerine bir şey yapmak, yürümek ya da bir sorunu hemen çözmek seni rahatlatır. Bağımsız hissetmek senin için duygusal bir ihtiyaçtır. Biri sana alan tanıdığında ve doğrudan konuştuğunda kendini güvende hissedersin.",
+   "gucluYanlar": [
+    "Duygularını saklamadan, açıkça yaşamak",
+    "Kırgınlığı uzun süre taşımamak",
+    "Zor anlarda hızla toparlanmak"
+   ],
+   "golgeTaraf": [
+    "Anlık tepkiyle sonradan pişman olacağın şeyler söylemek",
+    "Kırılganlığı göstermek yerine öfkeye sığınmak"
+   ],
+   "buyumeYonu": "Tepki vermeden önce tek bir nefes almak, hızlı kalbine yön vermeni sağlar.",
+   "kendineSor": "Öfkemin altında şu an hangi his duruyor?"
+  },
+  "ay.boga": {
+   "baslik": "Sakin liman",
+   "ozet": "Güvende hissetmek için istikrara, dokunulabilir konfora ve tanıdık ritimlere ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Duygusal olarak en iyi hâlin, hayatın öngörülebilir aktığı zamanlardır. Güzel bir yemek, sıcak bir battaniye, sevdiğin bir koku seni hemen yatıştırabilir. Duyguların yavaş değişir; bir kez bağlandığında derin ve uzun soluklu bağlanırsın. Ani değişimler seni tedirgin edebilir. Sana güven veren şey sözlerden çok, tutarlı davranışlardır.",
+   "gucluYanlar": [
+    "Duygusal dengesini kolay kaybetmemek",
+    "Sadık ve uzun soluklu bağlar kurmak",
+    "Kendini bedeniyle yatıştırabilmek"
+   ],
+   "golgeTaraf": [
+    "Değişime direnerek kendini sıkıştırmak",
+    "Rahatı korumak için gerekli konuşmayı ertelemek"
+   ],
+   "buyumeYonu": "Değişimin de bir güven biçimi olabileceğini denediğinde, iç huzurun dışarıya bağlı kalmaz.",
+   "kendineSor": "Bana gerçekten güven veren şey bir alışkanlık mı, bir insan mı?"
+  },
+  "ay.ikizler": {
+   "baslik": "Konuşan kalp",
+   "ozet": "Duygularını anlamlandırmak için konuşmaya, yazmaya ve zihinsel bağa ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Bir şey hissettiğinde onu kelimelere dökene kadar tam olarak anlamayabilirsin. İyi bir sohbet, bir mesajlaşma ya da günlüğe yazmak seni rahatlatır. Ruh hâlin gün içinde birkaç kez değişebilir; bu senin için doğaldır. Merakın canlı kaldığında iyi hissedersin. Seni dinleyen ve fikirlerini ciddiye alan biriyle kendini güvende hissedersin.",
+   "gucluYanlar": [
+    "Duygularını ifade edecek kelimeleri bulabilmek",
+    "Zor durumlara farklı açılardan bakabilmek",
+    "Hafif ve esprili bir duygusal dayanıklılık"
+   ],
+   "golgeTaraf": [
+    "Hissetmek yerine hisleri analiz etmek",
+    "Huzursuzluğu sürekli meşguliyetle bastırmak"
+   ],
+   "buyumeYonu": "Bir duyguyu açıklamadan önce sadece hissetmeye izin verdiğinde, iç sesin daha net duyulur.",
+   "kendineSor": "Şu an düşündüğümü değil, hissettiğimi tek kelimeyle söylesem ne olurdu?"
+  },
+  "ay.yengec": {
+   "baslik": "Sıcak yuva",
+   "ozet": "Duygusal olarak beslenmeye, aidiyete ve güvenli bir yuvaya derinden ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Ay burada kendi evindedir, yani en rahat ifade bulduğu yerde; bu yüzden duyguların güçlü ve zengindir. Sevdiklerinin ruh hâlini sünger gibi çekebilirsin. Kendini güvende hissettiğin yer bir evden çok, seni olduğun gibi kabul eden insanlardır. Anılar ve gelenekler sana kök verir. Bakım vermek seni mutlu eder; ama bakım almak da en az onun kadar ihtiyacındır.",
+   "gucluYanlar": [
+    "Derin duygusal sezgi",
+    "Sevdiklerine koşulsuz bakım verebilmek",
+    "Güçlü aidiyet ve sadakat duygusu"
+   ],
+   "golgeTaraf": [
+    "Kırıldığında kabuğuna çekilmek",
+    "Başkalarının duygusunu kendi duygun sanmak"
+   ],
+   "buyumeYonu": "İhtiyacını açıkça söylemek, karşındakinin onu tahmin etmesini beklemekten daha çok besler.",
+   "kendineSor": "Bugün beni gerçekten ne besler?"
+  },
+  "ay.aslan": {
+   "baslik": "Görülme ihtiyacı",
+   "ozet": "Sevildiğini hissetmek için görülmeye, takdir edilmeye ve içtenlikle ifade etmeye ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Duyguların cömert ve sıcaktır; sevdiğinde bunu saklamazsın. Kendini iyi hissetmek için emeğinin ve varlığının fark edilmesi önemlidir. Yaratıcı bir şeyle uğraşmak, oyun oynamak, kahkaha atmak ruhunu besler. Sana özel olduğunu hissettiren küçük jestler büyük karşılık bulur. Kalbin kırıldığında bile onurunu korumaya çalışırsın.",
+   "gucluYanlar": [
+    "Sevgisini cömertçe gösterebilmek",
+    "Ortama sıcaklık ve neşe katmak",
+    "Zorlukta bile onurlu kalmak"
+   ],
+   "golgeTaraf": [
+    "Takdir görmeyince içten içe incinmek",
+    "Kırılganlığı göstermek yerine güçlü görünmeye çalışmak"
+   ],
+   "buyumeYonu": "Kendi kalbine verdiğin takdir, başkalarının alkışına olan ihtiyacını hafifletir.",
+   "kendineSor": "Bugün kendimi kimse görmeden nasıl takdir edebilirim?"
+  },
+  "ay.basak": {
+   "baslik": "Düzenli iç dünya",
+   "ozet": "Duygusal olarak rahatlamak için düzene, işe yarar olmaya ve kontrol edilebilir küçük adımlara ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Kaygılandığında bir şeyi düzenlemek, bir listeyi tamamlamak ya da birine pratik bir yardımda bulunmak seni sakinleştirir. Sevgini çoğu zaman kelimelerden çok yaptığın küçük işlerle gösterirsin. Ayrıntıları fark eden zihnin, kendi duygularını da sürekli gözden geçirir. Huzur, her şeyin yerli yerinde olduğunu hissettiğinde gelir.",
+   "gucluYanlar": [
+    "Sevgisini somut yardımla gösterebilmek",
+    "Kriz anında sakin ve pratik kalabilmek",
+    "Kendini sürekli geliştirme isteği"
+   ],
+   "golgeTaraf": [
+    "Duyguları da bir sorun gibi çözmeye çalışmak",
+    "Kaygıyı aşırı kontrolle bastırmak"
+   ],
+   "buyumeYonu": "Her duygunun düzeltilmesi gerekmediğini kabul ettiğinde, iç dünyan nefes alır.",
+   "kendineSor": "Şu an düzeltmek yerine sadece kabul etmem gereken his ne?"
+  },
+  "ay.terazi": {
+   "baslik": "Uyum arayan kalp",
+   "ozet": "Kendini iyi hissetmek için huzurlu ilişkilere, güzelliğe ve dengeli bir ortama ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Çatışma seni yorar; etrafındaki ilişkiler uyumlu olduğunda içinde de huzur olur. Duygularını çoğu zaman biriyle paylaşırken anlarsın. Güzel bir mekân, iyi bir müzik ya da zarif bir jest ruh hâlini hemen yükseltebilir. Adil davranılmadığını hissettiğinde derinden incinirsin. Yalnız kalmaktansa birlikte olmak sana daha doğal gelir.",
+   "gucluYanlar": [
+    "Gergin ortamları yumuşatabilmek",
+    "Başkalarının duygusuna kolay uyum sağlamak",
+    "Güzellikle kendini toparlayabilmek"
+   ],
+   "golgeTaraf": [
+    "Huzur bozulmasın diye kendi hissini saklamak",
+    "Başkalarının onayına fazla bağlanmak"
+   ],
+   "buyumeYonu": "Kendi hissini dile getirmek bazen dengeyi bozmaz, aksine onu gerçek kılar.",
+   "kendineSor": "Hangi konuda barışı korumak için kendimi susturuyorum?"
+  },
+  "ay.akrep": {
+   "baslik": "Derin su",
+   "ozet": "Duygularını yoğun ve derinden yaşayan, güvenmek için zamana ve tam bir sadakate ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Hislerin yüzeyde görünenden çok daha derindir. Birine açılmadan önce onu uzun süre gözlemleyebilirsin. Güvendiğinde ise bütünüyle bağlanırsın. Yarım ilişkiler, sırlar ve belirsizlik seni huzursuz eder. Zor duygulardan kaçmazsın; onların içinden geçerek dönüşürsün. Senin için güven, kırılganlığını gösterebildiğin tek bir insanla başlar.",
+   "gucluYanlar": [
+    "Zor duygulara dayanabilme gücü",
+    "Derin ve sadık bağlar kurmak",
+    "İnsanları sezgiyle okuyabilmek"
+   ],
+   "golgeTaraf": [
+    "İncinmemek için kontrolü elden bırakmamak",
+    "Kırgınlıkları uzun süre içinde tutmak"
+   ],
+   "buyumeYonu": "Kırılganlığını küçük adımlarla paylaştığında, güven bir savunma değil bir bağ hâline gelir.",
+   "kendineSor": "Kime biraz daha güvenmeye hazırım?"
+  },
+  "ay.yay": {
+   "baslik": "Özgür ruh",
+   "ozet": "Duygusal olarak iyi hissetmek için alana, hareketliliğe ve hayata anlam katan bir ufka ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Kısıtlanmış hissettiğinde ruh hâlin hemen düşer. Bir yolculuk, yeni bir fikir ya da uzun bir yürüyüş sana iyi gelir. İyimserliğin, zor zamanlarda bile umut bulmanı sağlar. Ağır duygusal konuşmalar seni bunaltabilir; bir şaka ya da büyük resme bakmak seni rahatlatır. Özgürlüğüne saygı duyan insanların yanında kendini güvende hissedersin.",
+   "gucluYanlar": [
+    "Zor zamanlarda umudu koruyabilmek",
+    "Neşesiyle başkalarını rahatlatmak",
+    "Duygularına büyük resimden bakabilmek"
+   ],
+   "golgeTaraf": [
+    "Ağır duygulardan kaçıp konuyu değiştirmek",
+    "Bağlanmayı özgürlüğe tehdit sanmak"
+   ],
+   "buyumeYonu": "Bir duygunun içinde biraz daha kalmak, özgürlüğünü kısıtlamaz; derinleştirir.",
+   "kendineSor": "Kaçtığım bir duygu varsa o ne?"
+  },
+  "ay.oglak": {
+   "baslik": "Sessiz kale",
+   "ozet": "Duygularını kontrollü yaşayan, güvende hissetmek için sorumluluk, yapı ve emeğin karşılığına ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Duygularını herkese göstermezsin; önce işini halletmek, sonra hissetmek sana daha doğal gelir. Zor zamanlarda güçlü duran, herkesin yaslandığı kişi olabilirsin. Güvende hissetmek için hayatının sağlam bir zemine oturduğunu bilmen gerekir. Sevgini çoğu zaman sorumluluk alarak gösterirsin. İçinde ise çoğu kişinin göremediği yumuşak bir taraf vardır.",
+   "gucluYanlar": [
+    "Krizde sakin ve güvenilir kalmak",
+    "Sevgisini emek ve sadakatle göstermek",
+    "Duygusal olgunluk"
+   ],
+   "golgeTaraf": [
+    "Duygularını zayıflık sayıp bastırmak",
+    "Yardım istemekte zorlanmak"
+   ],
+   "buyumeYonu": "Yumuşak tarafını güvendiğin birine göstermek, gücünden bir şey eksiltmez.",
+   "kendineSor": "En son ne zaman birinden yardım istedim?"
+  },
+  "ay.kova": {
+   "baslik": "Mesafeli sıcaklık",
+   "ozet": "Duygusal olarak iyi hissetmek için özgürlüğe, arkadaşlığa ve kendisi olarak kabul edilmeye ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Duygularına biraz dışarıdan bakmayı seversin; bir şeyi hissetmeden önce onu anlamaya çalışabilirsin. Kalabalık bir arkadaş çevresi seni besler, ama birebir yoğun yakınlık zaman zaman bunaltabilir. Farklı olduğun için kabul edildiğinde kendini en güvende hissedersin. Sadakatin derindir; sadece bunu alışılmış biçimlerde göstermezsin.",
+   "gucluYanlar": [
+    "Duygusal krizlerde soğukkanlı kalabilmek",
+    "Arkadaşlığa derin bir değer vermek",
+    "Başkalarını yargılamadan kabul edebilmek"
+   ],
+   "golgeTaraf": [
+    "Yakınlaşınca mesafe koymak",
+    "Duyguları mantıkla geçiştirmek"
+   ],
+   "buyumeYonu": "Yakınlığa izin vermek bağımsızlığını kaybetmek değil, onu biriyle paylaşmaktır.",
+   "kendineSor": "Birine yaklaştığımda geri çekilmeme ne sebep oluyor?"
+  },
+  "ay.balik": {
+   "baslik": "Sınırsız şefkat",
+   "ozet": "Duygusal olarak beslenmek için hayal kurmaya, yalnız kalmaya ve derin bir ruhsal bağa ihtiyaç duyan bir iç dünya.",
+   "nasilGorunur": "Çevrendeki duyguları neredeyse süzgeçsiz hissedebilirsin. Bu seni çok şefkatli yapar, ama kalabalık ve gergin ortamlar seni çabuk yorar. Müzik, deniz, sanat ya da sessiz bir an ruhunu yeniler. Hayal gücün güçlü bir sığınaktır. Kendini güvende hissetmek için, duygularını açıklamak zorunda kalmadan anlaşılmak istersin.",
+   "gucluYanlar": [
+    "Derin şefkat ve empati",
+    "Sezgiyle başkalarının acısını anlayabilmek",
+    "Yaratıcılıkla kendini iyileştirebilmek"
+   ],
+   "golgeTaraf": [
+    "Başkalarının yükünü kendi yükün gibi taşımak",
+    "Zor gerçeklerden hayale çekilmek"
+   ],
+   "buyumeYonu": "Kendine ayırdığın sessiz zamanı korumak, şefkatini tükenmeden sürdürmeni sağlar.",
+   "kendineSor": "Bugün kendime nasıl biraz sessizlik verebilirim?"
+  },
+  "yukselen.koc": {
+   "baslik": "Doğrudan giriş",
+   "ozet": "Hayata hızlı, cesur ve dolaysız yaklaşan; ilk izlenimde enerjisiyle fark edilen bir duruş.",
+   "nasilGorunur": "Bir ortama girdiğinde enerjin hemen hissedilir. İnsanlar seni çoğu zaman girişken, kararlı ve biraz aceleci görebilir. Yeni bir duruma kafa yormadan atılmak sana doğal gelir. Zorluklar karşısında ilk tepkin geri çekilmek değil, öne çıkmaktır. Bu duruş başkalarına cesaret verir, ama bazen gerçekte hissettiğinden daha sert algılanmana da yol açabilir.",
+   "gucluYanlar": [
+    "Yeni ortamlara hızla girebilmek",
+    "İlk adımı atma cesareti",
+    "Dürüst ve dolaysız bir tavır"
+   ],
+   "golgeTaraf": [
+    "Gerçekte olduğundan daha sert algılanmak",
+    "Düşünmeden atılıp yorulmak"
+   ],
+   "buyumeYonu": "Atılmadan önce ortamı bir an dinlemek, enerjini doğru yere yönlendirir.",
+   "kendineSor": "İnsanlar beni sert sanıyorsa, gerçekte ne hissediyorum?"
+  },
+  "yukselen.boga": {
+   "baslik": "Sakin varlık",
+   "ozet": "Hayata sakin, ölçülü ve güven veren bir tavırla yaklaşan; ilk izlenimde huzur yayan bir duruş.",
+   "nasilGorunur": "İnsanlar senin yanında kendilerini rahat hissedebilir. Telaşsız hareketlerin ve dengeli tavrın güven verir. Yeni bir duruma hemen girmektense önce onu tartmayı seçersin. Görünüşüne, kıyafetlerine ve çevrene özen gösterme eğilimin olabilir. Dışarıdan çok sakin görünürsün; bu sakinlik bazen ne kadar güçlü bir iradeye sahip olduğunu gizler.",
+   "gucluYanlar": [
+    "Güven veren sakin bir duruş",
+    "Estetik ve özenli bir görünüm",
+    "Kararlı ve istikrarlı bir tavır"
+   ],
+   "golgeTaraf": [
+    "Değişime yavaş uyum sağlamak",
+    "Dışarıdan kayıtsız görünmek"
+   ],
+   "buyumeYonu": "Sakinliğini korurken ilk adımı atmayı denemek, fırsatları kaçırmanı önler.",
+   "kendineSor": "Hangi yeni durum, ben hazır hissetmeden önce başlamayı hak ediyor?"
+  },
+  "yukselen.ikizler": {
+   "baslik": "Canlı merak",
+   "ozet": "Hayata meraklı, konuşkan ve esnek bir tavırla yaklaşan; ilk izlenimde zekâsı ve enerjisiyle dikkat çeken bir duruş.",
+   "nasilGorunur": "İnsanlar seninle konuşmanın kolay olduğunu düşünür. Soruların, esprilerin ve hızlı zihnin bir ortamı hemen canlandırabilir. Yeni bir yere girdiğinde çevreyi gözlemleyip herkesle bir bağ kurmaya çalışırsın. Yaşından genç görünme eğilimin olabilir. Hareketli, meraklı ve her şeyden biraz haberdar biri olarak algılanırsın.",
+   "gucluYanlar": [
+    "Kolay iletişim kurabilmek",
+    "Hızlı uyum sağlayabilmek",
+    "Ortamı canlandıran zekâ"
+   ],
+   "golgeTaraf": [
+    "Dağınık ya da yüzeysel algılanmak",
+    "Gerçek duyguları esprilerin arkasına saklamak"
+   ],
+   "buyumeYonu": "Esprinin ardındaki ciddi yanını da göstermek, insanların seni daha derin tanımasını sağlar.",
+   "kendineSor": "Konuşmalarda çoğu zaman neyi söylemeden geçiyorum?"
+  },
+  "yukselen.yengec": {
+   "baslik": "Şefkatli yüz",
+   "ozet": "Hayata korumacı, duyarlı ve sıcak bir tavırla yaklaşan; ilk izlenimde güven ve yakınlık hissettiren bir duruş.",
+   "nasilGorunur": "İnsanlar sana kolayca açılabilir; yüzünde ve tavrında onları rahatlatan bir şey vardır. Yeni bir ortama girdiğinde önce havayı koklar, kendini güvende hissedene kadar biraz çekingen kalabilirsin. Ruh hâlin dışarıdan kolayca okunur. Çevrendekileri kollama eğilimin, seni bir grubun doğal \"ev sahibi\" yapabilir.",
+   "gucluYanlar": [
+    "İnsanlara güven veren sıcaklık",
+    "Ortamın havasını hızla sezebilmek",
+    "Korumacı ve şefkatli bir duruş"
+   ],
+   "golgeTaraf": [
+    "İlk tanışmalarda kabuğuna çekilmek",
+    "Ruh hâlinin herkese yansıması"
+   ],
+   "buyumeYonu": "Kendini güvende hissetmeden önce de küçük bir adım atmak, yeni kapıları açar.",
+   "kendineSor": "Yeni bir ortamda kendimi güvende hissetmek için neye ihtiyacım var?"
+  },
+  "yukselen.aslan": {
+   "baslik": "Sahne ışığı",
+   "ozet": "Hayata özgüvenli, sıcak ve gösterişli bir tavırla yaklaşan; girdiği her ortamda fark edilen bir duruş.",
+   "nasilGorunur": "Bir odaya girdiğinde istesen de istemesen de dikkat çekersin. İnsanlar seni sıcak, cömert ve kendinden emin bulur. Duruşuna, saçına ya da tarzına özen göstermek sana doğal gelir. Bir grubun ortasında kalmak seni rahatsız etmez, hatta enerjini yükseltir. Bu parlaklık zaman zaman içindeki kırılganlığı başkalarından saklar.",
+   "gucluYanlar": [
+    "Doğal karizma ve sıcaklık",
+    "Kendinden emin bir duruş",
+    "İnsanları bir araya toplayabilmek"
+   ],
+   "golgeTaraf": [
+    "Her zaman güçlü görünmek zorunda hissetmek",
+    "Gösterişli algılanıp yanlış anlaşılmak"
+   ],
+   "buyumeYonu": "Işığının yanında kırılganlığını da gösterdiğinde, insanlar sana daha çok yakınlaşır.",
+   "kendineSor": "Hiç güçlü görünmek zorunda olmadığım bir ortamda nasıl biriyim?"
+  },
+  "yukselen.basak": {
+   "baslik": "Özenli duruş",
+   "ozet": "Hayata dikkatli, mütevazı ve yardımsever bir tavırla yaklaşan; ilk izlenimde düzen ve güvenilirlik hissettiren bir duruş.",
+   "nasilGorunur": "İnsanlar seni sakin, düzenli ve işini bilen biri olarak görebilir. Yeni bir ortamda önce gözlemler, ayrıntıları fark edersin. Gösterişten çok sade ve temiz bir tarzı tercih edebilirsin. Yardım etmeye hazır bir tavrın vardır; bu yüzden insanlar sana kolayca iş ya da sorumluluk emanet eder. İç dünyanın ne kadar hareketli olduğunu çoğu kişi fark etmez.",
+   "gucluYanlar": [
+    "Güvenilir ve yetkin bir izlenim",
+    "Ayrıntıları hemen fark edebilmek",
+    "Sade ve özenli bir tarz"
+   ],
+   "golgeTaraf": [
+    "Fazla eleştirel ya da mesafeli algılanmak",
+    "Herkesin işini üstlenmek"
+   ],
+   "buyumeYonu": "Her işi kusursuz yapmak zorunda olmadığını gösterdiğinde, insanlar seni daha rahat tanır.",
+   "kendineSor": "Bugün hangi sorumluluğu almadan geri çekilebilirim?"
+  },
+  "yukselen.terazi": {
+   "baslik": "Zarif köprü",
+   "ozet": "Hayata nazik, uyumlu ve diplomatik bir tavırla yaklaşan; ilk izlenimde zarafetiyle dikkat çeken bir duruş.",
+   "nasilGorunur": "İnsanlar seni hoş, kibar ve sohbeti kolay biri olarak görür. Yeni bir ortamda gerginliği yumuşatmak, herkesin kendini rahat hissetmesini sağlamak sana doğal gelir. Görünüşüne ve çevrenin güzelliğine özen gösterebilirsin. Bir tartışmada iki tarafı da anlamaya çalışırsın. Bu nezaket bazen kendi fikrini söylemekten kaçındığın izlenimi de yaratabilir.",
+   "gucluYanlar": [
+    "Nezaket ve diplomasi",
+    "Estetik bir duruş",
+    "İnsanları yakınlaştırabilmek"
+   ],
+   "golgeTaraf": [
+    "Kararsız ya da fikirsiz algılanmak",
+    "Hoş görünmek için gerçek tepkiyi saklamak"
+   ],
+   "buyumeYonu": "Nezaketini koruyarak net bir fikir söylemek, zarafetine güç katar.",
+   "kendineSor": "Hangi konuda fikrimi söylemekten kaçınıyorum?"
+  },
+  "yukselen.akrep": {
+   "baslik": "Delici bakış",
+   "ozet": "Hayata dikkatli, yoğun ve gizemli bir tavırla yaklaşan; ilk izlenimde derinliğiyle etkileyen bir duruş.",
+   "nasilGorunur": "İnsanlar seni ilk başta okunması zor biri olarak görebilir. Bakışların ve sessizliğin güçlü bir etki bırakır. Yeni bir ortamda kendini hemen açmaz, önce kimin güvenilir olduğunu anlamaya çalışırsın. Yüzeysel sohbetler sana pek çekici gelmez. Bu mesafe, tanındıkça yerini derin bir sadakate ve yoğun bir ilgiye bırakır.",
+   "gucluYanlar": [
+    "Güçlü ve etkileyici bir varlık",
+    "İnsanları hızla okuyabilmek",
+    "Kriz anlarında soğukkanlı kalmak"
+   ],
+   "golgeTaraf": [
+    "Fazla mesafeli ya da şüpheci algılanmak",
+    "Yeni insanlara açılmakta gecikmek"
+   ],
+   "buyumeYonu": "Kendinden küçük bir parçayı erken paylaşmak, insanların sana güvenmesini kolaylaştırır.",
+   "kendineSor": "İnsanlar beni tanıyana kadar neyi kaçırıyorlar?"
+  },
+  "yukselen.yay": {
+   "baslik": "Açık kapı",
+   "ozet": "Hayata iyimser, açık sözlü ve maceracı bir tavırla yaklaşan; ilk izlenimde neşesiyle insanları rahatlatan bir duruş.",
+   "nasilGorunur": "İnsanlar seni samimi, eğlenceli ve rahat biri olarak görür. Yeni bir ortama girmek seni korkutmaz; aksine merakını uyandırır. Fikirlerini dolaysız söyler, sohbete felsefi ya da komik bir boyut katabilirsin. Hareketli bir yaşam tarzı sana yakışır. Bu rahatlık bazen ayrıntıları atladığın ya da sözünü fazla düşünmeden söylediğin izlenimi verebilir.",
+   "gucluYanlar": [
+    "Samimi ve neşeli bir enerji",
+    "Yeniliğe ve maceraya açıklık",
+    "Açık sözlülük"
+   ],
+   "golgeTaraf": [
+    "Düşüncesiz ya da dağınık algılanmak",
+    "Söz verip yetişememek"
+   ],
+   "buyumeYonu": "Neşeni bir hedefe bağladığında, insanlar seni hem eğlenceli hem güvenilir bulur.",
+   "kendineSor": "Verdiğim hangi sözü gerçekten tutmak istiyorum?"
+  },
+  "yukselen.oglak": {
+   "baslik": "Olgun duruş",
+   "ozet": "Hayata ciddi, ölçülü ve kararlı bir tavırla yaklaşan; ilk izlenimde güven ve yetkinlik hissettiren bir duruş.",
+   "nasilGorunur": "İnsanlar seni yaşından olgun, işini ciddiye alan ve güvenilir biri olarak görebilir. Yeni bir ortamda önce kuralları ve dengeleri anlamaya çalışırsın. Gösterişten çok sağlam ve klasik bir tarz sana uyar. Sorumluluk almaktan kaçınmazsın. Bu ciddiyet ilk başta mesafeli görünebilir; tanındıkça kuru ve ince bir mizahın ortaya çıkar.",
+   "gucluYanlar": [
+    "Güven veren olgunluk",
+    "Kararlı ve yetkin bir izlenim",
+    "Zor durumlarda sorumluluk alabilmek"
+   ],
+   "golgeTaraf": [
+    "Soğuk ya da fazla ciddi algılanmak",
+    "Rahatlamaya kendine izin vermemek"
+   ],
+   "buyumeYonu": "Ciddiyetinin arasından mizahını da göstermek, insanları sana daha çok yakınlaştırır.",
+   "kendineSor": "Kendimi ciddiye almadığım bir an en son ne zamandı?"
+  },
+  "yukselen.kova": {
+   "baslik": "Farklı frekans",
+   "ozet": "Hayata bağımsız, özgün ve beklenmedik bir tavırla yaklaşan; ilk izlenimde farklılığıyla dikkat çeken bir duruş.",
+   "nasilGorunur": "İnsanlar seni ilginç, biraz sıra dışı ve kolay kategorize edilemeyen biri olarak görebilir. Arkadaş canlısısın ama aynı zamanda belli bir mesafeyi korursun. Tarzında ya da fikirlerinde alışılmışın dışında bir şey vardır. Yeni bir ortamda herkese eşit davranma eğilimin, seni farklı gruplar arasında kolayca dolaşabilen biri yapar.",
+   "gucluYanlar": [
+    "Özgün ve akılda kalan bir izlenim",
+    "Herkese eşit ve açık davranabilmek",
+    "Yeni fikirlere hemen açılmak"
+   ],
+   "golgeTaraf": [
+    "Soğuk ya da ulaşılmaz algılanmak",
+    "Farklı olmayı kendini korumak için kullanmak"
+   ],
+   "buyumeYonu": "Özgünlüğünü korurken sıcaklığını da göstermek, insanların sana daha kolay yaklaşmasını sağlar.",
+   "kendineSor": "İnsanlarla aramdaki mesafeyi ben mi koyuyorum?"
+  },
+  "yukselen.balik": {
+   "baslik": "Yumuşak ışık",
+   "ozet": "Hayata yumuşak, sezgisel ve hayalperest bir tavırla yaklaşan; ilk izlenimde nazikliği ve gizemiyle etkileyen bir duruş.",
+   "nasilGorunur": "İnsanlar seni nazik, anlayışlı ve biraz rüya gibi biri olarak görebilir. Bulunduğun ortamın havasına kolayca uyum sağlar, kimi zaman onun bir yansıması gibi davranırsın. Gözlerinde ve tavrında insanları yumuşatan bir şey vardır. Sınırları belirsiz bir ilk izlenim bırakabilirsin; bu yüzden insanlar sende kendi görmek istediklerini görebilir.",
+   "gucluYanlar": [
+    "İnsanlara kendilerini anlaşılmış hissettirmek",
+    "Ortama sezgiyle uyum sağlamak",
+    "Yaratıcı ve nazik bir duruş"
+   ],
+   "golgeTaraf": [
+    "Başkalarının beklentisine göre şekil almak",
+    "Kararsız ya da dağınık algılanmak"
+   ],
+   "buyumeYonu": "Kendi şeklini korumak, başkalarına uyum sağlama yeteneğini bir yük olmaktan çıkarır.",
+   "kendineSor": "Kimseye uyum sağlamak zorunda olmasaydım nasıl görünürdüm?"
   }
  }
 }

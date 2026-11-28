@@ -18,7 +18,15 @@ const chartFor = (sun: string, moon = 'Ay-yok', asc = 'Asc-yok', timeKnown = tru
     timeKnown,
   }) as never;
 
-test('12 Güneş burcunun her biri kendi metnini birebir getiriyor', () => {
+test('Güneş, Ay, Yükselen: 12 burcun her biri kendi metnini birebir getiriyor (0.2.0)', () => {
+  for (const katman of ['ay', 'yukselen']) {
+    for (const [key, name] of Object.entries(LIB.burclar)) {
+      const s = personalitySections(LIB, chartFor('Koç', name, name));
+      const l = s.find((x) => x.katman === katman);
+      assert.ok(l && l.kind === 'text', `${katman}.${key}`);
+      assert.deepEqual(l.text, LIB.metinler[`${katman}.${key}`]);
+    }
+  }
   for (const [key, name] of Object.entries(LIB.burclar)) {
     const s = personalitySections(LIB, chartFor(name));
     const sun = s.find((x) => x.katman === 'gunes');
@@ -50,5 +58,6 @@ test('doğum saati yoksa Yükselen yerine "saat gerekiyor" satırı', () => {
   const y = s.find((x) => x.katman === 'yukselen');
   assert.equal(y?.kind, 'needsTime');
   // Kütüphanede Yükselen metni hiç yoksa satır da çıkmaz
-  assert.equal(personalitySections(LIB, chartFor('Koç', 'Ay-yok', 'İkizler', false)).some((x) => x.katman === 'yukselen'), false);
+  const noAsc: PersonalityLibrary = { ...LIB, metinler: Object.fromEntries(Object.entries(LIB.metinler).filter(([k]) => !k.startsWith('yukselen.'))) };
+  assert.equal(personalitySections(noAsc, chartFor('Koç', 'Ay-yok', 'İkizler', false)).some((x) => x.katman === 'yukselen'), false);
 });
