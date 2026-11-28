@@ -7,23 +7,54 @@ Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulama
 - Tasarım kararları onun: tasarımı değiştiren bir şey yapmadan önce sor, onay almadan uygulama.
 - Her değişiklikten sonra telefonda (iPhone 16) nasıl test edeceğini söyle.
 
-## Tasarım sistemi: "Arctic Ink" (kesinleşti)
-- Palet: `#0F0F0F` siyah, gri tonları, beyaz zemin. Tek aksan: mavi `#5B7FFF`.
-- Font: yalnızca DM Sans (300 / 400 / 500); hiyerarşi ağırlıkla kurulur.
-- Kart yarıçapı 14 px, input 10 px, kenarlık 0.5 px.
-- 12 burç için özel geometrik SVG semboller.
-- Reddedilenler: altın/siyah "Vogue" yönü, Cormorant Garamond, italik logo.
-- İkon konsepti: "Z + Orbital" (siyah zemin, Z, yörüngede gezegenler, mavi nokta). Figma'da henüz üretilmedi.
+## Tasarım sistemi: "Mor Sis" (28 Kasım 2026'da kesinleşti, Arctic Ink'in yerini aldı)
+**Ana tasarım kaynağı — Figma:** https://www.figma.com/design/v8sIz2xvL0VzVgMhkFTBil (Zodia — Mor Sis UI)
+- "Tasarım Sistemi" sayfası: `Mor Sis` değişken koleksiyonu (color/*, radius/*, space/*), 14 Archivo metin stili (Display/Sign, Heading/*, Body/*, Label/*, Button/*, Nav/*) ve bileşenler: Button (Primary/Secondary/OnAccent), Chip, NavItem, NavBar, InputField, SignCell.
+- "Ekranlar" sayfası: 1 Açılış, 2 Karşılama, 3 Doğum bilgileri, 4 Hesaplanıyor, 5 Harita, 6 Kişilik, 7 Uyum, 8 Döngüler.
+- Expo'ya taşırken Figma MCP ile oku (`get_design_context`, `get_variable_defs`); tema dosyasındaki token adlarını Figma değişken adlarıyla eşle. Tasarımdaki metin ve sayılar örnektir, gerçek veri hesap motorundan gelir.
+- Keşif arşivi (eski canvas): https://claude.ai/artifact/AXtUEMTbdJcKv3tyRnhi95
+
+**Renkler**
+| Token | Hex | Kullanım |
+| --- | --- | --- |
+| `bg` | `#150A2B` | Gece Moru, ekran zemini |
+| `surface` | `#24134A` | Derin Mor, kartlar, inputlar, alt menü |
+| `line` | `#3A2470` | Ayırıcı çizgiler, pasif çerçeveler, harita halkaları |
+| `text` | `#F5F0FF` | Ana metin |
+| `textSoft` | `#D9CFF5` | Uzun gövde metni |
+| `muted` | `#BFAAF2` | Lavanta, ikincil metin ve etiketler |
+| `accent` | `#E6FF2B` | Neon Sarı, ana vurgu (burç adı, birincil buton, aktif sekme, "Bugün" bloğu) |
+| `accent2` | `#9D6BFF` | Elektrik Mor, ikinci vurgu (harita yayları, tarih etiketleri) |
+Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
+
+**Tipografi**
+- Tek aile: **Archivo** (Google Fonts, 400–900, normal ve italik). Genişletilmiş (wdth) varyant kullanma.
+- Başlıklar, burç adları, butonlar, aktif sekme: 800–900, **italik**. Gövde ve etiketler: 400–700, düz.
+- Ölçek: Güneş burcu adı 64 px (ekranın en büyük öğesi, uzun adlar da sığmalı) · ekran başlığı 28–36 px · bölüm başlığı 18–26 px · gövde 14–15 px · etiket 12–13 px.
+- Büyük harfli etiket, butonlarda ok (→) ve noktayla ayrılmış meta satırı kullanma ("14 Mart 1994, 06:45, İstanbul" gibi virgülle yaz).
+
+**Şekil ve yerleşim**
+- Ekran yatay boşluğu 20–24 px. Kartlar 28 px, chip'ler 18 px, inputlar 16 px köşe yarıçapı; butonlar ve alt menü tam yuvarlak (pill).
+- "Bugün" / öne çıkan blok: sarı zemin, `28px 28px 28px 6px` köşeler (konuşma balonu hissi). Ekranda en fazla bir dolu sarı blok.
+- Her şeyi karta bölme: Güneş/Ay/Yükselen gibi gruplar ince `line` çizgilerle ayrılmış satırlar.
+- Alt menü: 4 sekme (Harita, Kişilik, Uyum, Döngüler), ikonsuz kelimeler; aktif sekme sarı pill, 900 italik.
+- Dokunma alanları en az 44 px. Parıltı/gölge ve gradyan yok.
+
+**İkon:** "Z + Orbital" bu paletle: mor zemin, beyaz Z, sarı yörünge yayı ve nokta (Açılış ekranındaki gibi). Figma'da final çıktıları henüz üretilmedi.
+
+**Reddedilenler:** Arctic Ink (siyah-beyaz + mavi), altın/siyah "Vogue", Cormorant Garamond, DM Sans, Sora.
 
 ## Mevcut kod (index.html)
-- Ekranlar: `s-splash`, `s-welcome`, `s-input`, `s-loading`, `s-dash` (alt nav 4 alan; Gezegenler, Harita'nın içinde).
-- Hesaplar `calculate()` ve `sunL/moonL/ascL/mL/vL/maL/jL/sL` fonksiyonlarında.
-- Kayıt `localStorage` (`zodia_chart`); uyum profilleri de orada.
-- `callClaude()` tarayıcıdan anahtarsız çağırıyor; çalışmıyor ve bu haliyle güvenli değil.
+- Mor Sis tasarımında (28 Kasım 2026'da Arctic Ink kaldırıldı; eski hali Git geçmişinde).
+- Ekranlar: `s-splash`, `s-welcome`, `s-input`, `s-loading`, `s-dash`; panelde 4 sekme `tab-harita`, `tab-kisilik`, `tab-uyum`, `tab-donguler`. Gezegenler, açılar ve gerçek çark Harita sekmesinin altında ("Tüm haritayı gör").
+- Hesaplar motordan gelir: `chartFromInputs()` adaptörü → `ZodiaEngine.computeChart()`. Çark `drawWheel()` (Placidus evleri; Yükselen solda). Harita üstündeki küçük çark B3'teki gibi dekoratiftir.
+- Kayıt `localStorage`: `zodia_chart` (yalnızca ad, tarih, saat, şehir; açılışta yeniden hesaplanır) ve `zodia_compat_profiles`.
+- Claude API çağrısı kaldırıldı (anahtarsız ve güvensizdi). AI yorumları yol haritası 3. adımda Supabase Edge Function ile gelecek; o zamana kadar "Bugün" ve "Döngüler" metinleri motorun gerçek konumlarından şablonla üretiliyor.
 
 ## Hesap motoru (Kasım 2026'da yazıldı)
 - `engine/zodia-engine.js` (Astronomy Engine üzerine; `vendor/` içinde). Test: `node engine/test/verify.js`.
-- Aşağıdaki 1–5 numaralı hatalar bu motorla giderildi. Açık kalan: harita çarkı (`drawChart`) çizim geometrisi tutarsız (ev çizgileri ile gezegenler 90° kaymış, Placidus evleri çizilmiyor); tasarım kararı gerektiriyor.
+- Aşağıdaki 1–5 numaralı hatalar bu motorla giderildi; çark geometrisi hatası da Mor Sis geçişinde düzeltildi.
+- Kişisel transitler: `activeTransits`, `upcomingTransits`, `nextRetrograde`, `nextMoonPhase` (Döngüler sekmesi).
 
 ## Bilinen kritik hatalar (öncelik sırasıyla; motorla giderildi)
 1. **Gezegenler heliosentrik hesaplanıyor.** Merkür–Satürn için ortalama heliosentrik boylam kullanılıyor; astroloji jeosentrik konum ister. Test: 1968–2023 arası tarihlerin ~%85'inde Merkür, ~%74'ünde Venüs Güneş'ten imkânsız uzaklıkta çıkıyor.
@@ -34,7 +65,7 @@ Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulama
 
 ## Yol haritası
 1. **Hesap motoru:** jeosentrik gezegen konumları (Astronomy Engine — MIT lisansı; Swiss Ephemeris AGPL olduğu için kullanma), gerçek Rx (hıza göre), ev sistemi (Placidus, yüksek enlemde Whole Sign'a düş), tarihe göre Türkiye saat dilimi, dinamik transitler. Bilinen haritalarla doğrula. Motoru UI'dan ayrı bir modül olarak yaz ki taşınabilsin.
-2. **Yeni yapı:** Expo (React Native) — iOS, Android ve web tek kod. Arctic Ink'i bileşen sistemine çevir, mevcut ekran akışını taşı, harita çarkını detaylandır.
+2. **Yeni yapı:** Expo (React Native) — iOS, Android ve web tek kod. Mor Sis tasarım sistemini tema dosyasına ve bileşenlere çevir, ekranları canvas'taki referanslara göre kur, harita çarkını detaylandır. Mevcut `index.html` de Mor Sis'te; Expo'ya taşırken ekran yapısı ve metinler oradan alınabilir.
 3. **Backend:** Supabase — üyelik, profil senkronu; Claude API çağrıları Supabase Edge Function üzerinden (anahtar asla istemcide olmasın). KVKK metni (doğum verisi kişisel veri).
 4. **Farklılaşan içerik:** The Pattern tarzı derin analiz, uyum raporu, zamanlama/döngüler.
 5. **Premium ve yayın:** RevenueCat ile abonelik; önce Google Play, sonra App Store.

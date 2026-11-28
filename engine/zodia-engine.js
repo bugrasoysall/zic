@@ -284,6 +284,132 @@
     return t ? t.date : null;
   }
 
+  // ── KİŞİSEL TRANSİTLER ─────────────────────────────────────────────────
+  var ASPECTS = [
+    { key: 'conjunction', name: 'Kavuşum', angle: 0 },
+    { key: 'sextile', name: 'Sekstil', angle: 60 },
+    { key: 'square', name: 'Kare', angle: 90 },
+    { key: 'trine', name: 'Üçgen', angle: 120 },
+    { key: 'opposition', name: 'Karşıt', angle: 180 }
+  ];
+  var SLOW = ['jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+
+  /** İki boylam arasındaki majör açı (orb içinde değilse null). */
+  function aspectBetween(a, b, orb) {
+    var sep = Math.abs(signedDiff(a, b));
+    for (var i = 0; i < ASPECTS.length; i++) {
+      var o = Math.abs(sep - ASPECTS[i].angle);
+      if (o <= (orb == null ? 8 : orb)) return { key: ASPECTS[i].key, name: ASPECTS[i].name, angle: ASPECTS[i].angle, orb: o };
+    }
+    return null;
+  }
+
+  function natalPoints(chart) {
+    var pts = [];
+    ['sun', 'moon', 'mercury', 'venus', 'mars'].forEach(function (k) { pts.push({ key: k, name: BODY_NAMES_TR[k], lon: chart.bodies[k].lon }); });
+    if (chart.timeKnown) {
+      pts.push({ key: 'asc', name: 'Yükselen', lon: chart.angles.asc.lon });
+      pts.push({ key: 'mc', name: 'Tepe Noktası', lon: chart.angles.mc.lon });
+    }
+    return pts;
+  }
+
+  /** Transit gezegenin natal noktaya açısının (orb içinde kaldığı) kesintisiz zaman aralığı. */
+  function aspectWindow(tKey, natalLon, angle, date, orb) {
+    orb = orb || 2;
+    function inOrb(t) { return Math.abs(Math.abs(signedDiff(longitude(tKey, new Date(t)), natalLon)) - angle) <= orb; }
+    var t0 = date.getTime(), step = 2 * 864e5, lim = 900 * 864e5, s = t0, e = t0;
+    while (t0 - s < lim && inOrb(s - step)) s -= step;
+    while (e - t0 < lim && inOrb(e + step)) e += step;
+    return { start: new Date(s), end: new Date(e) };
+  }
+
+  /**
+   * Şu an etkin olan yavaş gezegen transitleri (Jüpiter–Plüton → natal Güneş, Ay, Merkür,
+   * Venüs, Mars, Yükselen, MC). Orb'a göre sıralı; en sıkı olan ilk sırada.
+   */
+  function activeTransits(chart, date, orb) {
+    date = date || new Date(); orb = orb || 2;
+    var out = [];
+    SLOW.forEach(function (tk) {
+      var tl = longitude(tk, date);
+      natalPoints(chart).forEach(function (p) {
+        var a = aspectBetween(tl, p.lon, orb);
+        if (!a) return;
+        var w = aspectWindow(tk, p.lon, a.angle, date, orb);
+        out.push({ transit: tk, transitName: BODY_NAMES_TR[tk], natal: p.key, natalName: p.name, aspect: a.key, aspectName: a.name,
+          orb: a.orb, start: w.start, end: w.end, progress: (date - w.start) / Math.max(1, w.end - w.start) });
+      });
+    });
+    var weight = { sun: 0, moon: 0, asc: 0.2, mc: 0.4, mercury: 0.6, venus: 0.6, mars: 0.6 };
+    out.sort(function (x, y) { return (x.orb + weight[x.natal]) - (y.orb + weight[y.natal]); });
+    return out;
+  }
+
+  /** Önümüzdeki günlerde tam (exact) olacak yavaş gezegen transitleri. */
+  function upcomingTransits(chart, date, days) {
+    date = date || new Date(); days = days || 365;
+    var pts = natalPoints(chart).filter(function (p) { return p.key === 'sun' || p.key === 'moon' || p.key === 'asc' || p.key === 'mc'; });
+    var found = [];
+    SLOW.forEach(function (tk) {
+      var prev = null;
+      for (var d = 0; d <= days; d++) {
+        var t = new Date(date.getTime() + d * 864e5), tl = longitude(tk, t);
+        var cur = [];
+        pts.forEach(function (p) {
+          ASPECTS.forEach(function (as) {
+            [as.angle, -as.angle].forEach(function (ang, j) {
+              if (j === 1 && (as.angle === 0 || as.angle === 180)) return;
+              cur.push(signedDiff(tl, norm360(p.lon + ang)));
+            });
+          });
+        });
+        if (prev) {
+          var idx = 0;
+          pts.forEach(function (p) {
+            ASPECTS.forEach(function (as) {
+              [as.angle, -as.angle].forEach(function (ang, j) {
+                if (j === 1 && (as.angle === 0 || as.angle === 180)) return;
+                var a = prev[idx], b = cur[idx]; idx++;
+                if (d > 1 && Math.abs(a) < 5 && Math.abs(b) < 5 && (a === 0 || (a < 0) !== (b < 0))) {
+                  found.push({ date: t, transit: tk, transitName: BODY_NAMES_TR[tk], natal: p.key, natalName: p.name, aspect: as.key, aspectName: as.name });
+                }
+              });
+            });
+          });
+        }
+        prev = cur;
+      }
+    });
+    found.sort(function (x, y) { return x.date - y.date; });
+    // Aynı transit-natal-açı üçlüsünden yalnızca ilkini tut (retro tekrarları)
+    var seen = {};
+    return found.filter(function (f) { var k = f.transit + f.natal + f.aspect; if (seen[k]) return false; seen[k] = 1; return true; });
+  }
+
+  /** Bir gezegenin bir sonraki retro dönemi (başlangıç ve bitiş). Şu an retrodaysa mevcut dönem. */
+  function nextRetrograde(key, date) {
+    date = date || new Date();
+    var t = date.getTime(), day = 864e5, lim = 800, start = null;
+    if (speed(key, date) < 0) {
+      var s = t; while (speed(key, new Date(s - day)) < 0) s -= day; start = new Date(s);
+    } else {
+      for (var i = 1; i < lim; i++) { if (speed(key, new Date(t + i * day)) < 0) { start = new Date(t + i * day); break; } }
+    }
+    if (!start) return null;
+    var e = start.getTime(); while (speed(key, new Date(e + day)) < 0 && e - start.getTime() < 200 * day) e += day;
+    var lon = longitude(key, start);
+    return { key: key, name: BODY_NAMES_TR[key], start: start, end: new Date(e + day), sign: signOf(lon).name };
+  }
+
+  /** Bir sonraki Yeni Ay (phase 0) veya Dolunay (phase 180) ve burcu. */
+  function nextMoonPhase(phase, date) {
+    var t = Astronomy.SearchMoonPhase(phase, date || new Date(), 40);
+    if (!t) return null;
+    var lon = longitude('moon', t.date);
+    return { date: t.date, sign: signOf(lon).name, signIndex: signOf(lon).index, lon: lon };
+  }
+
   /** Arayüzdeki "Döngüler" bölümü için güncel transit özeti. */
   function currentCycles(date) {
     date = date || new Date();
@@ -313,6 +439,12 @@
     findSignChange: findSignChange,
     signPeriod: signPeriod,
     nextSunIngress: nextSunIngress,
+    ASPECTS: ASPECTS,
+    aspectBetween: aspectBetween,
+    activeTransits: activeTransits,
+    upcomingTransits: upcomingTransits,
+    nextRetrograde: nextRetrograde,
+    nextMoonPhase: nextMoonPhase,
     currentCycles: currentCycles,
     _internal: { ramc: ramc, obliquity: obliquity, ascendant: ascendant, placidusCusp: placidusCusp, eclipticLonFromRA: eclipticLonFromRA }
   };

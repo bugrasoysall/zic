@@ -2,688 +2,427 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#150A2B">
+<meta name="color-scheme" content="dark">
 <title>Zodia</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+/* ── Mor Sis tasarım sistemi (bkz. CLAUDE.md) ── */
 :root{
-  --ink-900:#0F0F0F; --ink-700:#3D3D3D; --ink-500:#6B6B6B;
-  --ink-400:#9A9A9A; --ink-300:#C2C2C0; --ink-200:#E8E8E6;
-  --ink-100:#F0F0EE; --ink-50:#F5F5F3;  --white:#FFFFFF;
-  --arc:    #5B7FFF; --arc-lt:#DBEAFE;  --arc-50:#EEF3FF;
-  --red:#DC2626; --red-bg:#FEF2F2;
-  --green:#16A34A; --green-bg:#EDFAF3;
-  --orange:#C2410C; --orange-bg:#FFF4EF;
+  --bg:#150A2B; --surface:#24134A; --line:#3A2470;
+  --text:#F5F0FF; --text-soft:#D9CFF5; --muted:#BFAAF2;
+  --accent:#E6FF2B; --accent2:#9D6BFF;
+  --pad:24px;
+  --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
 }
-html, body {
-  margin: 0;
-  padding: 0;
-  background: #FFFFFF;
-  font-family: 'DM Sans', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
-}
-.app {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  max-width: 430px;
-  margin: 0 auto;
-  background: var(--white);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* ── TRANSITIONS ── */
-.screen {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(18px);
-  transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1);
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.screen::-webkit-scrollbar { display: none; }
-.screen.active { opacity: 1; pointer-events: all; transform: translateY(0); }
-.screen.exit { opacity: 0; transform: translateY(-12px); transition: opacity .28s ease, transform .28s ease; }
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
-.anim{opacity:0;animation:fadeUp .6s cubic-bezier(.22,1,.36,1) forwards;}
-.a1{animation-delay:.1s;} .a2{animation-delay:.22s;} .a3{animation-delay:.36s;} .a4{animation-delay:.5s;}
+.app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;opacity:0;transition:opacity .3s ease}
+.screen.active{display:flex}
+.screen.shown{opacity:1}
 
-/* ══ SPLASH ══ */
-#s-splash {
-  background: #080808;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  overflow: hidden;
-}
-#s-splash.active { opacity: 1; transform: none; }
-#s-splash.fade-out { opacity: 0; transform: none; transition: opacity 1s ease; }
-.splash-canvas {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.splash-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
-.splash-logo-text{font-size:38px;font-weight:400;color:#FFFFFF;letter-spacing:-.02em;opacity:0;transform:translateY(8px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
-.splash-logo-text.show{opacity:1;transform:translateY(0);}
-.splash-sub-text{font-size:11px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:#444;margin-top:10px;opacity:0;transition:opacity .8s ease .35s;}
-.splash-sub-text.show{opacity:1;}
+/* Ortak tipografi */
+.h-display{font-size:64px;line-height:.95;font-weight:900;font-style:italic;letter-spacing:-.02em;color:var(--accent);white-space:nowrap}
+.h-screen{font-size:34px;line-height:1.05;font-weight:900;font-style:italic;letter-spacing:-.02em}
+.h-tab{font-size:28px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+.h-section{font-size:20px;font-weight:900;font-style:italic}
+.body{font-size:15px;line-height:1.5;color:var(--muted)}
+.muted{color:var(--muted)}
+.lbl{font-size:12px;color:var(--muted)}
 
-/* ══ WELCOME ══ */
-#s-welcome {
-  background: var(--white);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.wl-logo-area {
-  padding: calc(56px + env(safe-area-inset-top)) 28px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex-shrink: 0;
-}
-.wl-logo-mark {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.wl-logo-icon {
-  width: 32px;
-  height: 32px;
-}
-.wl-title {
-  font-size: 42px;
-  font-weight: 400;
-  color: var(--ink-900);
-  line-height: 1;
-  letter-spacing: -.03em;
-}
-.wl-tagline {
-  font-size: 13px;
-  font-weight: 300;
-  color: var(--ink-400);
-  margin-top: 6px;
-  line-height: 1.55;
-}
-.wl-middle {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 28px;
-}
-.wl-rule {
-  width: 32px;
-  height: 1px;
-  background: var(--ink-200);
-  margin-bottom: 16px;
-}
-.wl-desc {
-  font-size: 15px;
-  font-weight: 300;
-  color: var(--ink-400);
-  line-height: 1.7;
-}
-.wl-bottom {
-  padding: 16px 28px calc(24px + env(safe-area-inset-bottom));
-  flex-shrink: 0;
-}
-.sign-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  margin-bottom: 14px;
-}
-.sign-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 8px 3px 6px;
-  border: .5px solid var(--ink-200);
-  border-radius: 9px;
-  cursor: pointer;
-  transition: background .15s;
-  background: var(--white);
-}
-.sign-cell:active { background: var(--ink-50); }
-.sign-cell svg { width: 14px; height: 14px; }
-.sign-cell-name { font-size: 9px; font-weight: 500; color: var(--ink-700); }
-.sign-cell-date { font-size: 7.5px; color: var(--ink-300); text-align: center; line-height: 1.3; }
-.btn-primary{width:100%;background:var(--ink-900);color:var(--white);border:none;border-radius:12px;padding:15px 20px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;letter-spacing:.04em;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:opacity .15s;}
-.btn-primary:active{opacity:.85;}
-.btn-auth-row{display:flex;gap:8px;margin-top:8px;}
-.btn-auth{flex:1;background:transparent;color:var(--ink-500);border:.5px solid var(--ink-200);border-radius:12px;padding:12px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:center;transition:background .15s;}
-.btn-auth:active{background:var(--ink-50);}
+/* Butonlar */
+.btn-primary{min-height:56px;width:100%;border-radius:28px;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;font-style:italic}
+.btn-outline{min-height:48px;border-radius:24px;border:1.5px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.btn-ghost-accent{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--accent);color:var(--accent);font-size:13px;font-weight:800;font-style:italic;display:flex;align-items:center}
+.link{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:var(--accent)}
 
-/* ══ INPUT ══ */
-#s-input{background:var(--white);display:flex;flex-direction:column;overflow:hidden;}
-.inp-hd{padding:calc(52px + env(safe-area-inset-top)) 28px 24px;border-bottom:.5px solid var(--ink-100);flex-shrink:0;}
-.inp-back{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-400);cursor:pointer;margin-bottom:24px;display:inline-block;}
-.inp-title{font-size:30px;font-weight:300;color:var(--ink-900);line-height:1.15;letter-spacing:-.02em;margin-bottom:6px;}
-.inp-sub{font-size:13px;font-weight:300;color:var(--ink-400);line-height:1.7;}
-.inp-bd{padding:24px 28px calc(32px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;}
-.field{margin-bottom:18px;}
-.field-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400);font-weight:500;margin-bottom:7px;display:block;}
-.field-in{width:100%;background:var(--ink-50);border:.5px solid var(--ink-200);border-radius:10px;padding:12px 14px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--ink-900);outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none;}
-.field-in:focus{background:var(--white);border-color:var(--ink-900);}
-.field-in::placeholder{color:var(--ink-300);}
-select.field-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 3l4 4 4-4' stroke='%239A9A9A' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;cursor:pointer;}
-.field-row{display:flex;gap:12px;}
-.field-row .field{flex:1;}
-.field-note{font-size:11px;font-weight:300;color:var(--ink-300);margin-top:6px;line-height:1.6;}
-.btn-calc{width:100%;background:var(--ink-900);color:var(--white);border:none;border-radius:12px;padding:16px 20px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:24px;transition:opacity .15s;}
-.btn-calc:active{opacity:.85;}
+/* ── AÇILIŞ ── */
+#s-splash{align-items:center;justify-content:center;gap:22px}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.splash-word{font-size:56px;font-weight:900;font-style:italic;letter-spacing:-.02em;color:var(--accent)}
+.splash-col{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
 
-/* ══ LOADING ══ */
-#s-loading{background:var(--white);align-items:center;justify-content:center;}
-.ld-ring{width:80px;height:80px;margin-bottom:32px;animation:ldSpin 8s linear infinite;}
-@keyframes ldSpin{to{transform:rotate(360deg);}}
-.ld-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-400);margin-bottom:10px;font-weight:500;}
-.ld-msg{font-size:13px;font-weight:300;color:var(--ink-300);text-align:center;min-height:20px;transition:opacity .3s;}
+/* ── KARŞILAMA ── */
+#s-welcome{padding:calc(58px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 4px}
+.brand span{font-size:24px;font-weight:900;font-style:italic;color:var(--accent)}
+.sign-grid{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sign-cell{background:var(--surface);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.sign-cell b{font-size:13px;font-weight:800;font-style:italic}
+.sign-cell small{font-size:10px;color:var(--muted)}
+.sign-cell.now{background:var(--accent);color:var(--bg)}
+.sign-cell.now b{font-weight:900}.sign-cell.now small{color:var(--bg);font-weight:600}
+.grow{flex-grow:1;min-height:24px}
+.auth-row{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
-/* ══ DASHBOARD ══ */
-#s-dash {
-  background: var(--ink-50);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.dash-hd{background:var(--white);padding:calc(48px + env(safe-area-inset-top)) 24px 0;flex-shrink:0;}
-.dash-eye{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--arc);font-weight:500;margin-bottom:5px;}
-.dash-name{font-size:34px;font-weight:300;color:var(--ink-900);letter-spacing:-.02em;line-height:1;margin-bottom:4px;}
-.dash-sub{font-size:12px;font-weight:300;color:var(--ink-400);padding-bottom:16px;}
-/* Tab wrapper — flex:1 ile nav'ı alta iter */
-.tab-wrapper{flex:1;position:relative;overflow:hidden;}
-.tab-content{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;scrollbar-width:none;padding-bottom:calc(24px + env(safe-area-inset-bottom));}
-.tab-content::-webkit-scrollbar{display:none;}
-.tab-content.active{display:block;}
+/* ── DOĞUM BİLGİLERİ ── */
+#s-input{padding:calc(52px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));overflow-y:auto}
+.back{align-self:flex-start;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:600}
+.fields{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:13px;font-weight:700;padding-left:4px}
+.field input,.field select{height:54px;width:100%;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);padding:0 16px;font-size:16px;font-weight:600;-webkit-appearance:none;appearance:none;color-scheme:dark}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.field input::-webkit-date-and-time-value{text-align:left}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23BFAAF2' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{padding-left:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+.err{padding-left:4px;font-size:13px;font-weight:700;color:var(--accent);min-height:0}
+.fine{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* ── HESAPLANIYOR ── */
+#s-loading{align-items:center;justify-content:center;padding:0 32px;text-align:center}
+.ld-orbit{animation:spin 6s linear infinite;transform-origin:100px 100px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-title{margin-top:36px;font-size:26px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+.ld-meta{margin-top:10px;font-size:14px;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--surface);overflow:hidden}
+.bar>div{height:6px;border-radius:3px;background:var(--accent);transition:width .5s ease}
+.ld-bar{margin-top:28px;width:180px}
+.ld-step{margin-top:12px;font-size:12px;color:var(--muted)}
+
+/* ── PANEL ── */
+#s-dash{}
+.tabs{flex:1;position:relative;overflow:hidden}
+.tab{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-bottom:110px}
+.tab.active{display:block}
+.tab-head{padding:calc(58px + var(--safe-top)) var(--pad) 0}
+.nav{position:absolute;left:20px;right:20px;bottom:calc(20px + var(--safe-bottom));height:64px;border-radius:32px;background:var(--surface);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:0 6px;z-index:5}
+.nav button{height:52px;border-radius:26px;color:var(--muted);font-size:13px;font-weight:600}
+.nav button[aria-current="page"]{background:var(--accent);color:var(--bg);font-size:14px;font-weight:900;font-style:italic}
 
 /* Harita */
-.chart-section{padding:20px 20px 14px;display:flex;flex-direction:column;align-items:center;}
-.chart-svg{width:100%;max-width:300px;aspect-ratio:1;}
-.triad-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;max-width:300px;margin-top:14px;}
-.tc{background:var(--white);border:.5px solid var(--ink-200);border-radius:12px;padding:12px 10px;}
-.tc.dark{background:var(--ink-900);border-color:var(--ink-900);}
-.tc-lbl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400);font-weight:500;margin-bottom:4px;}
-.tc.dark .tc-lbl{color:rgba(255,255,255,.35);}
-.tc-sign{font-size:16px;font-weight:400;color:var(--ink-900);line-height:1;}
-.tc.dark .tc-sign{color:var(--white);}
-.tc-deg{font-size:10px;color:var(--ink-400);font-family:monospace;margin-top:2px;}
-.tc.dark .tc-deg{color:rgba(255,255,255,.28);}
-.daily-card{margin:10px 20px 0;background:var(--ink-900);border-radius:14px;padding:16px 18px;}
-.daily-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--arc);font-weight:500;margin-bottom:7px;}
-.daily-txt{font-size:15px;font-weight:300;font-style:italic;color:var(--white);line-height:1.65;}
-.elem-card{margin:8px 20px 0;background:var(--white);border:.5px solid var(--ink-200);border-radius:12px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;}
-.elem-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400);font-weight:500;}
-.elem-val{font-size:13px;color:var(--ink-700);font-weight:400;}
+.deco-wheel{position:absolute;top:calc(96px + var(--safe-top));right:-110px;width:330px;height:330px;pointer-events:none}
+.hello{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hello b{display:block;font-size:17px;font-weight:700}
+.avatar{flex-shrink:0;width:44px;height:44px;border-radius:22px;border:1.5px solid var(--accent);color:var(--accent);font-size:16px;font-weight:900;font-style:italic}
+.sun-hero{position:relative;z-index:1;padding:40px 0 0;display:flex;flex-direction:column;gap:6px}
+.sun-hero .desc{font-size:14px;padding-top:6px;max-width:300px}
+.triad{position:relative;margin:30px 20px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.triad>div{display:flex;flex-direction:column;gap:2px;padding:0 10px}
+.triad>div:first-child{padding-left:0}
+.triad>div+div{border-left:1px solid var(--line)}
+.triad b{font-size:20px;font-weight:800;font-style:italic}
+.triad .hl,.triad .hl b{color:var(--accent)}
+.today{position:relative;margin:18px 20px 0;border-radius:28px 28px 28px 6px;background:var(--accent);color:var(--bg);padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.today-top{display:flex;justify-content:space-between;align-items:baseline}
+.today-top b{font-size:24px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+.today-top span{font-size:13px;font-weight:600}
+.today p{font-size:15px;line-height:1.5;font-weight:500}
+.today .more{display:none}
+.today.open .more{display:block}
+.btn-dark{align-self:flex-start;min-height:44px;padding:0 20px;border-radius:22px;background:var(--bg);color:var(--accent);font-size:14px;font-weight:800;font-style:italic}
+.strong-asp{position:relative;margin:16px var(--pad) 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.strong-asp b{display:block;font-size:16px;font-weight:700}
+.full{margin:36px var(--pad) 0}
+.wheel{display:block;width:100%;max-width:360px;height:auto;margin:16px auto 0}
+.sys-note{margin-top:8px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* Satır listeleri (kart yerine çizgi) */
+.rows{display:flex;flex-direction:column}
+.row{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rows>.row:last-child,.rows>details:last-child{border-bottom:1px solid var(--line)}
+.row .t{font-size:16px;font-weight:800;font-style:italic}
+.row .s{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .r{flex-shrink:0;font-size:13px;color:var(--muted);font-weight:600;text-align:right}
+.row .date{flex-shrink:0;font-size:12px;color:var(--accent2);font-weight:700}
+.rx{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:9px;background:var(--accent2);color:var(--bg);font-size:11px;font-weight:800;font-style:normal;vertical-align:2px}
+details{border-top:1px solid var(--line)}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details>summary.row{border-top:0}
+.detail{padding:0 0 16px;font-size:14px;line-height:1.55;color:var(--text-soft)}
+.detail b{display:block;font-size:12px;color:var(--accent);font-weight:700;margin:10px 0 4px}
+.chev{transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.sec-title{font-size:18px;font-weight:900;font-style:italic;padding-bottom:8px}
+.small-note{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted)}
 
 /* Kişilik */
-.k-hero{background:var(--ink-900);margin:14px 20px 0;border-radius:16px;padding:20px;position:relative;overflow:hidden;}
-.k-hero-bg{position:absolute;right:-10px;bottom:-16px;opacity:.06;pointer-events:none;}
-.k-eye{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--arc);font-weight:500;margin-bottom:8px;}
-.k-name{font-size:40px;font-weight:300;color:var(--white);line-height:.95;letter-spacing:-.02em;margin-bottom:4px;}
-.k-el{font-size:12px;font-weight:300;color:rgba(255,255,255,.4);margin-bottom:14px;}
-.k-kws{display:flex;gap:6px;flex-wrap:wrap;}
-.k-kw{font-size:11px;padding:4px 11px;border:.5px solid rgba(255,255,255,.15);border-radius:20px;color:rgba(255,255,255,.6);letter-spacing:.04em;}
-.trait-section{padding:0 20px;margin-top:4px;}
-.trait-blk{border-bottom:.5px solid var(--ink-100);padding:18px 0;}
-.trait-blk:last-child{border-bottom:none;}
-.trait-over{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--arc);font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
-.trait-over::after{content:'';flex:1;height:.5px;background:var(--arc-lt);}
-.trait-title{font-size:17px;font-weight:400;color:var(--ink-900);margin-bottom:8px;line-height:1.2;}
-.trait-txt{font-size:13px;font-weight:300;color:var(--ink-500);line-height:1.8;}
+.chips{margin:16px var(--pad) 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:18px;background:var(--surface);font-size:13px;font-weight:700;font-style:italic;min-height:36px;display:inline-flex;align-items:center}
+.traits{margin:22px var(--pad) 0}
+.trait{padding:16px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.trait span{font-size:12px;font-weight:700}
+.trait b{font-size:20px;font-weight:900;font-style:italic}
+.trait p{font-size:14px;line-height:1.55;color:var(--text-soft)}
 
-/* Gezegenler */
-.pl-section{padding:14px 20px 0;}
-.sec-hd{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-400);font-weight:500;padding-bottom:10px;border-bottom:.5px solid var(--ink-200);margin-bottom:2px;}
-.pl-card{background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;overflow:hidden;margin-bottom:12px;}
-.pl-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:.5px solid var(--ink-100);}
-.pl-row:last-child{border-bottom:none;}
-.pl-sym{width:30px;height:30px;background:var(--ink-50);border-radius:8px;border:.5px solid var(--ink-200);display:flex;align-items:center;justify-content:center;font-size:15px;font-family:serif;color:var(--ink-900);flex-shrink:0;}
-.pl-sym.acc{background:var(--arc-50);border-color:var(--arc-lt);color:var(--arc);}
-.pl-info{flex:1;}
-.pl-name{font-size:13px;font-weight:500;color:var(--ink-900);}
-.pl-det{font-size:11px;font-weight:300;color:var(--ink-400);margin-top:1px;}
-.pl-rx{font-size:9px;color:var(--arc);font-weight:500;letter-spacing:.06em;margin-left:5px;}
-.pl-deg{font-size:11px;color:var(--ink-400);font-family:monospace;}
-.pl-chev{font-size:10px;color:var(--ink-300);margin-left:2px;transition:transform .2s;display:inline-block;}
-.pl-chev.open{transform:rotate(180deg);}
-.pl-detail{display:none;padding:12px 14px 14px;background:var(--ink-50);border-top:.5px solid var(--ink-100);}
-.pl-detail.open{display:block;}
-.pl-detail-name{font-size:11px;font-weight:500;color:var(--arc);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;}
-.pl-detail-what{font-size:12px;font-weight:300;color:var(--ink-500);line-height:1.7;margin-bottom:8px;}
-.pl-detail-in{padding-top:8px;border-top:.5px solid var(--ink-200);}
-.pl-detail-in-lbl{font-size:10px;font-weight:500;color:var(--ink-400);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
-.pl-detail-in-txt{font-size:12px;font-weight:300;color:var(--ink-700);line-height:1.65;}
-.asp-card{background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;overflow:hidden;}
-.asp-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:.5px solid var(--ink-100);}
-.asp-row:last-child{border-bottom:none;}
-.asp-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;}
-.at{background:var(--arc-50);color:var(--arc);}
-.as{background:var(--green-bg);color:var(--green);}
-.asq{background:var(--red-bg);color:var(--red);}
-.ao{background:var(--orange-bg);color:var(--orange);}
-.ac{background:var(--ink-100);color:var(--ink-500);}
-.asp-info{flex:1;}
-.asp-pl{font-size:13px;font-weight:400;color:var(--ink-900);}
-.asp-tp{font-size:11px;font-weight:300;color:var(--ink-400);margin-top:1px;}
-.asp-orb{font-size:11px;color:var(--ink-400);font-family:monospace;}
+/* Uyum */
+.uyum-head{display:flex;justify-content:space-between;align-items:center}
+.people{margin:20px var(--pad) 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.people::-webkit-scrollbar{display:none}
+.person{flex-shrink:0;min-height:36px;padding:0 14px;border-radius:18px;background:var(--surface);font-size:13px;font-weight:700}
+.person[aria-pressed="true"]{background:var(--text);color:var(--bg);font-weight:800}
+.panel{margin:18px 20px 0;border-radius:28px;background:var(--surface);padding:22px 20px}
+.panel .field input,.panel .field select{background:var(--bg)}
+.vs{display:flex;align-items:center;justify-content:space-between}
+.vs>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vs b{font-size:20px;font-weight:900;font-style:italic}
+.score{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.score b{font-size:64px;line-height:.95;font-weight:900;font-style:italic;letter-spacing:-.02em;color:var(--accent)}
+.score span{font-size:14px;color:var(--text-soft)}
+.cats{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.cat{display:flex;flex-direction:column;gap:6px}
+.cat-top{display:flex;justify-content:space-between;font-size:13px}
+.cat-top b{font-weight:700}
+.cat .track{height:8px;border-radius:4px;background:var(--line)}
+.cat .fill{height:8px;border-radius:4px;background:var(--accent);transition:width .6s ease}
+.cat .fill.alt{background:var(--accent2)}
+.insight{margin:16px var(--pad) 0;display:flex;flex-direction:column;gap:6px}
+.insight p{font-size:14px;line-height:1.55;color:var(--text-soft)}
+.uyum-actions{margin:8px var(--pad) 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.del{min-height:44px;font-size:13px;font-weight:600;color:var(--muted)}
 
 /* Döngüler */
-.cy-section{padding:14px 20px 0;}
-.cy-card{background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;overflow:hidden;margin-bottom:10px;}
-.cy-top{padding:14px 16px 12px;border-bottom:.5px solid var(--ink-100);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-.cy-title{font-size:17px;font-weight:400;color:var(--ink-900);line-height:1.2;margin-bottom:3px;}
-.cy-period{font-size:11px;font-weight:300;color:var(--ink-400);}
-.cy-active{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--arc);font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:5px;margin-top:2px;}
-.pulse{width:5px;height:5px;border-radius:50%;background:var(--arc);animation:pa 2s ease-in-out infinite;}
-@keyframes pa{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.65);}}
-.cy-body{padding:12px 16px;}
-.cy-desc{font-size:13px;font-weight:300;color:var(--ink-500);line-height:1.8;margin-bottom:8px;}
-.cy-premium-hint{font-size:11px;font-weight:500;color:var(--arc);letter-spacing:.03em;margin-bottom:10px;cursor:pointer;}
-.prog-track{height:2px;background:var(--ink-100);border-radius:1px;}
-.prog-fill{height:2px;background:var(--ink-900);border-radius:1px;transition:width 1s cubic-bezier(.22,1,.36,1);}
-.prog-lbs{display:flex;justify-content:space-between;margin-top:5px;}
-.prog-lb{font-size:10px;font-weight:300;color:var(--ink-400);}
+.now-block{margin:20px 20px 0;border-radius:28px 28px 28px 6px;background:var(--accent);color:var(--bg);padding:20px;display:flex;flex-direction:column;gap:10px}
+.now-block small{font-size:13px;font-weight:700}
+.now-block b{font-size:26px;line-height:1.1;font-weight:900;font-style:italic;letter-spacing:-.01em}
+.now-block p{font-size:14px;line-height:1.5;font-weight:500}
+.now-block .track{height:6px;border-radius:3px;background:rgba(21,10,43,.18)}
+.now-block .track div{height:6px;border-radius:3px;background:var(--bg)}
+.now-block .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:6px}
+.cy-list{margin:24px var(--pad) 0}
+.cy-list .row{align-items:flex-start}
+.loading-text{padding:14px 0;font-size:13px;color:var(--muted)}
 
-/* ══ UYUM TAB ══ */
-.uyum-section{padding:14px 20px 0;}
-.saved-hd{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400);font-weight:500;margin-bottom:8px;}
-.saved-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--white);border:.5px solid var(--ink-200);border-radius:12px;margin-bottom:6px;cursor:pointer;transition:background .15s;}
-.saved-row:active{background:var(--ink-50);}
-.saved-avatar{width:32px;height:32px;border-radius:50%;background:var(--arc-50);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--arc);flex-shrink:0;}
-.saved-info{flex:1;min-width:0;}
-.saved-name{font-size:13px;font-weight:500;color:var(--ink-900);}
-.saved-signs{font-size:11px;font-weight:300;color:var(--ink-400);margin-top:1px;}
-.saved-del{font-size:18px;color:var(--ink-300);padding:4px 0 4px 8px;cursor:pointer;flex-shrink:0;}
-.compat-teaser{background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;padding:16px;margin-bottom:10px;}
-.compat-teaser-txt{font-size:13px;font-weight:300;color:var(--ink-500);line-height:1.75;}
-.compat-premium-hint{margin-top:10px;font-size:11px;font-weight:500;color:var(--arc);letter-spacing:.03em;}
-
-/* Kişi kartları yan yana */
-.people-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
-.person-card{background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;padding:14px 12px;}
-.person-card.second{border-color:var(--arc-lt);background:var(--arc-50);}
-.person-tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink-400);margin-bottom:6px;}
-.person-card.second .person-tag{color:var(--arc);}
-.person-name-lbl{font-size:16px;font-weight:500;color:var(--ink-900);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.person-card.second .person-name-lbl{color:var(--arc);}
-.person-triad{display:flex;flex-direction:column;gap:4px;}
-.person-triad-row{display:flex;justify-content:space-between;align-items:center;}
-.ptr-lbl{font-size:10px;color:var(--ink-400);font-weight:400;}
-.ptr-val{font-size:11px;font-weight:500;color:var(--ink-900);}
-.person-card.second .ptr-val{color:var(--arc);}
-
-/* Uyum skoru */
-.score-card{background:var(--ink-900);border-radius:16px;padding:20px;margin-bottom:10px;text-align:center;}
-.score-eye{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--arc);font-weight:500;margin-bottom:10px;}
-.score-number{font-size:64px;font-weight:300;color:var(--white);line-height:1;letter-spacing:-.03em;margin-bottom:4px;}
-.score-label{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);}
-.score-bar-wrap{margin-top:16px;}
-.score-bar-track{height:2px;background:rgba(255,255,255,.1);border-radius:1px;}
-.score-bar-fill{height:2px;background:var(--arc);border-radius:1px;transition:width 1.2s cubic-bezier(.22,1,.36,1);}
-
-/* Kategori uyum kartları */
-.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
-.compat-cat{background:var(--white);border:.5px solid var(--ink-200);border-radius:12px;padding:14px 12px;}
-.compat-cat-icon{font-size:18px;margin-bottom:8px;}
-.compat-cat-name{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-400);font-weight:500;margin-bottom:6px;}
-.compat-cat-score{font-size:22px;font-weight:300;color:var(--ink-900);margin-bottom:4px;}
-.compat-cat-bar{height:2px;background:var(--ink-100);border-radius:1px;}
-.compat-cat-fill{height:2px;border-radius:1px;transition:width 1s cubic-bezier(.22,1,.36,1);}
-.fill-high{background:var(--green);}
-.fill-mid{background:var(--arc);}
-.fill-low{background:var(--orange);}
-
-/* Synastry aspekt listesi */
-.syn-card{background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;overflow:hidden;margin-bottom:10px;}
-.syn-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--ink-100);}
-.syn-row:last-child{border-bottom:none;}
-.syn-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;}
-.syn-planets{flex:1;}
-.syn-pl{font-size:12px;font-weight:500;color:var(--ink-900);}
-.syn-pl span{font-weight:300;color:var(--ink-400);}
-.syn-type{font-size:11px;font-weight:300;color:var(--ink-400);margin-top:1px;}
-.syn-desc{font-size:11px;font-weight:300;color:var(--ink-500);margin-top:2px;line-height:1.5;}
-
-/* 2. kişi ekleme formu */
-.add-person-card{background:var(--white);border:.5px solid var(--arc-lt);border-radius:16px;overflow:hidden;margin-bottom:12px;}
-.add-person-header{padding:16px 18px 14px;border-bottom:.5px solid var(--arc-lt);display:flex;align-items:center;justify-content:space-between;}
-.add-person-title{font-size:14px;font-weight:500;color:var(--ink-900);}
-.add-person-sub{font-size:12px;font-weight:300;color:var(--ink-400);margin-top:2px;}
-.add-person-body{padding:16px 18px;}
-.btn-compare{width:100%;background:var(--arc);color:var(--white);border:none;border-radius:10px;padding:14px 18px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:16px;transition:opacity .15s;}
-.btn-compare:active{opacity:.85;}
-.btn-reset{width:100%;background:transparent;color:var(--ink-400);border:.5px solid var(--ink-200);border-radius:10px;padding:12px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:8px;}
-
-/* Bottom nav */
-.bnav{background:var(--white);border-top:.5px solid var(--ink-200);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;flex-shrink:0;}
-.bni{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 14px;}
-.bni-ico{width:20px;height:20px;opacity:.2;transition:opacity .2s;color:var(--ink-900);}
-.bni.active .bni-ico{opacity:1;}
-.bni-lbl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400);font-weight:500;opacity:0;transition:opacity .2s;}
-.bni.active .bni-lbl{opacity:1;color:var(--ink-900);}
+@media (prefers-reduced-motion:reduce){.screen,.bar>div,.cat .fill{transition:none}.ld-orbit{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- ══ SPLASH ══ -->
-<div class="screen active" id="s-splash">
-  <canvas class="splash-canvas" id="splash-canvas"></canvas>
-  <div class="splash-content">
-    <div class="splash-logo-text" id="splash-title">Zodia</div>
-    <div class="splash-sub-text" id="splash-sub">Doğum haritası</div>
-  </div>
-</div>
-
-
-<!-- ══ WELCOME ══ -->
-<div class="screen" id="s-welcome">
-
-  <!-- Logo alanı — üstte sabit -->
-  <div class="wl-logo-area anim a1">
-    <div class="wl-logo-mark">
-      <svg class="wl-logo-icon" viewBox="0 0 32 32" fill="none">
-        <circle cx="16" cy="16" r="14.5" stroke="#E8E8E6" stroke-width=".75"/>
-        <circle cx="16" cy="16" r="9"    stroke="#F0F0EE" stroke-width=".5"/>
-        <circle cx="16" cy="2"   r="3"   fill="#0F0F0F"/>
-        <circle cx="27" cy="9"   r="2"   fill="#9A9A9A" opacity=".6"/>
-        <circle cx="30" cy="21"  r="1.5" fill="#9A9A9A" opacity=".4"/>
-        <circle cx="22" cy="29"  r="2"   fill="#9A9A9A" opacity=".6"/>
-        <circle cx="10" cy="29"  r="1.5" fill="#9A9A9A" opacity=".4"/>
-        <circle cx="2"  cy="21"  r="2"   fill="#9A9A9A" opacity=".6"/>
-        <circle cx="5"  cy="9"   r="1.5" fill="#9A9A9A" opacity=".4"/>
-        <circle cx="16" cy="16"  r="2.5" fill="#5B7FFF" opacity=".5"/>
-        <circle cx="16" cy="16"  r="1"   fill="#0F0F0F"/>
-      </svg>
-      <span class="wl-title">Zodia</span>
-    </div>
-    <div class="wl-tagline">Doğum haritanı keşfet</div>
-  </div>
-
-  <!-- Orta boşluk + açıklama -->
-  <div class="wl-middle anim a2">
-    <div class="wl-rule"></div>
-    <div class="wl-desc">Gezegenler doğduğun anda neredeydi?<br>Cevaplar haritanda gizli.</div>
-  </div>
-
-  <!-- Alt alan: burçlar + butonlar -->
-  <div class="wl-bottom anim a3">
-    <div class="sign-grid">
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#9A9A9A" stroke-width=".9"/><line x1="9" y1="3" x2="9" y2="15" stroke="#9A9A9A" stroke-width=".9"/><line x1="6" y1="5.5" x2="12" y2="5.5" stroke="#9A9A9A" stroke-width=".9"/></svg><span class="sign-cell-name">Koç</span><span class="sign-cell-date">21 Mar<br>19 Nis</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="11" r="5" stroke="#9A9A9A" stroke-width=".9"/><path d="M4 5.5Q9 2.5 14 5.5" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/></svg><span class="sign-cell-name">Boğa</span><span class="sign-cell-date">20 Nis<br>20 May</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><line x1="5" y1="3" x2="5" y2="15" stroke="#9A9A9A" stroke-width=".9"/><line x1="13" y1="3" x2="13" y2="15" stroke="#9A9A9A" stroke-width=".9"/><line x1="5" y1="9" x2="13" y2="9" stroke="#9A9A9A" stroke-width=".9"/><line x1="3" y1="3" x2="7" y2="3" stroke="#9A9A9A" stroke-width=".9"/><line x1="11" y1="3" x2="15" y2="3" stroke="#9A9A9A" stroke-width=".9"/><line x1="3" y1="15" x2="7" y2="15" stroke="#9A9A9A" stroke-width=".9"/><line x1="11" y1="15" x2="15" y2="15" stroke="#9A9A9A" stroke-width=".9"/></svg><span class="sign-cell-name">İkizler</span><span class="sign-cell-date">21 May<br>20 Haz</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><path d="M3 12Q9 3 15 12" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/><line x1="3" y1="12" x2="15" y2="12" stroke="#9A9A9A" stroke-width=".9"/><line x1="13" y1="12" x2="13" y2="16" stroke="#9A9A9A" stroke-width=".9"/></svg><span class="sign-cell-name">Yengeç</span><span class="sign-cell-date">21 Haz<br>22 Tem</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9.5" r="4" stroke="#9A9A9A" stroke-width=".9"/><line x1="9" y1="5.5" x2="9" y2="2.5" stroke="#9A9A9A" stroke-width=".9"/><line x1="7" y1="2.5" x2="11" y2="2.5" stroke="#9A9A9A" stroke-width=".9"/></svg><span class="sign-cell-name">Aslan</span><span class="sign-cell-date">23 Tem<br>22 Ağu</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><path d="M3 7Q6 7 8 9.5Q10 12 14 12" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M3 10.5Q5.5 10.5 7 13.5" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/><line x1="12.5" y1="10" x2="15.5" y2="13" stroke="#9A9A9A" stroke-width=".9" stroke-linecap="round"/><line x1="15.5" y1="10" x2="15.5" y2="14" stroke="#9A9A9A" stroke-width=".9"/><line x1="12.5" y1="14" x2="15.5" y2="14" stroke="#9A9A9A" stroke-width=".9"/></svg><span class="sign-cell-name">Başak</span><span class="sign-cell-date">23 Ağu<br>22 Eyl</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><line x1="2" y1="11" x2="16" y2="11" stroke="#9A9A9A" stroke-width=".9"/><line x1="9" y1="11" x2="9" y2="4" stroke="#9A9A9A" stroke-width=".9"/><path d="M3.5 11Q6 6 9 6Q12 6 14.5 11" stroke="#9A9A9A" stroke-width=".9" fill="none"/></svg><span class="sign-cell-name">Terazi</span><span class="sign-cell-date">23 Eyl<br>22 Eki</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><line x1="4" y1="4" x2="4" y2="12" stroke="#9A9A9A" stroke-width=".9"/><line x1="4" y1="12" x2="11" y2="12" stroke="#9A9A9A" stroke-width=".9"/><line x1="11" y1="12" x2="11" y2="7" stroke="#9A9A9A" stroke-width=".9"/><line x1="11" y1="7" x2="14" y2="10" stroke="#9A9A9A" stroke-width=".9" stroke-linecap="round"/><line x1="14" y1="10" x2="16" y2="7" stroke="#9A9A9A" stroke-width=".9" stroke-linecap="round"/></svg><span class="sign-cell-name">Akrep</span><span class="sign-cell-date">23 Eki<br>21 Kas</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><line x1="3" y1="15" x2="14" y2="4" stroke="#9A9A9A" stroke-width=".9" stroke-linecap="round"/><line x1="9.5" y1="4" x2="14" y2="4" stroke="#9A9A9A" stroke-width=".9"/><line x1="14" y1="4" x2="14" y2="8.5" stroke="#9A9A9A" stroke-width=".9"/></svg><span class="sign-cell-name">Yay</span><span class="sign-cell-date">22 Kas<br>21 Ara</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><path d="M4 5C4 5 4 11.5 9 11.5C14 11.5 14 9 14 9" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M11.5 9.5Q14 11.5 13.5 14.5Q12.5 16.5 10 15.5" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/></svg><span class="sign-cell-name">Oğlak</span><span class="sign-cell-date">22 Ara<br>19 Oca</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><path d="M2 7Q5 4 8 7Q11 10 14 7" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M2 11Q5 8 8 11Q11 14 14 11" stroke="#9A9A9A" stroke-width=".9" fill="none" stroke-linecap="round"/></svg><span class="sign-cell-name">Kova</span><span class="sign-cell-date">20 Oca<br>18 Şub</span></div>
-      <div class="sign-cell"><svg viewBox="0 0 18 18" fill="none"><path d="M5 9C6 6 10 6 11 9C12 12 8 14 5 9Z" stroke="#9A9A9A" stroke-width=".9" fill="none"/><path d="M5 9C4 6 8 4 9 9C10 14 6 16 5 9Z" stroke="#9A9A9A" stroke-width=".9" fill="none"/></svg><span class="sign-cell-name">Balık</span><span class="sign-cell-date">19 Şub<br>20 Mar</span></div>
-    </div>
-    <button class="btn-primary" onclick="goTo('s-input')"><span>Haritamı Oluştur</span><span>→</span></button>
-    <div class="btn-auth-row">
-      <button class="btn-auth" onclick="goTo('s-input')">Giriş Yap</button>
-      <button class="btn-auth" onclick="goTo('s-input')">Üye Ol</button>
-    </div>
-  </div>
-
-</div>
-
-<!-- ══ INPUT ══ -->
-<div class="screen" id="s-input">
-  <div class="inp-hd">
-    <div class="inp-back" onclick="goTo('s-welcome')">← Geri</div>
-    <div class="inp-title">Doğum bilgilerin</div>
-    <div class="inp-sub">Haritanı hesaplamak için bu bilgilere ihtiyacımız var.</div>
-  </div>
-  <div class="inp-bd">
-    <div class="field"><label class="field-lbl">Adın</label><input class="field-in" type="text" id="f-name" placeholder="Adını yaz" autocomplete="given-name"></div>
-    <div class="field"><label class="field-lbl">Doğum Tarihin</label><input class="field-in" type="date" id="f-date" value="1994-03-14"></div>
-    <div class="field-row">
-      <div class="field"><label class="field-lbl">Saat</label><input class="field-in" type="time" id="f-time" value="06:45"></div>
-      <div class="field"><label class="field-lbl">Şehir</label>
-        <select class="field-in" id="f-city">
-          <option value="Istanbul">İstanbul</option><option value="Ankara">Ankara</option>
-          <option value="Izmir">İzmir</option><option value="Antalya">Antalya</option>
-          <option value="Bursa">Bursa</option><option value="Adana">Adana</option>
-          <option value="Gaziantep">Gaziantep</option><option value="Konya">Konya</option>
-          <option value="Kayseri">Kayseri</option><option value="Trabzon">Trabzon</option>
-          <option value="Samsun">Samsun</option><option value="Other">Diğer</option>
-        </select>
-      </div>
-    </div>
-    <div class="field-note">Doğum saatini bilmiyorsan 12:00 seçebilirsin.</div>
-    <button class="btn-calc" onclick="calculate()"><span>Haritamı Hesapla</span><span>→</span></button>
-  </div>
-</div>
-
-<!-- ══ LOADING ══ -->
-<div class="screen" id="s-loading">
-  <svg class="ld-ring" width="80" height="80" viewBox="0 0 80 80" fill="none">
-    <circle cx="40" cy="40" r="36" stroke="#E8E8E6" stroke-width=".75"/>
-    <circle cx="40" cy="40" r="24" stroke="#F0F0EE" stroke-width=".5"/>
-    <circle cx="40" cy="4"  r="3.5" fill="#0F0F0F"/>
-    <circle cx="70" cy="20" r="2.5" fill="#9A9A9A" opacity=".7"/>
-    <circle cx="76" cy="52" r="2"   fill="#9A9A9A" opacity=".5"/>
-    <circle cx="58" cy="74" r="2.5" fill="#9A9A9A" opacity=".7"/>
-    <circle cx="22" cy="74" r="2"   fill="#9A9A9A" opacity=".5"/>
-    <circle cx="4"  cy="52" r="2.5" fill="#9A9A9A" opacity=".7"/>
-    <circle cx="10" cy="20" r="2"   fill="#9A9A9A" opacity=".5"/>
-    <line x1="40" y1="7" x2="70" y2="22" stroke="#E8E8E6" stroke-width=".5"/>
-    <line x1="40" y1="7" x2="22" y2="74" stroke="#E8E8E6" stroke-width=".5" opacity=".5"/>
-    <circle cx="40" cy="40" r="2" fill="#5B7FFF" opacity=".6"/>
+<!-- ══ 1 · AÇILIŞ ══ -->
+<section class="screen active shown" id="s-splash" aria-label="Zodia">
+  <svg class="stars" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <circle cx="40" cy="120" r="1.5" fill="#BFAAF2" opacity=".6"/><circle cx="330" cy="90" r="1" fill="#BFAAF2" opacity=".5"/>
+    <circle cx="300" cy="230" r="2" fill="#E6FF2B" opacity=".7"/><circle cx="70" cy="320" r="1" fill="#BFAAF2" opacity=".5"/>
+    <circle cx="350" cy="560" r="1.5" fill="#BFAAF2" opacity=".6"/><circle cx="60" cy="640" r="2" fill="#9D6BFF" opacity=".8"/>
+    <circle cx="210" cy="760" r="1" fill="#BFAAF2" opacity=".5"/><circle cx="150" cy="180" r="1" fill="#BFAAF2" opacity=".4"/>
   </svg>
-  <div class="ld-label">Zodia</div>
-  <div class="ld-msg" id="loading-msg">Gezegen konumları belirleniyor</div>
-</div>
+  <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true" style="position:relative">
+    <circle cx="60" cy="60" r="56" stroke="#3A2470" stroke-width="1.5"/>
+    <path d="M60 4 A56 56 0 0 1 108 32" stroke="#E6FF2B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="108" cy="32" r="6" fill="#E6FF2B"/>
+    <path d="M40 40 H80 L40 80 H80" stroke="#F5F0FF" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="20" cy="84" r="4" fill="#9D6BFF"/>
+  </svg>
+  <div class="splash-col">
+    <h1 class="splash-word">Zodia</h1>
+    <p class="body">Doğum haritan, derinlemesine.</p>
+  </div>
+</section>
 
-<!-- ══ DASHBOARD ══ -->
-<div class="screen" id="s-dash">
-  <div class="dash-hd">
-    <div class="dash-eye">Doğum Haritası</div>
-    <div class="dash-name" id="d-name">—</div>
-    <div class="dash-sub" id="d-sub">—</div>
+<!-- ══ 2 · KARŞILAMA ══ -->
+<section class="screen" id="s-welcome" aria-label="Karşılama">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" stroke="#3A2470" stroke-width="6"/>
+      <path d="M60 4 A56 56 0 0 1 108 32" stroke="#E6FF2B" stroke-width="10" stroke-linecap="round"/>
+      <path d="M40 40 H80 L40 80 H80" stroke="#F5F0FF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <span>Zodia</span>
+  </div>
+  <h2 class="h-screen" style="margin:40px 4px 0;font-size:36px">Gezegenler doğduğun anda neredeydi?</h2>
+  <p class="body" style="margin:12px 4px 0">Doğum tarihin, saatin ve şehrinle haritanı çıkaralım. Kişiliğini, ilişkilerini ve önündeki döngüleri Türkçe ve derinlemesine okuyalım.</p>
+  <div class="sign-grid" id="sign-grid"></div>
+  <span class="lbl" id="sun-now" style="margin:10px 4px 0"></span>
+  <div class="grow"></div>
+  <button class="btn-primary" onclick="goTo('s-input')">Haritamı oluştur</button>
+  <div class="auth-row">
+    <button class="btn-outline" onclick="goTo('s-input')">Giriş yap</button>
+    <button class="btn-outline" onclick="goTo('s-input')">Üye ol</button>
+  </div>
+</section>
+
+<!-- ══ 3 · DOĞUM BİLGİLERİ ══ -->
+<section class="screen" id="s-input" aria-label="Doğum bilgileri">
+  <button class="back" id="input-back" onclick="inputBack()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Geri</button>
+  <h2 class="h-screen" style="margin:16px 4px 0">Doğum bilgilerin</h2>
+  <p class="body" style="margin:10px 4px 0">Haritanı hesaplamak için doğduğun anı ve yeri bilmemiz gerekiyor.</p>
+  <div class="fields">
+    <div class="field"><label for="f-name">Adın</label><input id="f-name" type="text" placeholder="Adını yaz" autocomplete="given-name" maxlength="40"></div>
+    <div class="field"><label for="f-date">Doğum tarihin</label><input id="f-date" type="date" value="1994-03-14" min="1910-01-01" max="2100-12-31"></div>
+    <div class="field-row">
+      <div class="field"><label for="f-time">Saat</label><input id="f-time" type="time" value="06:45"></div>
+      <div class="field"><label for="f-city">Şehir</label><select id="f-city"></select></div>
+    </div>
+    <p class="note">Saatini bilmiyorsan 12:00 seç. Güneş ve gezegenler doğru çıkar, yükselen burcun ve evlerin tahmini olur.</p>
+    <p class="err" id="f-err" role="alert"></p>
+  </div>
+  <div class="grow"></div>
+  <button class="btn-primary" onclick="calculate()">Haritamı hesapla</button>
+  <span class="fine">Bilgilerin yalnızca bu cihazda, haritanı hesaplamak için kullanılır.</span>
+</section>
+
+<!-- ══ 4 · HESAPLANIYOR ══ -->
+<section class="screen" id="s-loading" aria-label="Hesaplanıyor" aria-live="polite">
+  <svg width="200" height="200" viewBox="0 0 200 200" fill="none" role="img" aria-label="Harita hesaplanıyor">
+    <circle cx="100" cy="100" r="94" stroke="#3A2470" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="64" stroke="#3A2470" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="34" stroke="#3A2470" stroke-width="1.5"/>
+    <g class="ld-orbit">
+      <path d="M100 6 A94 94 0 0 1 190 74" stroke="#E6FF2B" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="190" cy="74" r="7" fill="#E6FF2B"/>
+    </g>
+    <path d="M36 100 A64 64 0 0 1 64 47" stroke="#9D6BFF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="64" cy="47" r="5" fill="#9D6BFF"/>
+    <circle cx="100" cy="134" r="4" fill="#F5F0FF"/>
+    <circle cx="100" cy="100" r="5" fill="#E6FF2B"/>
+  </svg>
+  <span class="ld-title" id="ld-title">Güneş'in yerini buluyoruz</span>
+  <span class="ld-meta" id="ld-meta"></span>
+  <div class="bar ld-bar"><div id="ld-bar" style="width:0%"></div></div>
+  <span class="ld-step" id="ld-step"></span>
+</section>
+
+<!-- ══ PANEL ══ -->
+<section class="screen" id="s-dash" aria-label="Doğum haritan">
+  <div class="tabs">
+
+    <!-- 5 · HARİTA -->
+    <div class="tab active" id="tab-harita" role="tabpanel" aria-label="Harita">
+      <div style="position:relative;overflow:hidden;padding-bottom:4px">
+        <svg class="deco-wheel" id="deco-wheel" viewBox="0 0 330 330" fill="none" aria-hidden="true"></svg>
+        <div class="tab-head">
+          <div class="hello">
+            <div><b id="d-hello">Merhaba</b><span class="lbl" id="d-meta" style="font-size:13px"></span></div>
+            <button class="avatar" id="d-avatar" aria-label="Doğum bilgilerimi düzenle" onclick="editBirth()">Z</button>
+          </div>
+          <div class="sun-hero">
+            <span class="muted" style="font-size:14px">Güneş burcun</span>
+            <span class="h-display" id="d-sun-big">—</span>
+            <span class="desc" id="d-sun-desc"></span>
+          </div>
+        </div>
+        <div class="triad">
+          <div><span class="lbl">Güneş</span><b id="d-sun">—</b><span class="lbl" id="d-sun-deg"></span></div>
+          <div><span class="lbl">Ay</span><b id="d-moon">—</b><span class="lbl" id="d-moon-deg"></span></div>
+          <div class="hl"><span class="lbl" id="d-asc-lbl">Yükselen</span><b id="d-asc">—</b><span class="lbl" id="d-asc-deg" style="color:var(--muted)"></span></div>
+        </div>
+        <div class="today" id="today">
+          <div class="today-top"><b>Bugün</b><span id="today-date"></span></div>
+          <p id="today-txt"></p>
+          <p class="more" id="today-more"></p>
+          <button class="btn-dark" id="today-btn" aria-expanded="false" onclick="toggleToday()">Yorumu derinleştir</button>
+        </div>
+        <div class="strong-asp">
+          <div><span class="lbl">En güçlü açın</span><b id="d-strong">—</b></div>
+          <button class="link" onclick="document.getElementById('full-chart').scrollIntoView({behavior:'smooth'})">Tüm haritayı gör</button>
+        </div>
+      </div>
+
+      <div class="full" id="full-chart">
+        <h3 class="h-section">Haritan</h3>
+        <svg class="wheel" id="wheel" viewBox="0 0 360 360" fill="none" role="img" aria-label="Doğum haritası çarkı"></svg>
+        <p class="sys-note" id="sys-note"></p>
+        <h3 class="sec-title" style="margin-top:24px">Gezegenler</h3>
+        <div class="rows" id="planet-list"></div>
+        <h3 class="sec-title" style="margin-top:28px">Açılar</h3>
+        <div class="rows" id="aspect-list"></div>
+        <p class="small-note">Açılar gezegenler arasındaki ilişkiyi gösterir. Üçgen ve sekstil akışı kolay enerjilerdir; kare ve karşıt zorlayıcı ama büyütücü gerilimler yaratır; kavuşumda iki enerji birleşir.</p>
+      </div>
+    </div>
+
+    <!-- 6 · KİŞİLİK -->
+    <div class="tab" id="tab-kisilik" role="tabpanel" aria-label="Kişilik">
+      <div class="tab-head" style="display:flex;flex-direction:column;gap:6px">
+        <span class="muted" style="font-size:14px">Kişilik profilin</span>
+        <span class="h-display" id="k-sign">—</span>
+        <span style="font-size:14px;padding-top:4px" id="k-sub"></span>
+      </div>
+      <div class="chips" id="k-kws"></div>
+      <div class="traits" id="k-traits"></div>
+    </div>
+
+    <!-- 7 · UYUM -->
+    <div class="tab" id="tab-uyum" role="tabpanel" aria-label="Uyum">
+      <div class="tab-head uyum-head">
+        <span class="h-tab">Uyum</span>
+        <button class="btn-ghost-accent" onclick="showCompatForm()">Kişi ekle</button>
+      </div>
+      <div class="people" id="people" role="group" aria-label="Kayıtlı kişiler"></div>
+
+      <div class="panel" id="uyum-form" style="display:none">
+        <h3 class="h-section">Kimi ekleyelim?</h3>
+        <p class="lbl" style="margin-top:4px;font-size:13px">Bilgileri bu cihazda kişi olarak kaydedilir.</p>
+        <div class="fields" style="margin-top:18px">
+          <div class="field"><label for="b-name">Adı</label><input id="b-name" type="text" placeholder="Adını yaz" maxlength="40"></div>
+          <div class="field"><label for="b-date">Doğum tarihi</label><input id="b-date" type="date" min="1910-01-01" max="2100-12-31"></div>
+          <div class="field-row">
+            <div class="field"><label for="b-time">Saat</label><input id="b-time" type="time" value="12:00"></div>
+            <div class="field"><label for="b-city">Şehir</label><select id="b-city"></select></div>
+          </div>
+          <p class="err" id="b-err" role="alert"></p>
+          <button class="btn-primary" onclick="calcCompat()">Uyumu hesapla</button>
+        </div>
+      </div>
+
+      <div id="uyum-result" style="display:none">
+        <div class="panel">
+          <div class="vs">
+            <div><span class="lbl">Sen</span><b id="pc-a-sun">—</b></div>
+            <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true"><circle cx="22" cy="14" r="12" stroke="#E6FF2B" stroke-width="2"/><circle cx="42" cy="14" r="12" stroke="#9D6BFF" stroke-width="2"/></svg>
+            <div style="align-items:flex-end;text-align:right"><span class="lbl" id="pc-b-name">—</span><b id="pc-b-sun">—</b></div>
+          </div>
+          <div class="score"><b id="uyum-score">—</b><span id="uyum-label">genel uyum</span></div>
+          <div class="cats" id="compat-cats"></div>
+        </div>
+        <div class="insight">
+          <span class="h-section" style="font-size:18px" id="ins-title"></span>
+          <p id="ins-txt"></p>
+        </div>
+        <div class="uyum-actions">
+          <button class="link" id="syn-toggle" aria-expanded="false" onclick="toggleSyn()">Detaylı raporu aç</button>
+          <button class="del" id="del-person">Kişiyi sil</button>
+        </div>
+        <div class="cy-list" id="syn-wrap" style="display:none;margin-top:8px">
+          <h3 class="sec-title">Gezegen bağlantıları</h3>
+          <div class="rows" id="syn-list"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="uyum-empty" style="display:none">
+        <p class="body">Bir yakınının doğum bilgilerini ekle, iki haritayı karşılaştıralım.</p>
+      </div>
+    </div>
+
+    <!-- 8 · DÖNGÜLER -->
+    <div class="tab" id="tab-donguler" role="tabpanel" aria-label="Döngüler">
+      <div class="tab-head" style="display:flex;flex-direction:column;gap:6px">
+        <span class="h-tab">Döngüler</span>
+        <span class="muted" style="font-size:14px">Gökyüzünün bugün haritana nasıl dokunduğu</span>
+      </div>
+      <div id="cy-now"></div>
+      <div class="cy-list">
+        <h3 class="sec-title">Sırada</h3>
+        <div class="rows" id="cy-next"><p class="loading-text">Hesaplanıyor…</p></div>
+      </div>
+      <div class="cy-list">
+        <h3 class="sec-title">Uzun döngüler</h3>
+        <div class="rows" id="cy-long"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Tab wrapper: flex:1 ile nav alta yapışır -->
-  <div class="tab-wrapper">
-
-    <!-- HARITA + GEZEGENLERİ içerir -->
-    <div class="tab-content active" id="tab-harita">
-      <div class="chart-section">
-        <svg class="chart-svg" id="chart-svg" viewBox="0 0 300 300" fill="none"></svg>
-        <div class="triad-row">
-          <div class="tc"><div class="tc-lbl">Güneş ☉</div><div class="tc-sign" id="d-sun">—</div><div class="tc-deg" id="d-sun-deg">—</div></div>
-          <div class="tc"><div class="tc-lbl">Ay ☽</div><div class="tc-sign" id="d-moon">—</div><div class="tc-deg" id="d-moon-deg">—</div></div>
-          <div class="tc dark"><div class="tc-lbl">Yükselen ↑</div><div class="tc-sign" id="d-asc">—</div><div class="tc-deg" id="d-asc-deg">—</div></div>
-        </div>
-      </div>
-      <div class="daily-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
-          <div class="daily-lbl" style="margin-bottom:0;">Bugünün Enerjisi</div>
-          <button id="daily-refresh" onclick="loadDailyAI()" style="background:rgba(91,127,255,.15);border:none;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:500;color:#5B7FFF;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:4px;"><span id="daily-refresh-icon">✦</span> AI yorum</button>
-        </div>
-        <div class="daily-txt" id="d-daily">—</div>
-      </div>
-      <div class="elem-card"><div class="elem-lbl">Dominant Element</div><div class="elem-val" id="d-elem">—</div></div>
-
-      <!-- Gezegenler — Harita sekmesinin altında -->
-      <div class="pl-section" style="margin-top:16px;">
-        <div class="sec-hd">Gezegen Konumları</div>
-        <div class="pl-card" id="planet-list"></div>
-        <div class="sec-hd" style="margin-top:4px;">Aspektler</div>
-        <div class="asp-card" id="aspect-list"></div>
-        <!-- Aspekt açıklaması -->
-        <div style="margin:10px 0 0;padding:12px 14px;background:var(--white);border:.5px solid var(--ink-200);border-radius:12px;">
-          <div style="font-size:10px;font-weight:500;color:var(--ink-400);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">Aspekt nedir?</div>
-          <div style="font-size:12px;font-weight:300;color:var(--ink-500);line-height:1.7;">Gezegenler arasındaki açısal ilişkiyi gösterir. <span style="color:var(--arc);">△ Trine</span> ve <span style="color:var(--green);">✶ Sextile</span> uyumlu enerjiler, <span style="color:var(--red);">□ Kare</span> ve <span style="color:var(--orange);">☍ Karşıtlık</span> zorlayıcı ama büyütücü gerilimler yaratır.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KİŞİLİK -->
-    <div class="tab-content" id="tab-kisilik">
-      <div class="k-hero">
-        <svg class="k-hero-bg" id="k-bg" width="120" height="120" viewBox="0 0 140 140" fill="none"></svg>
-        <div class="k-eye">Güneş Burcu</div>
-        <div class="k-name" id="k-sign">—</div>
-        <div class="k-el" id="k-el">—</div>
-        <div class="k-kws" id="k-kws"></div>
-      </div>
-      <div class="trait-section">
-        <div class="trait-blk"><div class="trait-over">Güçlü Yönler</div><div class="trait-title">Seni benzersiz kılan</div><div class="trait-txt" id="k-str">—</div></div>
-        <div class="trait-blk"><div class="trait-over">Zorluklar</div><div class="trait-title">Büyüme alanların</div><div class="trait-txt" id="k-ch">—</div></div>
-        <div class="trait-blk"><div class="trait-over">Ay Burcu</div><div class="trait-title">İç dünyan</div><div class="trait-txt" id="k-moon">—</div></div>
-        <div class="trait-blk"><div class="trait-over">Yükselen Burç</div><div class="trait-title">Dışarıdan nasıl görünürsün</div><div class="trait-txt" id="k-ris">—</div></div>
-        <div class="trait-blk"><div class="trait-over">Aşk & İlişki</div><div class="trait-title">Sevginin dili</div><div class="trait-txt" id="k-love">—</div></div>
-        <div class="trait-blk"><div class="trait-over">Kariyer</div><div class="trait-title">Hedeflerin ve yolun</div><div class="trait-txt" id="k-car">—</div></div>
-      </div>
-    </div>
-
-    <!-- UYUM -->
-    <div class="tab-content" id="tab-uyum">
-      <div class="uyum-section">
-        <!-- Kayıtlı profiller -->
-        <div id="saved-profiles-section" style="display:none;margin-bottom:12px;">
-          <div class="saved-hd">Kayıtlı Kişiler</div>
-          <div id="saved-profiles-list"></div>
-        </div>
-
-        <!-- Form -->
-        <div class="add-person-card" id="uyum-form">
-          <div class="add-person-header">
-            <div>
-              <div class="add-person-title">İkinci kişiyi ekle</div>
-              <div class="add-person-sub">Doğum bilgilerini gir, profil olarak kaydedilir</div>
-            </div>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" opacity=".35"><circle cx="10" cy="7" r="3.5" stroke="#0F0F0F" stroke-width="1.1"/><path d="M3 18c0-3.87 3.13-7 7-7s7 3.13 7 7" stroke="#0F0F0F" stroke-width="1.1" stroke-linecap="round"/></svg>
-          </div>
-          <div class="add-person-body">
-            <div class="field"><label class="field-lbl">Adı</label><input class="field-in" type="text" id="b-name" placeholder="Adını yaz"></div>
-            <div class="field"><label class="field-lbl">Doğum Tarihi</label><input class="field-in" type="date" id="b-date" value="1992-07-22"></div>
-            <div class="field-row">
-              <div class="field"><label class="field-lbl">Saat</label><input class="field-in" type="time" id="b-time" value="14:30"></div>
-              <div class="field"><label class="field-lbl">Şehir</label>
-                <select class="field-in" id="b-city">
-                  <option value="Istanbul">İstanbul</option><option value="Ankara">Ankara</option>
-                  <option value="Izmir">İzmir</option><option value="Antalya">Antalya</option>
-                  <option value="Bursa">Bursa</option><option value="Adana">Adana</option>
-                  <option value="Other">Diğer</option>
-                </select>
-              </div>
-            </div>
-            <button class="btn-compare" onclick="calcCompat()"><span>Uyumu Hesapla</span><span>→</span></button>
-          </div>
-        </div>
-
-        <!-- Sonuç -->
-        <div id="uyum-result" style="display:none;">
-          <div class="people-compare">
-            <div class="person-card">
-              <div class="person-tag">Sen</div>
-              <div class="person-name-lbl" id="pc-a-name">—</div>
-              <div class="person-triad">
-                <div class="person-triad-row"><span class="ptr-lbl">Güneş</span><span class="ptr-val" id="pc-a-sun">—</span></div>
-                <div class="person-triad-row"><span class="ptr-lbl">Ay</span><span class="ptr-val" id="pc-a-moon">—</span></div>
-                <div class="person-triad-row"><span class="ptr-lbl">Yükselen</span><span class="ptr-val" id="pc-a-asc">—</span></div>
-              </div>
-            </div>
-            <div class="person-card second">
-              <div class="person-tag">Diğer</div>
-              <div class="person-name-lbl" id="pc-b-name">—</div>
-              <div class="person-triad">
-                <div class="person-triad-row"><span class="ptr-lbl">Güneş</span><span class="ptr-val" id="pc-b-sun">—</span></div>
-                <div class="person-triad-row"><span class="ptr-lbl">Ay</span><span class="ptr-val" id="pc-b-moon">—</span></div>
-                <div class="person-triad-row"><span class="ptr-lbl">Yükselen</span><span class="ptr-val" id="pc-b-asc">—</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="score-card">
-            <div class="score-eye">Genel Uyum Skoru</div>
-            <div class="score-number" id="uyum-score">—</div>
-            <div class="score-label" id="uyum-label">—</div>
-            <div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" id="score-bar" style="width:0%"></div></div></div>
-          </div>
-          <div class="compat-grid" id="compat-cats"></div>
-          <!-- Kısa teaser — premium için -->
-          <div class="compat-teaser">
-            <div class="compat-teaser-txt" id="compat-teaser-txt">Uyum analizi hesaplanıyor…</div>
-            <div class="compat-premium-hint">Derin analizi görmek için Premium'a geç →</div>
-          </div>
-          <!-- AI Uyum -->
-          <div style="background:var(--white);border:.5px solid var(--ink-200);border-radius:14px;overflow:hidden;margin-bottom:10px;">
-            <div style="padding:14px 16px 12px;border-bottom:.5px solid var(--ink-100);display:flex;align-items:center;justify-content:space-between;">
-              <div><div style="font-size:13px;font-weight:500;color:var(--ink-900);">AI Uyum Analizi</div><div style="font-size:11px;font-weight:300;color:var(--ink-400);margin-top:1px;">Claude ile derin yorum</div></div>
-              <button id="ai-compat-btn" onclick="loadCompatAI()" style="background:var(--arc-50);border:.5px solid var(--arc-lt);border-radius:20px;padding:7px 14px;font-size:11px;font-weight:500;color:var(--arc);font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;"><span id="ai-compat-icon">✦</span><span id="ai-compat-btn-lbl">Analiz et</span></button>
-            </div>
-            <div style="padding:14px 16px;"><div id="ai-compat-text" style="font-size:13px;font-weight:300;color:var(--ink-500);line-height:1.8;">İki kişinin haritasını karşılaştırarak derin bir uyum analizi almak için butona bas.</div></div>
-          </div>
-          <div class="sec-hd" style="margin-bottom:8px;">Gezegen Bağlantıları</div>
-          <div class="syn-card" id="syn-list"></div>
-          <button class="btn-reset" onclick="resetCompat()">← Yeni kişi ekle</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- DÖNGÜLER -->
-    <div class="tab-content" id="tab-donguler">
-      <div class="cy-section" id="cycles-section"></div>
-    </div>
-
-  </div><!-- .tab-wrapper -->
-
-  <!-- BOTTOM NAV — 4 ana alan -->
-  <div class="bnav">
-    <div class="bni active" onclick="switchNav(this,'harita')">
-      <svg class="bni-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.1"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.1"/><line x1="10" y1="1.5" x2="10" y2="4.5" stroke="currentColor" stroke-width="1.1"/><line x1="10" y1="15.5" x2="10" y2="18.5" stroke="currentColor" stroke-width="1.1"/><line x1="1.5" y1="10" x2="4.5" y2="10" stroke="currentColor" stroke-width="1.1"/><line x1="15.5" y1="10" x2="18.5" y2="10" stroke="currentColor" stroke-width="1.1"/></svg>
-      <span class="bni-lbl">Harita</span>
-    </div>
-    <div class="bni" onclick="switchNav(this,'kisilik')">
-      <svg class="bni-ico" viewBox="0 0 20 20" fill="none"><path d="M10 2L12 7.5H18L13 11L15 17L10 13.5L5 17L7 11L2 7.5H8Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-      <span class="bni-lbl">Kişilik</span>
-    </div>
-    <div class="bni" onclick="switchNav(this,'uyum')">
-      <svg class="bni-ico" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="10" r="4.5" stroke="currentColor" stroke-width="1.1"/><circle cx="13" cy="10" r="4.5" stroke="currentColor" stroke-width="1.1"/></svg>
-      <span class="bni-lbl">Uyum</span>
-    </div>
-    <div class="bni" onclick="switchNav(this,'donguler')">
-      <svg class="bni-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.1"/><path d="M10 5v5l3.5 3.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-      <span class="bni-lbl">Döngüler</span>
-    </div>
-  </div>
-
-</div><!-- #s-dash -->
-
+  <nav class="nav" aria-label="Ana menü">
+    <button aria-current="page" data-tab="harita" onclick="switchTab('harita')">Harita</button>
+    <button data-tab="kisilik" onclick="switchTab('kisilik')">Kişilik</button>
+    <button data-tab="uyum" onclick="switchTab('uyum')">Uyum</button>
+    <button data-tab="donguler" onclick="switchTab('donguler')">Döngüler</button>
+  </nav>
+</section>
 
 </div><!-- .app -->
 
@@ -691,211 +430,15 @@ select.field-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 <script src="vendor/astronomy.browser.min.js"></script>
 <script src="engine/zodia-engine.js"></script>
 <script>
-// ── FULLSCREEN HEIGHT FIX (iOS Safari) ──
-function fixHeight() {
-  const h = window.innerHeight;
-  document.querySelector('.app').style.height = h + 'px';
-  document.querySelector('.app').style.maxHeight = h + 'px';
-}
-fixHeight();
-window.addEventListener('resize', fixHeight);
-window.addEventListener('orientationchange', function(){ setTimeout(fixHeight, 200); });
+'use strict';
+const E = ZodiaEngine;
+const C = {bg:'#150A2B',surface:'#24134A',line:'#3A2470',text:'#F5F0FF',soft:'#D9CFF5',muted:'#BFAAF2',accent:'#E6FF2B',accent2:'#9D6BFF'};
 
-// ── NAV ──
-let cur='s-splash';
-function goTo(id){
-  const c=document.getElementById(cur);
-  const n=document.getElementById(id);
-  c.classList.add('exit');
-  setTimeout(()=>c.classList.remove('active','exit'),300);
-  setTimeout(()=>n.classList.add('active'),50);
-  cur=id;
-}
-function showTab(name){
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
-  const el=document.getElementById('tab-'+name);
-  if(el)el.classList.add('active');
-}
-function switchNav(el,tab){
-  document.querySelectorAll('.bni').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  showTab(tab);
-}
-
-
-
-// ── SPLASH ANIMATION ──
-(function initSplash(){
-  const canvas=document.getElementById('splash-canvas');
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
-  let raf=null;
-  let done=false;
-
-  // Robust sizing — use window dimensions
-  function setSize(){
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  setSize();
-
-  const planets=[
-    {r:28,  spd:0.8,  sz:2.5, col:'rgba(255,255,255,0.9)', a:0},
-    {r:52,  spd:0.5,  sz:2,   col:'rgba(180,180,180,0.5)', a:1.2},
-    {r:52,  spd:0.5,  sz:1.5, col:'rgba(140,140,140,0.4)', a:3.5},
-    {r:80,  spd:0.3,  sz:2.5, col:'rgba(160,160,160,0.55)',a:0.8},
-    {r:80,  spd:0.3,  sz:1.5, col:'rgba(100,100,100,0.35)',a:4.2},
-    {r:110, spd:0.18, sz:3,   col:'rgba(200,200,200,0.5)', a:2.1},
-    {r:110, spd:0.18, sz:1.8, col:'rgba(91,127,255,0.75)', a:5.0},
-    {r:140, spd:0.11, sz:2.2, col:'rgba(130,130,130,0.4)', a:3.8},
-    {r:170, spd:0.07, sz:2,   col:'rgba(80,80,80,0.35)',   a:1.5},
-  ];
-
-  let last=null;
-  let elapsed=0;
-
-  function frame(ts){
-    if(done)return;
-    if(last===null)last=ts;
-    const dt=Math.min(ts-last, 50); // cap at 50ms to avoid jumps
-    last=ts;
-    elapsed+=dt;
-
-    const W=window.innerWidth;
-    const H=window.innerHeight;
-    const cx=W/2, cy=H/2;
-
-    ctx.clearRect(0,0,W,H);
-
-    // Fade in first 800ms
-    const fadeIn=Math.min(1, elapsed/800);
-    ctx.globalAlpha=fadeIn;
-
-    // Orbital rings
-    [28,52,80,110,140,170].forEach(r=>{
-      ctx.beginPath();
-      ctx.arc(cx,cy,r,0,Math.PI*2);
-      ctx.strokeStyle='rgba(255,255,255,0.06)';
-      ctx.lineWidth=0.6;
-      ctx.stroke();
-    });
-
-    // Axis lines
-    ctx.strokeStyle='rgba(255,255,255,0.025)';
-    ctx.lineWidth=0.5;
-    ctx.beginPath();ctx.moveTo(cx-200,cy);ctx.lineTo(cx+200,cy);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx,cy-350);ctx.lineTo(cx,cy+350);ctx.stroke();
-
-    // Center
-    ctx.beginPath();
-    ctx.arc(cx,cy,3,0,Math.PI*2);
-    ctx.fillStyle='rgba(91,127,255,0.65)';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(cx,cy,1.2,0,Math.PI*2);
-    ctx.fillStyle='rgba(255,255,255,0.9)';
-    ctx.fill();
-
-    // Planets — use dt-based movement
-    planets.forEach(p=>{
-      p.a += (p.spd * dt * 0.001);
-      const px=cx+p.r*Math.cos(p.a);
-      const py=cy+p.r*Math.sin(p.a);
-      ctx.beginPath();
-      ctx.arc(px,py,p.sz,0,Math.PI*2);
-      ctx.fillStyle=p.col;
-      ctx.fill();
-    });
-
-    // Trailing line to main planet
-    const mp=planets[0];
-    ctx.beginPath();
-    ctx.moveTo(cx,cy);
-    ctx.lineTo(cx+mp.r*Math.cos(mp.a),cy+mp.r*Math.sin(mp.a));
-    ctx.strokeStyle='rgba(255,255,255,0.05)';
-    ctx.lineWidth=0.5;
-    ctx.stroke();
-
-    ctx.globalAlpha=1;
-    raf=requestAnimationFrame(frame);
-  }
-
-  raf=requestAnimationFrame(frame);
-
-  // Text appears at 700ms
-  setTimeout(()=>{
-    const t=document.getElementById('splash-title');
-    const s=document.getElementById('splash-sub');
-    if(t)t.classList.add('show');
-    if(s)s.classList.add('show');
-  }, 700);
-
-  // Transition at 3000ms
-  setTimeout(()=>{
-    done=true;
-    if(raf)cancelAnimationFrame(raf);
-    const splash=document.getElementById('s-splash');
-    splash.classList.add('fade-out');
-    setTimeout(()=>{
-      splash.classList.remove('active','fade-out');
-      // Kayıtlı veri var mı kontrol et
-      try {
-        const saved = localStorage.getItem('zodia_chart');
-        if (saved) {
-          const d = JSON.parse(saved);
-          // Form alanlarını doldur
-          if(document.getElementById('f-name')) document.getElementById('f-name').value = d.name || '';
-          if(document.getElementById('f-date')) document.getElementById('f-date').value = d.dateV || '';
-          if(document.getElementById('f-time') && d.timeV) document.getElementById('f-time').value = d.timeV;
-          if(document.getElementById('f-city') && d.city) document.getElementById('f-city').value = d.city;
-          // Kayıttaki tarih/saat/şehirden yeni motorla yeniden hesapla
-          // (eski sürümün hatalı kaydettiği konumlar böylece otomatik düzelir)
-          const r = chartFromInputs(d.dateV, d.timeV, d.city);
-          userChart = {name:d.name, sl:r.sl, ml:r.ml, al:r.al, pl:r.pl, ss:r.ss, ms:r.ms, as:r.as};
-          // Dashboard'ı yükle
-          renderDashboard({...d, ...r});
-          cur = 's-dash';
-          document.getElementById('s-dash').classList.add('active');
-          return;
-        }
-      } catch(e) {}
-      cur='s-welcome';
-      document.getElementById('s-welcome').classList.add('active');
-    }, 1000);
-  }, 3000);
-
-
-})();
-
-// ── CITIES ──
+// ── VERİ (önceki sürümden taşındı) ──
 const CITIES={Istanbul:{lat:41.0082,lon:28.9784},Ankara:{lat:39.9334,lon:32.8597},Izmir:{lat:38.4192,lon:27.1287},Antalya:{lat:36.8969,lon:30.7133},Bursa:{lat:40.1885,lon:29.061},Adana:{lat:37.0,lon:35.3213},Gaziantep:{lat:37.0662,lon:37.3833},Konya:{lat:37.8667,lon:32.4833},Kayseri:{lat:38.7312,lon:35.4787},Trabzon:{lat:41.0015,lon:39.7178},Samsun:{lat:41.2867,lon:36.33},Other:{lat:39.0,lon:35.0}};
 const SIGNS=['Koç','Boğa','İkizler','Yengeç','Aslan','Başak','Terazi','Akrep','Yay','Oğlak','Kova','Balık'];
 const ELEMENTS={Koç:'Ateş',Boğa:'Toprak',İkizler:'Hava',Yengeç:'Su',Aslan:'Ateş',Başak:'Toprak',Terazi:'Hava',Akrep:'Su',Yay:'Ateş',Oğlak:'Toprak',Kova:'Hava',Balık:'Su'};
 const MODALITIES={Koç:'Kardinal',Boğa:'Sabit',İkizler:'Değişken',Yengeç:'Kardinal',Aslan:'Sabit',Başak:'Değişken',Terazi:'Kardinal',Akrep:'Sabit',Yay:'Değişken',Oğlak:'Kardinal',Kova:'Sabit',Balık:'Değişken'};
-
-// Custom zodiac bg SVG paths
-const BGSIGN={
-  'Koç':'<circle cx="70" cy="70" r="54" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="7 5"/><line x1="70" y1="16" x2="70" y2="124" stroke="white" stroke-width="1.5"/><line x1="42" y1="40" x2="98" y2="40" stroke="white" stroke-width="1.5"/>',
-  'Boğa':'<circle cx="70" cy="82" r="46" stroke="white" stroke-width="1.5" fill="none"/><path d="M24 46Q70 18 116 46" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
-  'İkizler':'<line x1="40" y1="18" x2="40" y2="122" stroke="white" stroke-width="1.5"/><line x1="100" y1="18" x2="100" y2="122" stroke="white" stroke-width="1.5"/><line x1="40" y1="70" x2="100" y2="70" stroke="white" stroke-width="1.5"/><line x1="20" y1="18" x2="60" y2="18" stroke="white" stroke-width="1.5"/><line x1="80" y1="18" x2="120" y2="18" stroke="white" stroke-width="1.5"/><line x1="20" y1="122" x2="60" y2="122" stroke="white" stroke-width="1.5"/><line x1="80" y1="122" x2="120" y2="122" stroke="white" stroke-width="1.5"/>',
-  'Yengeç':'<path d="M18 80Q70 8 122 80" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="18" y1="80" x2="122" y2="80" stroke="white" stroke-width="1.5"/><line x1="100" y1="80" x2="100" y2="118" stroke="white" stroke-width="1.5"/>',
-  'Aslan':'<circle cx="70" cy="70" r="32" stroke="white" stroke-width="1.5" fill="none"/><line x1="70" y1="38" x2="70" y2="16" stroke="white" stroke-width="1.5"/><line x1="52" y1="16" x2="88" y2="16" stroke="white" stroke-width="1.5"/>',
-  'Başak':'<path d="M28 54Q55 54 70 76Q85 98 112 98" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M28 84Q50 84 65 108" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="105" y1="76" x2="126" y2="104" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="126" y1="76" x2="126" y2="108" stroke="white" stroke-width="1.5"/><line x1="105" y1="108" x2="126" y2="108" stroke="white" stroke-width="1.5"/>',
-  'Terazi':'<line x1="18" y1="90" x2="122" y2="90" stroke="white" stroke-width="1.5"/><line x1="70" y1="90" x2="70" y2="28" stroke="white" stroke-width="1.5"/><path d="M28 90Q44 54 70 54Q96 54 112 90" stroke="white" stroke-width="1.5" fill="none"/>',
-  'Akrep':'<line x1="28" y1="36" x2="28" y2="100" stroke="white" stroke-width="1.5"/><line x1="28" y1="100" x2="92" y2="100" stroke="white" stroke-width="1.5"/><line x1="92" y1="100" x2="92" y2="54" stroke="white" stroke-width="1.5"/><line x1="92" y1="54" x2="112" y2="76" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="112" y1="76" x2="124" y2="54" stroke="white" stroke-width="1.5" stroke-linecap="round"/>',
-  'Yay':'<line x1="18" y1="114" x2="114" y2="18" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="76" y1="18" x2="114" y2="18" stroke="white" stroke-width="1.5"/><line x1="114" y1="18" x2="114" y2="56" stroke="white" stroke-width="1.5"/>',
-  'Oğlak':'<path d="M28 38C28 38 28 92 70 92C112 92 112 70 112 70" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M90 80Q112 96 106 118Q98 128 84 120" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
-  'Kova':'<path d="M18 62Q34 42 50 62Q66 82 82 62Q98 42 114 62" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M18 90Q34 70 50 90Q66 110 82 90Q98 70 114 90" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
-  'Balık':'<path d="M40 70C50 38 90 38 100 70C110 102 70 118 40 70Z" stroke="white" stroke-width="1.5" fill="none"/><path d="M40 70C30 38 70 22 80 70C90 118 50 134 40 70Z" stroke="white" stroke-width="1.5" fill="none"/>'
-};
-
 const SD={
   'Koç':{el:'Ateş',ruler:'Mars',kw:['Öncü','Cesur','Ateşli'],str:'Doğal bir lider ve öncüsün. Korkusuz yaklaşımın ve sonsuz enerjin, başkalarının duraksadığı anlarda seni harekete geçirir.',ch:'Sabırsızlık zaman zaman seni zorlayabilir. Yavaşlamayı öğrenmek, en büyük gücün haline gelebilir.',love:'Aşkta ateşli ve tutkulusun. Bağımsızlığına değer veren, seninle büyüyebilecek birini aradığını fark edersin.',career:'Girişimcilik, rekabetçi alanlar ve liderlik pozisyonları sana en uygun ortamlardır.',moon:'Duygusal tepkilerin hızlı ve yoğundur. Sezgilerine güvenirsin ama bazen aceleci kararlar verebilirsin.',rising:'Çevrendekiler seni enerjik, direkt ve kendinden emin biri olarak görür. Odaya girdiğinde fark edilirsin.'},
   'Boğa':{el:'Toprak',ruler:'Venüs',kw:['Kararlı','Güvenilir','Duyusal'],str:'İnanılmaz bir kararlılık ve sabır gücüne sahipsin. Güzelliğe ve kaliteye olan hassasiyetin kendine has bir estetik duygu oluşturur.',ch:'Değişime direnç göstermek bazen seni fırsatlardan mahrum bırakabilir.',love:'İlişkide sadık, güvenilir ve tutkulusun. Sevdiğin kişiye güvenlik hissi verirsin.',career:'Finans, sanat, müzik ve doğayla ilgili alanlarda parlarsın.',moon:'Duygusal güvenliğe büyük önem verirsin.',rising:'Sakin, güvenilir ve çekici görünürsün. İnsanlar sana sığınmaktan hoşlanır.'},
@@ -910,521 +453,453 @@ const SD={
   'Kova':{el:'Hava',ruler:'Uranüs',kw:['Özgün','Vizyoner','Bağımsız'],str:'Kendi yolunu çizmek sana özgüdür. Geleceği görebilir, alışılmışın dışında çözümler üretebilirsin.',ch:'Duygusal mesafe yakın ilişkileri zaman zaman zorlaştırabilir.',love:'Zihinsel uyum ve özgürlük ilişkide şart.',career:'Teknoloji, bilim, aktivizm ve yenilikçi alanlar sana açık.',moon:'Duygularını evrensel kavramlarla çerçevelemek istersin.',rising:'Sıra dışı, özgün ve biraz ulaşılmaz görünürsün.'},
   'Balık':{el:'Su',ruler:'Neptün',kw:['Sezgisel','Empatik','Yaratıcı'],str:'Derin bir empati ve sezgi kapasitesine sahipsin. Yaratıcılığın ve hayal gücün sınırsızdır.',ch:'Başkalarının duygularını absorbe etmek seni tüketebilir.',love:'Ruhsal bir birleşim arar, yüzeysel bağlara takılmazsın.',career:'Sanat, müzik, psikoloji ve spiritüel alanlar seni besler.',moon:'Duygusal dünyanda çok derinsin.',rising:'Nazik, şiirsel ve biraz hayalci görünürsün.'}
 };
-
-const DAILY=['Bugün içsel sesine kulak ver — cevaplar dışarıda değil, içinde.','Enerji birikimi hissediyorsun. Eyleme geçmek için güçlü bir an.','Yavaşla ve etrafındaki güzelliği fark et. En büyük fırsatlar sessizlikte gizlidir.','Bir ilişkiyi derinleştirmek için güzel bir gün. Açılmaktan korkma.','Yaratıcılık tavan yapıyor. Aklındaki o projeye bugün başla.','Sınırlarını net çizmek gereken bir dönemden geçiyorsun.','Bir şeyleri bırakmak için uygun bir an.','Pratik kararlar için güçlü bir gün. Sezgine güven.'];
-
-// ── ASTRO MATH ──
-// Tüm konum hesapları engine/zodia-engine.js içinde (jeosentrik, tarihe göre Türkiye saati, Placidus).
-// Bu adaptör, motor çıktısını arayüzün kullandığı eski alan adlarına çevirir.
-function chartFromInputs(dateV,timeV,city){
-  const[yr,mo,dy]=dateV.split('-').map(Number);
-  const[hr,mn]=timeV?timeV.split(':').map(Number):[12,0];
-  const{lat,lon}=CITIES[city]||CITIES.Istanbul;
-  const chart=ZodiaEngine.computeChart({year:yr,month:mo,day:dy,hour:hr,minute:mn,lat,lon,timeKnown:!!timeV});
-  const b=chart.bodies;
-  const sl=b.sun.lon,ml=b.moon.lon,al=chart.angles.asc.lon;
-  const pl={mercury:b.mercury.lon,venus:b.venus.lon,mars:b.mars.lon,jupiter:b.jupiter.lon,saturn:b.saturn.lon};
-  return{chart,sl,ml,al,pl,ss:sn(sl),ms:sn(ml),as:sn(al)};
-}
-function sn(l){return SIGNS[Math.floor(l/30)%12];}
-function dg(l){const d=l%30;return`${Math.floor(d)}°${String(Math.floor((d%1)*60)).padStart(2,'0')}'`;}
-function getAsp(a,b){let d=Math.abs(a-b)%360;if(d>180)d=360-d;if(d<8)return{t:'Kavuşum',s:'☌',c:'ac',score:8};if(Math.abs(d-60)<6)return{t:'Sextile',s:'✶',c:'as',score:6};if(Math.abs(d-90)<8)return{t:'Kare',s:'□',c:'asq',score:-4};if(Math.abs(d-120)<8)return{t:'Trine',s:'△',c:'at',score:8};if(Math.abs(d-180)<8)return{t:'Karşıtlık',s:'☍',c:'ao',score:-3};return null;}
-
-// Global user state
-let userChart=null;
-
-// ── CHART DRAW ──
-function drawChart(sl,ml,al,pl){
-  const svg=document.getElementById('chart-svg'),cx=150,cy=150,R=142,ri=112,rh=74,rc=40;
-  let h='';
-  const all={sun:sl,moon:ml,...pl},keys=Object.keys(all);
-  const cols={'at':'#AABFFF','as':'#8FD4A8','asq':'#F9A0A0','ao':'#FDBA8C','ac':'#C2C2C0'};
-  for(let i=0;i<keys.length;i++)for(let j=i+1;j<keys.length;j++){const a=getAsp(all[keys[i]],all[keys[j]]);if(!a)continue;const a1=(all[keys[i]]-al-90)*Math.PI/180,a2=(all[keys[j]]-al-90)*Math.PI/180;const x1=cx+(rc+3)*Math.cos(a1),y1=cy+(rc+3)*Math.sin(a1),x2=cx+(rc+3)*Math.cos(a2),y2=cy+(rc+3)*Math.sin(a2);h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${cols[a.c]}" stroke-width="0.5" opacity="0.65"/>`;}
-  h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="white" stroke="#E8E8E6" stroke-width="0.5"/>`;
-  h+=`<circle cx="${cx}" cy="${cy}" r="${ri}" fill="none" stroke="#E8E8E6" stroke-width="0.5"/>`;
-  for(let i=0;i<12;i++){const angle=(i*30-al)*Math.PI/180,x1=cx+ri*Math.cos(angle),y1=cy+ri*Math.sin(angle),x2=cx+R*Math.cos(angle),y2=cy+R*Math.sin(angle);h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E8E8E6" stroke-width="0.5"/>`;const ma=((i+0.5)*30-al)*Math.PI/180,mr=(ri+R)/2,mx=cx+mr*Math.cos(ma),my=cy+mr*Math.sin(ma);h+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="1.2" fill="#5B7FFF" opacity="0.35"/>`;h+=`<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" font-size="8" fill="#C2C2C0" font-family="DM Sans,sans-serif" text-anchor="middle" dominant-baseline="central">${i+1}</text>`;}
-  h+=`<circle cx="${cx}" cy="${cy}" r="${rh}" fill="#F5F5F3" stroke="#E8E8E6" stroke-width="0.5"/>`;
-  h+=`<circle cx="${cx}" cy="${cy}" r="${rc}" fill="white" stroke="#E8E8E6" stroke-width="0.5"/>`;
-  for(let i=0;i<12;i++){const a=(i*30-al)*Math.PI/180;h+=`<line x1="${(cx+rc*Math.cos(a)).toFixed(1)}" y1="${(cy+rc*Math.sin(a)).toFixed(1)}" x2="${(cx+rh*Math.cos(a)).toFixed(1)}" y2="${(cy+rh*Math.sin(a)).toFixed(1)}" stroke="#E8E8E6" stroke-width="0.5" stroke-dasharray="2 2"/>`;}
-  [{d:0,l:'AC'},{d:90,l:'IC'},{d:180,l:'DC'},{d:270,l:'MC'}].forEach(({d,l})=>{const a=(d-al)*Math.PI/180;h+=`<line x1="${(cx+rc*Math.cos(a)).toFixed(1)}" y1="${(cy+rc*Math.sin(a)).toFixed(1)}" x2="${(cx+rh*Math.cos(a)).toFixed(1)}" y2="${(cy+rh*Math.sin(a)).toFixed(1)}" stroke="#9A9A9A" stroke-width="0.75"/>`;const lx=cx+(rc-13)*Math.cos(a),ly=cy+(rc-13)*Math.sin(a);h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="7" fill="#9A9A9A" text-anchor="middle" dominant-baseline="central" font-family="DM Sans">${l}</text>`;});
-  function planet(lon,sym,acc=false){const a=(lon-al-90)*Math.PI/180,pr=(rh+rc)/2,px=cx+pr*Math.cos(a),py=cy+pr*Math.sin(a);h+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="10" fill="${acc?'#0F0F0F':'white'}" stroke="${acc?'#0F0F0F':'#E8E8E6'}" stroke-width="0.5"/>`;h+=`<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" font-size="10" text-anchor="middle" dominant-baseline="central" fill="${acc?'#5B7FFF':'#0F0F0F'}" font-family="serif">${sym}</text>`;}
-  planet(sl,'☉');planet(ml,'☽');planet(pl.mercury,'☿');planet(pl.venus,'♀');planet(pl.mars,'♂');planet(pl.jupiter,'♃',true);planet(pl.saturn,'♄');
-  h+=`<circle cx="${cx}" cy="${cy}" r="2.5" fill="#5B7FFF" opacity="0.5"/>`;
-  svg.innerHTML=h;
-}
-
-// ── CALCULATE (kendi haritası) ──
-function calculate(){
-  const name=document.getElementById('f-name').value.trim()||'Misafir';
-  const dateV=document.getElementById('f-date').value;
-  const timeV=document.getElementById('f-time').value;
-  const city=document.getElementById('f-city').value;
-  if(!dateV){alert('Lütfen doğum tarihini gir.');return;}
-  goTo('s-loading');
-  const msgs=['Güneş konumu hesaplanıyor…','Ay yörüngesi belirleniyor…','Yükselen burç hesaplanıyor…','Gezegen aspektleri analiz ediliyor…','Kişilik profili oluşturuluyor…'];
-  let mi=0;
-  const msgEl=document.getElementById('loading-msg');
-  const iv=setInterval(()=>{if(mi<msgs.length){msgEl.style.opacity=0;setTimeout(()=>{msgEl.textContent=msgs[mi++];msgEl.style.opacity=1;},280);}},650);
-  setTimeout(()=>{
-    clearInterval(iv);
-    const{chart,sl,ml,al,pl,ss,ms,as}=chartFromInputs(dateV,timeV,city);
-    // Store for compatibility + save to localStorage
-    userChart={name,sl,ml,al,pl,ss,ms,as};
-    try {
-      localStorage.setItem('zodia_chart', JSON.stringify({
-        name, dateV, timeV, city,
-        sl, ml, al,
-        pl: {mercury:pl.mercury, venus:pl.venus, mars:pl.mars, jupiter:pl.jupiter, saturn:pl.saturn},
-        ss, ms, as, engine: ZodiaEngine.VERSION
-      }));
-    } catch(e) {}
-    renderDashboard({name,sl,ml,al,pl,ss,ms,as,dateV,timeV,city,chart});
-    goTo('s-dash');
-  },3000);
-}
-
-// ── RENDER DASHBOARD (kayıtlı veri veya yeni hesap) ──
-function renderDashboard(d){
-  const {name,sl,ml,al,pl,ss,ms,as} = d;
-  const chart = d.chart || chartFromInputs(d.dateV, d.timeV, d.city).chart;
-  const B = chart.bodies;
-  const sd = SD[ss] || SD['Koç'];
-  const el={Ateş:0,Toprak:0,Hava:0,Su:0};
-  [ss,ms,as,...Object.values(pl).map(sn)].forEach(s=>{if(SD[s])el[SD[s].el]++;});
-  const de=Object.entries(el).sort((a,b)=>b[1]-a[1])[0][0];
-
-  document.getElementById('d-name').textContent=name;
-  document.getElementById('d-sub').textContent=`${ss} · ${ms} · ${as} yükselen`;
-  document.getElementById('d-sun').textContent=ss;
-  document.getElementById('d-moon').textContent=ms;
-  document.getElementById('d-asc').textContent=as;
-  document.getElementById('d-sun-deg').textContent=dg(sl);
-  document.getElementById('d-moon-deg').textContent=dg(ml);
-  document.getElementById('d-asc-deg').textContent=dg(al);
-  document.getElementById('d-daily').textContent=DAILY[new Date().getDay()%DAILY.length];
-  document.getElementById('d-elem').textContent=`${de} · ${Object.entries(el).filter(e=>e[1]).map(e=>e[0]+' ('+e[1]+')').join(' · ')}`;
-
-  document.getElementById('k-sign').textContent=ss;
-  document.getElementById('k-el').textContent=sd.el+' elementi · '+sd.ruler+' hükmediyor';
-  document.getElementById('k-kws').innerHTML=sd.kw.map(k=>`<span class="k-kw">${k}</span>`).join('');
-  document.getElementById('k-bg').innerHTML=`<g opacity="1">${BGSIGN[ss]||''}</g>`;
-  document.getElementById('k-str').textContent=sd.str;
-  document.getElementById('k-ch').textContent=sd.ch;
-  document.getElementById('k-moon').textContent=SD[ms]?.moon||'—';
-  document.getElementById('k-ris').textContent=SD[as]?.rising||'—';
-  document.getElementById('k-love').textContent=sd.love;
-  document.getElementById('k-car').textContent=sd.career;
-
-  // Gezegen açıklama veritabanı
-  const PLANET_INFO={
-    '☉':{n:'Güneş',what:'Kimliğini, yaşam amacını ve temel enerjini temsil eder.',inSign:(sgn)=>`Güneşin ${sgn} burcunda olması, hayatına ${sgn} enerjisini merkeze alarak yürüdüğünü gösterir. Başkalarına nasıl göründüğünden çok kim olduğunun özüdür.`},
-    '☽':{n:'Ay',what:'Duygusal dünyani, içgüdülerini ve güvenlik ihtiyacını yönetir.',inSign:(sgn)=>`Ay ${sgn} burcunda — duygusal tepkilerin ve iç huzur ihtiyacın ${sgn} rengiyle şekilleniyor. Kimseye söylemediğin ama içinde yaşadığın alan bu.`},
-    '☿':{n:'Merkür',what:'Düşünce tarzını, iletişim biçimini ve öğrenme sürecini belirler.',inSign:(sgn)=>`Merkür ${sgn} burcunda — zihnin ve sözlerin ${sgn} enerjisiyle akar. Bilgiyi nasıl işlediğin, nasıl konuştuğun buradan gelir.`},
-    '♀':{n:'Venüs',what:'Aşk anlayışını, güzellik algını ve ne tür ilişkileri çektiğini gösterir.',inSign:(sgn)=>`Venüs ${sgn} burcunda — kalbin ve estetik duygun ${sgn} titreşiminde. Sevgiyi nasıl verip aldığını, neyin seni mutlu ettiğini buradan okuyabilirsin.`},
-    '♂':{n:'Mars',what:'Eylem biçimini, arzularını, motivasyonunu ve enerji kullanımını temsil eder.',inSign:(sgn)=>`Mars ${sgn} burcunda — harekete geçme biçimin ve tutku yönün ${sgn} rengi taşıyor. Ne için savaşacağını ve nasıl kazanacağını buradan anlarsın.`},
-    '♃':{n:'Jüpiter',what:'Büyüme, bolluk, şans ve yaşam felsefenle ilgili alanlara işaret eder.',inSign:(sgn)=>`Jüpiter ${sgn} burcunda — hayatında en kolay büyüdüğün ve bolluğun aktığı alan burası. ${sgn} enerjisiyle uyumlu adımlar attığında kapılar açılıyor.`},
-    '♄':{n:'Satürn',what:'Disiplin, sorumluluk, sınırlar ve uzun vadeli öğrenme derslerini temsil eder.',inSign:(sgn)=>`Satürn ${sgn} burcunda — hayatında en çok direnç hissettiğin ve büyümeye zorlandığın alan. Zorlu ama en değerli öğretmen.`}
-  };
-
-  const pRows=[
-    {s:'☉',k:'sun'},{s:'☽',k:'moon'},{s:'☿',k:'mercury'},{s:'♀',k:'venus'},
-    {s:'♂',k:'mars'},{s:'♃',k:'jupiter',acc:true},{s:'♄',k:'saturn'}
-  ].map(r=>{const b=B[r.k];return{...r,n:b.name,sgn:b.sign,lon:b.lon,h:b.house+'. Ev',rx:b.retrograde};});
-
-  document.getElementById('planet-list').innerHTML=pRows.map((p,i)=>{
-    const info=PLANET_INFO[p.s];
-    const detailId=`pl-detail-${i}`;
-    const chevId=`pl-chev-${i}`;
-    return `
-      <div>
-        <div class="pl-row" onclick="togglePlanet('${detailId}','${chevId}')">
-          <div class="pl-sym${p.acc?' acc':''}">${p.s}</div>
-          <div class="pl-info">
-            <div class="pl-name">${p.n}${p.rx?'<span class="pl-rx">Rx</span>':''} <span class="pl-chev" id="${chevId}">▾</span></div>
-            <div class="pl-det">${p.sgn} · ${p.h}</div>
-          </div>
-          <div class="pl-deg">${dg(p.lon)}</div>
-        </div>
-        <div class="pl-detail" id="${detailId}">
-          <div class="pl-detail-name">${info?info.n:p.n}</div>
-          <div class="pl-detail-what">${info?info.what:''}</div>
-          <div class="pl-detail-in">
-            <div class="pl-detail-in-lbl">${p.sgn} burcunda</div>
-            <div class="pl-detail-in-txt">${info?info.inSign(p.sgn):''}</div>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-
-  const allL={sun:sl,moon:ml,...pl};
-  const aNames={sun:'Güneş',moon:'Ay',mercury:'Merkür',venus:'Venüs',mars:'Mars',jupiter:'Jüpiter',saturn:'Satürn'};
-  const pairs=[['sun','moon'],['sun','jupiter'],['moon','venus'],['mercury','saturn'],['venus','mars'],['sun','saturn'],['moon','jupiter']];
-  document.getElementById('aspect-list').innerHTML=pairs.map(([a,b])=>{
-    const r=getAsp(allL[a],allL[b]);if(!r)return'';
-    const o=Math.min(Math.abs(allL[a]-allL[b])%360,360-Math.abs(allL[a]-allL[b])%360).toFixed(1);
-    return`<div class="asp-row"><div class="asp-ico ${r.c}">${r.s}</div><div class="asp-info"><div class="asp-pl">${aNames[a]} — ${aNames[b]}</div><div class="asp-tp">${r.t}</div></div><div class="asp-orb">${o}°</div></div>`;
-  }).join('');
-
-  // Döngüler — bugünün tarihine göre motor tarafından hesaplanır
-  const now=new Date(), C=ZodiaEngine.currentCycles(now), cusps=chart.houses.cusps;
-  const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-  const fm=dt=>dt?AY[dt.getMonth()]+' '+dt.getFullYear():'—';
-  const evi=lon=>ZodiaEngine.houseOf(lon,cusps);
-  const pct=p=>p==null?null:Math.max(2,Math.min(98,Math.round(p*100)));
-  const sunNow=C.sun.sign, mySeason=sunNow===ss;
-  const mySeasonStart=mySeason?C.sun.start:ZodiaEngine.nextSunIngress(SIGNS.indexOf(ss),now);
-  const cyc=[
-    {t:'Satürn Geçişi',p:`${C.saturn.previousSign} → ${C.saturn.sign}${C.saturn.retrograde?' · Rx':''}`,act:true,
-     d:`Satürn ${fm(C.saturn.start)} itibarıyla ${C.saturn.sign} burcunda ve ${fm(C.saturn.end)} tarihine kadar kalacak. Senin haritanda ${evi(C.saturn.lon)}. evinden geçiyor — bu alanda sorumluluk, sınır ve yeniden yapılanma temaları öne çıkıyor.`,
-     hint:'Satürn geçişinin sana özel etkisini görmek için →',pr:pct(C.saturn.progress),s:fm(C.saturn.start),e:fm(C.saturn.end)},
-    mySeason
-      ?{t:`${ss} Mevsimi`,p:`Güneş ${ss} burcunda · Yıllık doruk`,act:true,
-        d:`Güneş kendi burcundan geçiyor — yıl içinde kendine en yakın hissettiğin dönem. Enerji yüksek, niyet güçlü. Bu haftaları boşa harcama.`,
-        hint:'Mevsim boyunca günlük enerji takibi için →',pr:pct(C.sun.progress),s:fm(C.sun.start),e:fm(C.sun.end)}
-      :{t:`${sunNow} Mevsimi`,p:`Güneş ${sunNow} burcunda · ${fm(C.sun.end)} sonuna kadar`,act:true,
-        d:`Güneş şu an ${sunNow} burcunda ve senin haritanda ${evi(C.sun.lon)}. evini aydınlatıyor. Kendi mevsimin (${ss}) ${mySeasonStart?mySeasonStart.getDate()+' '+fm(mySeasonStart):'—'} tarihinde başlıyor.`,
-        hint:'Mevsim boyunca günlük enerji takibi için →',pr:pct(C.sun.progress),s:fm(C.sun.start),e:fm(C.sun.end)},
-    {t:`Jüpiter ${C.jupiter.sign} burcunda`,p:`${fm(C.jupiter.start)} – ${fm(C.jupiter.end)}${C.jupiter.retrograde?' · Rx':''}`,act:false,
-     d:`Jüpiter ${C.jupiter.sign} burcunda büyüme ve fırsat temalarını genişletiyor. Senin haritanda ${evi(C.jupiter.lon)}. evinden geçiyor — bu dönemde en kolay büyüdüğün alan burası.`,
-     hint:'Jüpiter\'in sana özel fırsatlarını keşfet →'},
-    {t:`Kuzey Düğüm ${C.northNode.sign} burcunda`,p:`${fm(C.northNode.start)} – ${fm(C.northNode.end)}`,act:false,
-     d:`Kuzey Düğüm ${C.northNode.sign} burcunda — kolektif olarak ${C.northNode.sign} temalarına doğru evriliyoruz. Senin haritanda ${evi(C.northNode.lon)}. evini vurguluyor.`,
-     hint:'Düğüm geçişinin senin haritanda ne anlama geldiğini gör →'}
-  ];
-  document.getElementById('cycles-section').innerHTML=cyc.map(c=>`
-    <div class="cy-card">
-      <div class="cy-top">
-        <div>
-          <div class="cy-title">${c.t}</div>
-          <div class="cy-period">${c.p}</div>
-        </div>
-        ${c.act?'<div class="cy-active"><div class="pulse"></div>Aktif</div>':''}
-      </div>
-      <div class="cy-body">
-        <div class="cy-desc">${c.d}</div>
-        ${c.hint?`<div class="cy-premium-hint">${c.hint}</div>`:''}
-        ${c.act&&c.pr?`<div class="prog-track"><div class="prog-fill" style="width:${c.pr}%"></div></div><div class="prog-lbs"><span class="prog-lb">${c.s}</span><span class="prog-lb">${c.e}</span></div>`:''}
-      </div>
-    </div>`).join('');
-
-  drawChart(sl,ml,al,pl);
-  renderSavedProfiles();
-}
-
-// ── PLANET ACCORDION ──
-function togglePlanet(detailId, chevId){
-  const d=document.getElementById(detailId);
-  const c=document.getElementById(chevId);
-  if(!d)return;
-  const isOpen=d.classList.contains('open');
-  // Close all others
-  document.querySelectorAll('.pl-detail').forEach(el=>el.classList.remove('open'));
-  document.querySelectorAll('.pl-chev').forEach(el=>el.classList.remove('open'));
-  if(!isOpen){d.classList.add('open');c.classList.add('open');}
-}
-
-// ── SAVED PROFILES (localStorage) ──
-function getSavedProfiles(){
-  try{return JSON.parse(localStorage.getItem('zodia_compat_profiles')||'[]');}catch(e){return [];}
-}
-function saveProfile(profile){
-  const profiles=getSavedProfiles();
-  // Aynı isim varsa güncelle
-  const idx=profiles.findIndex(p=>p.name===profile.name);
-  if(idx>=0)profiles[idx]=profile;
-  else profiles.push(profile);
-  try{localStorage.setItem('zodia_compat_profiles',JSON.stringify(profiles));}catch(e){}
-}
-function deleteProfile(name){
-  let profiles=getSavedProfiles().filter(p=>p.name!==name);
-  try{localStorage.setItem('zodia_compat_profiles',JSON.stringify(profiles));}catch(e){}
-  renderSavedProfiles();
-}
-function renderSavedProfiles(){
-  const profiles=getSavedProfiles();
-  const section=document.getElementById('saved-profiles-section');
-  const list=document.getElementById('saved-profiles-list');
-  if(!section||!list)return;
-  if(profiles.length===0){section.style.display='none';return;}
-  section.style.display='block';
-  list.innerHTML=profiles.map(p=>`
-    <div class="saved-row" onclick="loadSavedProfile('${encodeURIComponent(JSON.stringify(p))}')">
-      <div class="saved-avatar">${p.name.charAt(0).toUpperCase()}</div>
-      <div class="saved-info">
-        <div class="saved-name">${p.name}</div>
-        <div class="saved-signs">${p.ss} ☉ · ${p.ms} ☽ · ${p.as} ↑</div>
-      </div>
-      <div class="saved-del" onclick="event.stopPropagation();deleteProfile('${p.name}')">×</div>
-    </div>`).join('');
-}
-function loadSavedProfile(encoded){
-  try{
-    const p=JSON.parse(decodeURIComponent(encoded));
-    document.getElementById('b-name').value=p.name;
-    if(p.dateV)document.getElementById('b-date').value=p.dateV;
-    if(p.timeV)document.getElementById('b-time').value=p.timeV;
-    if(p.city)document.getElementById('b-city').value=p.city;
-    calcCompat();
-  }catch(e){}
-}
-
-// ── COMPAT TEASER METİNLERİ ──
 const COMPAT_TEASERS=[
   (a,b,score)=>`${a} ve ${b} arasındaki dinamik düşündüğünden ${score>65?'çok daha':'biraz daha'} karmaşık. Element uyumunun ötesinde, Mars ve Venüs açıları ilişkinin gerçek dokusunu belirliyor.`,
   (a,b,score)=>`İlk bakışta ${score>70?'güçlü bir uyum':'zorlu bir gerilim'} görünüyor — ama asıl hikaye Ay bağlantılarında gizli. ${a}'in iç dünyası ile ${b}'in enerjisi gerçekte nasıl konuşuyor?`,
   (a,b,score)=>`Bu iki harita arasında ${score>65?'sıradan dışı bir rezonans':'ilginç bir karşıtlık'} var. Derin analiz, hangi alanda büyüyeceğinizi ve nerede kendiniz kalacağınızı gösteriyor.`
 ];
-
-// Element uyum tablosu
 const EL_COMPAT={
   'Ateş':   {Ateş:90, Hava:85,  Toprak:50, Su:45},
   'Hava':   {Ateş:85, Hava:80,  Toprak:55, Su:60},
   'Toprak': {Ateş:50, Hava:55,  Toprak:88, Su:85},
   'Su':     {Ateş:45, Hava:60,  Toprak:85, Su:90},
 };
-
-// Modalite uyum
 const MOD_COMPAT={
   'Kardinal': {Kardinal:65, Sabit:70, Değişken:80},
   'Sabit':    {Kardinal:70, Sabit:60, Değişken:75},
   'Değişken': {Kardinal:80, Sabit:75, Değişken:70},
 };
-
-// Synastry açıklama metinleri
 const SYN_DESC={
   'sun-moon': {at:'Güneş enerjin, diğer kişinin duygusal dünyasını besliyor — birbirinizi tamamlıyorsunuz.',trine:'Güneş-Ay trinesi: ilişkide doğal bir akış ve duygusal uyum var.',sextile:'Güneş-Ay sekstili: birbirinizi desteklemek için iyi bir temel.',square:'Güneş-Ay karesi: ego ile duygular zaman zaman çatışabilir.',opposition:'Güneş-Ay karşıtlığı: birbirinizi tamamlıyorsunuz ama denge gerekiyor.',conjunction:'Güneş-Ay kavuşumu: birbirinizle derin bir rezonans hissediyorsunuz.'},
   'venus-mars':{trine:'Venüs-Mars trinesi: fiziksel ve duygusal çekim çok güçlü.',sextile:'Venüs-Mars sekstili: aralarındaki çekim doğal ve akıcı.',square:'Venüs-Mars karesi: güçlü bir çekim var ama sürtüşme de kaçınılmaz.',opposition:'Venüs-Mars karşıtlığı: manyetik bir çekim, ama farklı ihtiyaçlar.',conjunction:'Venüs-Mars kavuşumu: tutkulu ve yoğun bir bağ.'},
   'sun-sun':  {trine:'Aynı elementi paylaşıyorsunuz — değerleriniz ve yaşam felsefeleri benzer.',sextile:'Güneş sekstili: birbirinizin büyümesini destekliyorsunuz.',square:'Güneş karesi: birbirinizi meydan okutuyorsunuz — büyütücü ama zorlu.',opposition:'Güneş karşıtlığı: farklı kişilikler, ama birbirini tamamlama potansiyeli.',conjunction:'Aynı güneş burcu: benzer değerler ve yaşam yönü.'},
   'moon-moon':{conjunction:'Ay kavuşumu: duygusal dünyanız birbirine çok yakın, derin bir anlayış var.',trine:'Ay trinesi: birbirinizin iç dünyasını sezgisel olarak anlıyorsunuz.',sextile:'Ay sekstili: duygusal destek doğal geliyor.',square:'Ay karesi: farklı duygusal ihtiyaçlar — anlayış gerektirir.',opposition:'Ay karşıtlığı: farklı duygusal tepkiler, ama tamamlayıcı olabilir.'}
 };
+const CITY_LABELS={Istanbul:'İstanbul',Ankara:'Ankara',Izmir:'İzmir',Antalya:'Antalya',Bursa:'Bursa',Adana:'Adana',Gaziantep:'Gaziantep',Konya:'Konya',Kayseri:'Kayseri',Trabzon:'Trabzon',Samsun:'Samsun',Other:'Diğer (Türkiye ortası)'};
+const SIGN_DATES=['21 Mar–19 Nis','20 Nis–20 May','21 May–20 Haz','21 Haz–22 Tem','23 Tem–22 Ağu','23 Ağu–22 Eyl','23 Eyl–22 Eki','23 Eki–21 Kas','22 Kas–21 Ara','22 Ara–19 Oca','20 Oca–18 Şub','19 Şub–20 Mar'];
+// Bulunma hâli: "Koç'ta", "Boğa'da"…
+const LOC={Koç:"Koç'ta",Boğa:"Boğa'da",İkizler:"İkizler'de",Yengeç:"Yengeç'te",Aslan:"Aslan'da",Başak:"Başak'ta",Terazi:"Terazi'de",Akrep:"Akrep'te",Yay:"Yay'da",Oğlak:"Oğlak'ta",Kova:"Kova'da",Balık:"Balık'ta"};
+// Yönelme + iyelik: "Güneş'ine"
+const DAT={sun:"Güneş'ine",moon:"Ay'ına",mercury:"Merkür'üne",venus:"Venüs'üne",mars:"Mars'ına",asc:"Yükselen'ine",mc:"Tepe Noktana"};
+const AY_KISA=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const AY_UZUN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const PLANETS=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
+const ABBR={sun:'Gü',moon:'Ay',mercury:'Me',venus:'Ve',mars:'Ma',jupiter:'Jü',saturn:'Sa',uranus:'Ur',neptune:'Ne',pluto:'Pl'};
+const PLANET_INFO={
+  sun:{what:'Kimliğini, yaşam amacını ve temel enerjini temsil eder.',in:s=>`Güneşin ${s} burcunda olması, hayatına ${s} enerjisini merkeze alarak yürüdüğünü gösterir. Başkalarına nasıl göründüğünden çok kim olduğunun özüdür.`},
+  moon:{what:'Duygusal dünyanı, içgüdülerini ve güvenlik ihtiyacını yönetir.',in:s=>`Ay ${s} burcunda: duygusal tepkilerin ve iç huzur ihtiyacın ${s} rengiyle şekilleniyor. Kimseye söylemediğin ama içinde yaşadığın alan bu.`},
+  mercury:{what:'Düşünce tarzını, iletişim biçimini ve öğrenme sürecini belirler.',in:s=>`Merkür ${s} burcunda: zihnin ve sözlerin ${s} enerjisiyle akar. Bilgiyi nasıl işlediğin, nasıl konuştuğun buradan gelir.`},
+  venus:{what:'Aşk anlayışını, güzellik algını ve ne tür ilişkileri çektiğini gösterir.',in:s=>`Venüs ${s} burcunda: kalbin ve estetik duygun ${s} titreşiminde. Sevgiyi nasıl verip aldığını buradan okuyabilirsin.`},
+  mars:{what:'Eylem biçimini, arzularını, motivasyonunu ve enerji kullanımını temsil eder.',in:s=>`Mars ${s} burcunda: harekete geçme biçimin ve tutkun ${s} rengi taşıyor. Ne için savaşacağını ve nasıl kazanacağını buradan anlarsın.`},
+  jupiter:{what:'Büyüme, bolluk, şans ve yaşam felsefenle ilgili alanlara işaret eder.',in:s=>`Jüpiter ${s} burcunda: hayatında en kolay büyüdüğün ve bolluğun aktığı alan burası. ${s} enerjisiyle uyumlu adımlar attığında kapılar açılıyor.`},
+  saturn:{what:'Disiplin, sorumluluk, sınırlar ve uzun vadeli öğrenme derslerini temsil eder.',in:s=>`Satürn ${s} burcunda: en çok direnç hissettiğin ve büyümeye zorlandığın alan. Zorlu ama en değerli öğretmen.`},
+  uranus:{what:'Özgünlüğünü, değişim ihtiyacını ve beklenmedik dönüşleri temsil eder.',in:s=>`Uranüs ${s} burcunda: kuşağınla paylaştığın yenilik ve kopuş enerjisi. Haritandaki evi, kalıpları en çok kırmak istediğin alanı gösterir.`},
+  neptune:{what:'Hayal gücünü, sezgini ve idealize ettiğin şeyleri temsil eder.',in:s=>`Neptün ${s} burcunda: kuşağının ortak rüyası. Haritandaki evi, ilham aldığın ama netliği zor bulduğun alanı gösterir.`},
+  pluto:{what:'Derin dönüşümü, gücü ve yeniden doğuş süreçlerini temsil eder.',in:s=>`Plüton ${s} burcunda: kuşağının dönüşüm teması. Haritandaki evi, hayatında köklü değişimlerin yaşandığı alanı gösterir.`}
+};
+const HOUSE_THEME=['kimliğin ve bedenin','paran ve değerlerin','iletişimin ve yakın çevren','evin ve ailen','yaratıcılığın ve aşk hayatın','günlük düzenin ve sağlığın','ikili ilişkilerin','paylaşımların ve derin bağların','inançların ve yolculukların','kariyerin ve hedeflerin','arkadaşların ve toplulukların','iç dünyan ve dinlenme ihtiyacın'];
+const MOON_DAY={
+  Koç:'Duygular hızlı yükselir; ilk adımı atmak için cesaret bulursun.',
+  Boğa:'Yavaşla ve bedenine iyi gelen şeylere zaman ayır.',
+  İkizler:'Merak yüksek; bir sohbet sana yeni bir fikir getirebilir.',
+  Yengeç:'Ev ve yakınların ön planda; kendini güvende hissettiren şeyleri besle.',
+  Aslan:'Görünür olmak istersin; yaratıcı bir şeyi paylaşmak için iyi bir gün.',
+  Başak:'Düzen iyi gelir; küçük bir işi bitirmek içini rahatlatır.',
+  Terazi:'İlişkilerde denge arayışı; birini gerçekten dinlemek için iyi bir gün.',
+  Akrep:'Duygular derinleşir; yüzeyin altına bakmaktan çekinme.',
+  Yay:'Ufkunu genişletmek istersin; plansız bir keşfe yer aç.',
+  Oğlak:'Duygularını plana dökmek için iyi bir gün; yarım kalan bir işi bitir.',
+  Kova:'Farklı bakış açılarına açıksın; alışkanlığın dışına çık.',
+  Balık:'Sezgilerin güçlü; sessiz bir an sana cevap getirebilir.'
+};
+const T_THEME={jupiter:'Genişleme ve fırsat',saturn:'Sorumluluk ve yapı',uranus:'Ani değişim ve özgürleşme',neptune:'Sezgi ve belirsizlik',pluto:'Derin dönüşüm'};
+const N_AREA={sun:'kimliğin ve yaşam yönün',moon:'duyguların ve iç dünyan',mercury:'düşüncelerin ve iletişimin',venus:'ilişkilerin ve değerlerin',mars:'enerjin ve hırsın',asc:'dışa dönük imajın',mc:'kariyerin ve toplumdaki yerin'};
+const A_TONE={conjunction:'yoğunlaşıyor',trine:'akışla destekleniyor',sextile:'fırsatlarla destekleniyor',square:'zorlanarak büyüyor',opposition:'denge arayışına giriyor'};
 
-function getSynDesc(pair,aspType){
-  const d=SYN_DESC[pair];if(!d)return'';
-  if(aspType==='Trine')return d.trine||'';
-  if(aspType==='Sextile')return d.sextile||'';
-  if(aspType==='Kare')return d.square||'';
-  if(aspType==='Karşıtlık')return d.opposition||'';
-  if(aspType==='Kavuşum')return d.conjunction||d.at||'';
-  return '';
+// ── YARDIMCILAR ──
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):s;
+const lower=s=>s.toLocaleLowerCase('tr');
+function sn(l){return SIGNS[Math.floor(((l%360)+360)%360/30)%12];}
+function dg(l){const d=((l%360)+360)%360%30;let deg=Math.floor(d),min=Math.round((d-deg)*60);if(min===60){deg++;min=0;}return`${deg}° ${String(min).padStart(2,'0')}'`;}
+const monthYear=d=>d?`${AY_KISA[d.getMonth()]} ${d.getFullYear()}`:'—';
+const dayMonth=d=>`${d.getDate()} ${AY_UZUN[d.getMonth()]}`;
+function birthLine(dateV,timeV,city){const[y,m,d]=dateV.split('-').map(Number);return`${d} ${AY_UZUN[m-1]} ${y}${timeV?', '+timeV:''}, ${CITY_LABELS[city]||'İstanbul'}`;}
+function hashStr(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
+function aspName(key){return lower(E.ASPECTS.find(a=>a.key===key).name);}
+
+// Motor çıktısını arayüzün kullandığı alanlara çevirir
+function chartFromInputs(dateV,timeV,city){
+  const[yr,mo,dy]=dateV.split('-').map(Number);
+  const[hr,mn]=timeV?timeV.split(':').map(Number):[12,0];
+  const{lat,lon}=CITIES[city]||CITIES.Istanbul;
+  const chart=E.computeChart({year:yr,month:mo,day:dy,hour:hr,minute:mn,lat,lon,timeKnown:!!timeV});
+  const b=chart.bodies;
+  const sl=b.sun.lon,ml=b.moon.lon,al=chart.angles.asc.lon;
+  const pl={mercury:b.mercury.lon,venus:b.venus.lon,mars:b.mars.lon,jupiter:b.jupiter.lon,saturn:b.saturn.lon};
+  return{chart,sl,ml,al,pl,ss:sn(sl),ms:sn(ml),as:sn(al)};
+}
+function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const y=+v.slice(0,4);return y>=1910&&y<=2100;}
+
+// ── EKRAN GEÇİŞİ ──
+let cur='s-splash';
+function goTo(id){
+  if(id===cur)return;
+  const c=$(cur),n=$(id);
+  c.classList.remove('shown');
+  setTimeout(()=>{c.classList.remove('active');n.classList.add('active');requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('shown')));},250);
+  cur=id;
+}
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+name));
+  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  $('tab-'+name).scrollTop=0;
+  if(name==='donguler')renderCyclesLazy();
 }
 
+// ── BAŞLANGIÇ ──
+let userChart=null;
+function fillCitySelect(sel){sel.innerHTML=Object.keys(CITIES).map(k=>`<option value="${k}">${esc(CITY_LABELS[k]||k)}</option>`).join('');}
+function renderWelcome(){
+  const sunIdx=E.signOf(E.longitude('sun',new Date())).index;
+  $('sign-grid').innerHTML=SIGNS.map((s,i)=>`<div class="sign-cell${i===sunIdx?' now':''}"><b>${s}</b><small>${SIGN_DATES[i]}</small></div>`).join('');
+  $('sun-now').textContent=`Güneş şu an ${SIGNS[sunIdx]} burcunda.`;
+}
+function boot(){
+  fillCitySelect($('f-city'));fillCitySelect($('b-city'));
+  renderWelcome();
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem('zodia_chart')||'null');}catch(e){}
+  setTimeout(()=>{
+    if(saved&&saved.dateV&&validDate(saved.dateV)){
+      $('f-name').value=saved.name&&saved.name!=='Misafir'?saved.name:'';
+      $('f-date').value=saved.dateV;$('f-time').value=saved.timeV||'';
+      if(CITIES[saved.city])$('f-city').value=saved.city;
+      try{showDashboard(saved.name||'',saved.dateV,saved.timeV,saved.city);goTo('s-dash');return;}catch(e){console.error(e);}
+    }
+    goTo('s-welcome');
+  },1400);
+}
+
+// ── HESAPLA ──
+function inputBack(){goTo(userChart?'s-dash':'s-welcome');}
+function editBirth(){goTo('s-input');}
+function calculate(){
+  const name=$('f-name').value.trim();
+  const dateV=$('f-date').value,timeV=$('f-time').value,city=$('f-city').value;
+  if(!validDate(dateV)){$('f-err').textContent='Lütfen 1910–2100 arasında bir doğum tarihi gir.';return;}
+  $('f-err').textContent='';
+  $('ld-meta').textContent=birthLine(dateV,timeV,city);
+  goTo('s-loading');
+  const steps=["Güneş'in yerini buluyoruz","Ay'ın yerini buluyoruz",'Yükselen burcunu hesaplıyoruz','Evleri ve açıları çiziyoruz','Kişilik profilini hazırlıyoruz'];
+  let i=0;
+  const ORD=["1'i","2'si","3'ü","4'ü","5'i"];
+  const tick=()=>{$('ld-title').textContent=steps[i];$('ld-bar').style.width=((i+1)/steps.length*100)+'%';$('ld-step').textContent=`${steps.length} adımdan ${ORD[i]}`;};
+  tick();
+  const iv=setInterval(()=>{i++;if(i<steps.length)tick();else{clearInterval(iv);
+    try{
+      showDashboard(name,dateV,timeV,city);
+      try{localStorage.setItem('zodia_chart',JSON.stringify({name,dateV,timeV,city,engine:E.VERSION}));}catch(e){}
+      switchTab('harita');goTo('s-dash');
+    }catch(e){console.error(e);$('f-err').textContent='Harita hesaplanamadı. Bilgileri kontrol edip tekrar dene.';goTo('s-input');}
+  }},520);
+}
+
+// ── PANEL ──
+function showDashboard(name,dateV,timeV,city){
+  const r=chartFromInputs(dateV,timeV,city);
+  userChart={name:name||'',dateV,timeV,city,...r};
+  cyclesFor=null;
+  renderHarita();renderKisilik();renderUyumHome();
+}
+
+function elementCounts(ch){
+  const el={Ateş:0,Toprak:0,Hava:0,Su:0};
+  const b=ch.chart.bodies;
+  [b.sun.sign,b.moon.sign,ch.as,b.mercury.sign,b.venus.sign,b.mars.sign,b.jupiter.sign,b.saturn.sign].forEach(s=>{if(ELEMENTS[s])el[ELEMENTS[s]]++;});
+  return el;
+}
+function dominantElement(ch){return Object.entries(elementCounts(ch)).sort((a,b)=>b[1]-a[1])[0][0];}
+
+function natalAspects(ch){
+  const b=ch.chart.bodies,keys=['sun','moon','mercury','venus','mars','jupiter','saturn'];
+  const pts=keys.map(k=>({k,name:b[k].name,lon:b[k].lon}));
+  if(ch.chart.timeKnown)pts.push({k:'asc',name:'Yükselen',lon:ch.chart.angles.asc.lon});
+  const out=[];
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=E.aspectBetween(pts[i].lon,pts[j].lon,6);
+    if(a)out.push({a:pts[i],b:pts[j],asp:a});
+  }
+  const pri={sun:0,moon:0,asc:.5,venus:1,mars:1,mercury:1.2,jupiter:1.5,saturn:1.5};
+  return out.sort((x,y)=>(x.asp.orb+pri[x.a.k]+pri[x.b.k])-(y.asp.orb+pri[y.a.k]+pri[y.b.k]));
+}
+
+function renderHarita(){
+  const ch=userChart,b=ch.chart.bodies,tk=ch.chart.timeKnown;
+  const first=ch.name||'';
+  $('d-hello').textContent=first?`Merhaba, ${first}`:'Merhaba';
+  $('d-meta').textContent=birthLine(ch.dateV,ch.timeV,ch.city);
+  $('d-avatar').textContent=(first||'Z').charAt(0).toLocaleUpperCase('tr');
+  const sd=SD[ch.ss];
+  $('d-sun-big').textContent=ch.ss;
+  $('d-sun-big').style.fontSize=ch.ss.length>6?'56px':'';
+  $('d-sun-desc').textContent=`${sd.kw.map((k,i)=>i?lower(k):k).join(', ')}. ${dominantElement(ch)} elementi baskın.`;
+  $('d-sun').textContent=ch.ss;$('d-sun-deg').textContent=dg(ch.sl);
+  $('d-moon').textContent=ch.ms;$('d-moon-deg').textContent=dg(ch.ml);
+  $('d-asc').textContent=ch.as;$('d-asc-deg').textContent=dg(ch.al);
+  $('d-asc-lbl').textContent=tk?'Yükselen':'Yükselen (tahmini)';
+
+  // Bugün: gerçek Ay konumu + haritadaki evi
+  const now=new Date(),moonNow=E.longitude('moon',now),mSign=sn(moonNow);
+  $('today-date').textContent=dayMonth(now);
+  $('today-txt').textContent=`Ay bugün ${LOC[mSign]}. ${MOON_DAY[mSign]}`;
+  const h=E.houseOf(moonNow,ch.chart.houses.cusps);
+  const toSun=E.aspectBetween(moonNow,ch.sl,6),toMoon=E.aspectBetween(moonNow,ch.ml,6);
+  let more=`Ay şu an haritanın ${h}. evinden geçiyor; bugün ${HOUSE_THEME[h-1]} öne çıkıyor.`;
+  const easy=k=>k==='trine'||k==='sextile';
+  if(toSun)more+=` Doğum Güneş'inle ${lower(toSun.name)} yapıyor: ${easy(toSun.key)?'enerjin ve duyguların aynı yöne akıyor.':toSun.key==='conjunction'?'duyguların ve iraden bir arada; kendine dönmek için iyi bir an.':'istediğinle hissettiğin arasında gerilim olabilir; acele karar verme.'}`;
+  else if(toMoon)more+=` Doğum Ay'ınla ${lower(toMoon.name)} yapıyor: ${!easy(toMoon.key)&&toMoon.key!=='conjunction'?'duygusal tepkilerin her zamankinden hızlı olabilir.':'iç dünyanda tanıdık, rahat bir his var.'}`;
+  if(!tk)more+=' Doğum saatin bilinmediği için ev yorumu tahminidir.';
+  $('today-more').textContent=more;
+  $('today').classList.remove('open');$('today-btn').textContent='Yorumu derinleştir';$('today-btn').setAttribute('aria-expanded','false');
+
+  const asps=natalAspects(ch);
+  $('d-strong').textContent=asps.length?`${asps[0].a.name} ${aspName(asps[0].asp.key)} ${asps[0].b.name}`:'—';
+
+  drawWheel($('deco-wheel'),ch,{deco:true});
+  drawWheel($('wheel'),ch,{deco:false});
+  $('sys-note').textContent=tk?`Ev sistemi: ${ch.chart.houses.system==='placidus'?'Placidus':'Whole Sign'}`:'Doğum saati girilmediği için evler ve yükselen tahminidir.';
+
+  $('planet-list').innerHTML=PLANETS.map(k=>{
+    const p=b[k],info=PLANET_INFO[k];
+    return`<details><summary class="row"><div><div class="t">${p.name}${p.retrograde?'<span class="rx" title="Geri hareket">Rx</span>':''}</div><div class="s">${p.sign}, ${p.house}. ev</div></div><div class="r" style="display:flex;align-items:center;gap:10px"><span>${dg(p.lon)}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></summary>
+      <div class="detail">${info.what}<b>${p.sign} burcunda, ${p.house}. evde</b>${info.in(p.sign)} ${p.retrograde?'Doğduğunda geri hareket ediyordu: bu gezegenin temaları sende daha içe dönük ve düşünülerek yaşanır.':''}</div></details>`;
+  }).join('');
+  $('aspect-list').innerHTML=asps.slice(0,10).map(x=>`<div class="row"><div><div class="t">${x.a.name} ${aspName(x.asp.key)} ${x.b.name}</div></div><div class="r">${x.asp.orb.toFixed(1)}° orb</div></div>`).join('')||'<p class="loading-text">Belirgin bir açı yok.</p>';
+}
+function toggleToday(){const t=$('today'),o=!t.classList.contains('open');t.classList.toggle('open',o);$('today-btn').textContent=o?'Daha az göster':'Yorumu derinleştir';$('today-btn').setAttribute('aria-expanded',String(o));}
+
+// ── HARİTA ÇARKI ──
+// Yükselen solda (saat 9), burçlar saat yönünün tersine ilerler (standart görünüm).
+function drawWheel(svg,ch,{deco}){
+  const S=deco?330:360,cx=S/2,cy=S/2;
+  const asc=ch.chart.angles.asc.lon,b=ch.chart.bodies,cusps=ch.chart.houses.cusps;
+  const base=180,ref=asc;
+  const pt=(lon,r)=>{const a=(base+(lon-ref))*Math.PI/180;return[cx+r*Math.cos(a),cy-r*Math.sin(a)];};
+  const f=n=>n.toFixed(1);
+  let h='';
+  if(deco){
+    // B3 referansındaki dekoratif çark (süs; kişinin gerçek çarkı aşağıda "Haritan" bölümünde)
+    svg.innerHTML=`<circle cx="165" cy="165" r="160" stroke="${C.line}"/><circle cx="165" cy="165" r="122" stroke="${C.line}"/><circle cx="165" cy="165" r="70" stroke="${C.line}"/>
+      <path d="M165 5 A160 160 0 0 1 303 85" stroke="${C.accent2}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M5 165 A160 160 0 0 1 30 79" stroke="${C.accent}" stroke-width="5" stroke-linecap="round"/>
+      <line x1="68" y1="106" x2="250" y2="210" stroke="${C.accent2}" stroke-opacity=".6"/><line x1="68" y1="106" x2="190" y2="282" stroke="${C.accent}" stroke-opacity=".5"/>
+      <circle cx="68" cy="106" r="9" fill="${C.accent}"/><circle cx="250" cy="210" r="7" fill="${C.accent2}"/><circle cx="190" cy="282" r="5" fill="${C.text}"/><circle cx="120" cy="40" r="4" fill="${C.muted}"/>`;
+    return;
+  }
+  const R=176,Rs=150,Rh=126,Rc=62;
+  h+=`<circle cx="${cx}" cy="${cy}" r="${R}" stroke="${C.line}"/><circle cx="${cx}" cy="${cy}" r="${Rs}" stroke="${C.line}"/><circle cx="${cx}" cy="${cy}" r="${Rh}" stroke="${C.line}" stroke-dasharray="2 4"/><circle cx="${cx}" cy="${cy}" r="${Rc}" stroke="${C.line}"/>`;
+  // Burç dilimleri
+  for(let i=0;i<12;i++){
+    const[x1,y1]=pt(i*30,Rs),[x2,y2]=pt(i*30,R);
+    h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C.line}"/>`;
+    const[tx,ty]=pt(i*30+15,(R+Rs)/2);
+    h+=`<text x="${f(tx)}" y="${f(ty)}" fill="${i===SIGNS.indexOf(ch.ss)?C.accent:C.muted}" font-size="10" font-weight="${i===SIGNS.indexOf(ch.ss)?800:600}" text-anchor="middle" dominant-baseline="central" font-family="Archivo,sans-serif">${SIGNS[i]}</text>`;
+  }
+  // Ev çizgileri (Placidus) ve numaraları
+  cusps.forEach((c,i)=>{
+    const ang=i===0||i===9||i===3||i===6;
+    const[x1,y1]=pt(c,Rc),[x2,y2]=pt(c,Rs);
+    h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${ang?C.accent:C.line}" stroke-width="${ang?1.5:1}" ${ang?'':'stroke-opacity=".9"'}/>`;
+    const next=cusps[(i+1)%12],mid=c+(((next-c)%360+360)%360)/2;
+    const[nx,ny]=pt(mid,Rc+11);
+    h+=`<text x="${f(nx)}" y="${f(ny)}" fill="${C.muted}" font-size="9" text-anchor="middle" dominant-baseline="central" font-family="Archivo,sans-serif">${i+1}</text>`;
+  });
+  // Açı çizgileri
+  natalAspects(ch).forEach(x=>{
+    const hard=x.asp.key==='square'||x.asp.key==='opposition';
+    if(x.asp.key==='conjunction')return;
+    const[x1,y1]=pt(x.a.lon,Rc-4),[x2,y2]=pt(x.b.lon,Rc-4);
+    h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${hard?C.muted:C.accent2}" stroke-opacity="${hard?.45:.75}"/>`;
+  });
+  // Gezegenler: çakışanları içe doğru kaydır
+  const list=PLANETS.map(k=>({k,lon:b[k].lon})).sort((a,c)=>a.lon-c.lon);
+  const placed=[];
+  list.forEach(p=>{
+    let r=Rh-14;
+    while(placed.some(q=>Math.abs(((p.lon-q.lon+540)%360)-180)<9&&Math.abs(q.r-r)<1))r-=17;
+    placed.push({...p,r});
+  });
+  placed.forEach(p=>{
+    const[x,y]=pt(p.lon,p.r),[tx,ty]=pt(p.lon,Rh);
+    h+=`<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(pt(p.lon,Rs)[0])}" y2="${f(pt(p.lon,Rs)[1])}" stroke="${C.muted}" stroke-opacity=".6"/>`;
+    const fill=p.k==='sun'?C.accent:p.k==='moon'?C.accent2:C.surface;
+    const col=p.k==='sun'||p.k==='moon'?C.bg:C.text;
+    h+=`<circle cx="${f(x)}" cy="${f(y)}" r="11" fill="${fill}" stroke="${p.k==='sun'||p.k==='moon'?fill:C.line}"/><text x="${f(x)}" y="${f(y)}" fill="${col}" font-size="9" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Archivo,sans-serif">${ABBR[p.k]}</text>`;
+  });
+  // Yükselen ve MC etiketleri
+  [['Yük',asc],['MC',ch.chart.angles.mc.lon]].forEach(([l,lon])=>{const[x,y]=pt(lon,Rc-14);h+=`<text x="${f(x)}" y="${f(y)}" fill="${C.accent}" font-size="9" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Archivo,sans-serif">${l}</text>`;});
+  svg.innerHTML=h;
+}
+
+// ── KİŞİLİK ──
+function renderKisilik(){
+  const ch=userChart,sd=SD[ch.ss];
+  $('k-sign').textContent=ch.ss;$('k-sign').style.fontSize=ch.ss.length>6?'56px':'';
+  $('k-sub').textContent=`Ay ${ch.ms}, yükselen ${ch.as}. ${dominantElement(ch)} elementi baskın.`;
+  $('k-kws').innerHTML=[...sd.kw,sd.el+' elementi',sd.ruler+' yönetiyor'].map(k=>`<span class="chip">${esc(k)}</span>`).join('');
+  const T=[
+    ['var(--accent)','Güçlü yönler','Seni benzersiz kılan',sd.str],
+    ['var(--accent2)','Büyüme alanların','Üzerinde çalışacakların',sd.ch],
+    ['var(--muted)','Ay burcun · '+ch.ms,'İç dünyan',SD[ch.ms].moon],
+    ['var(--muted)','Yükselen · '+ch.as+(ch.chart.timeKnown?'':' (tahmini)'),'Dışarıdan nasıl görünürsün',SD[ch.as].rising],
+    ['var(--accent)','Aşk ve ilişki','Sevginin dili',sd.love],
+    ['var(--accent2)','Kariyer','Hedeflerin ve yolun',sd.career]
+  ];
+  $('k-traits').innerHTML=T.map(([c,l,t,p])=>`<div class="trait"><span style="color:${c}">${esc(l)}</span><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join('')+'<div style="border-top:1px solid var(--line)"></div>';
+}
+
+// ── UYUM ──
+function getSavedProfiles(){try{const p=JSON.parse(localStorage.getItem('zodia_compat_profiles')||'[]');return Array.isArray(p)?p.filter(x=>x&&x.name&&validDate(x.dateV||'')):[];}catch(e){return[];}}
+function setSavedProfiles(p){try{localStorage.setItem('zodia_compat_profiles',JSON.stringify(p));}catch(e){}}
+function saveProfile(profile){const ps=getSavedProfiles(),i=ps.findIndex(p=>p.name===profile.name);if(i>=0)ps[i]=profile;else ps.push(profile);setSavedProfiles(ps);}
+let activePerson=null;
+function renderPeople(){
+  const ps=getSavedProfiles();
+  $('people').innerHTML=ps.map((p,i)=>`<button class="person" data-i="${i}" aria-pressed="${p.name===activePerson}">${esc(p.name)}</button>`).join('');
+  $('people').querySelectorAll('.person').forEach(btn=>btn.addEventListener('click',()=>{const p=getSavedProfiles()[+btn.dataset.i];if(p)runCompat(p);}));
+}
+function renderUyumHome(){
+  renderPeople();
+  const ps=getSavedProfiles();
+  const keep=ps.find(p=>p.name===activePerson);
+  if(keep){runCompat(keep);return;}
+  activePerson=null;
+  $('uyum-result').style.display='none';
+  $('uyum-form').style.display=ps.length?'none':'block';
+  $('uyum-empty').style.display=ps.length?'block':'none';
+  if(ps.length)$('uyum-empty').querySelector('p').textContent='Karşılaştırmak için yukarıdan bir kişi seç ya da yeni kişi ekle.';
+}
+function showCompatForm(){
+  $('uyum-result').style.display='none';$('uyum-empty').style.display='none';$('uyum-form').style.display='block';
+  activePerson=null;renderPeople();
+  $('b-name').value='';$('b-date').value='';$('b-time').value='12:00';$('b-err').textContent='';
+  $('b-name').focus();
+}
 function calcCompat(){
-  if(!userChart){alert('Önce kendi haritanı hesapla.');return;}
-  const bDateV=document.getElementById('b-date').value;
-  if(!bDateV){alert('İkinci kişinin doğum tarihini gir.');return;}
-  const bName=document.getElementById('b-name').value.trim()||'Diğer Kişi';
-  const bTimeV=document.getElementById('b-time').value;
-  const bCity=document.getElementById('b-city').value;
-  const B=chartFromInputs(bDateV,bTimeV,bCity);
-  const bsl=B.sl,bml=B.ml,bal=B.al,bpl=B.pl,bss=B.ss,bms=B.ms,bas=B.as;
-  compatChartB = {name:bName, ss:bss, ms:bms, as:bas};
-
-  // Profili kaydet
-  saveProfile({name:bName, dateV:bDateV, timeV:bTimeV, city:bCity, ss:bss, ms:bms, as:bas});
-
-  // Kişi kartları doldur
-  document.getElementById('pc-a-name').textContent=userChart.name;
-  document.getElementById('pc-a-sun').textContent=userChart.ss;
-  document.getElementById('pc-a-moon').textContent=userChart.ms;
-  document.getElementById('pc-a-asc').textContent=userChart.as;
-  document.getElementById('pc-b-name').textContent=bName;
-  document.getElementById('pc-b-sun').textContent=bss;
-  document.getElementById('pc-b-moon').textContent=bms;
-  document.getElementById('pc-b-asc').textContent=bas;
-
-  // Skor hesapla
-  const aEl=ELEMENTS[userChart.ss]||'Hava',bEl=ELEMENTS[bss]||'Hava';
-  const aMod=MODALITIES[userChart.ss]||'Kardinal',bMod=MODALITIES[bss]||'Değişken';
-  let baseScore=(EL_COMPAT[aEl]?.[bEl]||65);
-  baseScore=Math.round(baseScore*0.5+(MOD_COMPAT[aMod]?.[bMod]||70)*0.5);
-
-  // Synastry aspektleri
+  const name=$('b-name').value.trim(),dateV=$('b-date').value,timeV=$('b-time').value,city=$('b-city').value;
+  if(!name){$('b-err').textContent='Lütfen bir isim yaz.';return;}
+  if(!validDate(dateV)){$('b-err').textContent='Lütfen 1910–2100 arasında bir doğum tarihi gir.';return;}
+  $('b-err').textContent='';
+  const p={name,dateV,timeV,city};
+  saveProfile(p);runCompat(p);
+}
+function runCompat(p){
+  if(!userChart)return;
+  const B=chartFromInputs(p.dateV,p.timeV,p.city);
+  activePerson=p.name;renderPeople();
+  const A=userChart;
+  const bpl=B.pl,bsl=B.sl,bml=B.ml,bal=B.al,bss=B.ss;
+  // Element + nitelik tabanı
+  const aMod=MODALITIES[A.ss],bMod=MODALITIES[bss];
+  let baseScore=EL_COMPAT[ELEMENTS[A.ss]][ELEMENTS[bss]];
+  baseScore=Math.round(baseScore*0.5+MOD_COMPAT[aMod][bMod]*0.5);
+  // Sinastri açıları
   const synPairs=[
-    {key:'sun-moon',  a:userChart.sl, b:bml,          aName:userChart.ss+' Güneşi', bName:bName+' Ayı'},
-    {key:'moon-moon', a:userChart.ml, b:bml,          aName:userChart.name+' Ayı',  bName:bName+' Ayı'},
-    {key:'venus-mars',a:userChart.pl.venus, b:bpl.mars,aName:userChart.name+' Venüsü',bName:bName+' Marsi'},
-    {key:'sun-sun',   a:userChart.sl, b:bsl,          aName:userChart.ss+' Güneşi', bName:bss+' Güneşi'},
-    {key:'moon-sun',  a:userChart.ml, b:bsl,          aName:userChart.name+' Ayı',  bName:bName+' Güneşi'},
-    {key:'venus-venus',a:userChart.pl.venus,b:bpl.venus,aName:userChart.name+' Venüsü',bName:bName+' Venüsü'},
-    {key:'mars-moon', a:userChart.pl.mars, b:bml,     aName:userChart.name+' Marsi', bName:bName+' Ayı'},
-    {key:'sun-asc',   a:userChart.sl, b:bal,          aName:userChart.ss+' Güneşi', bName:bName+' Yükseleni'},
+    {key:'sun-moon',a:A.sl,b:bml,aN:"Güneş'in",bN:`${p.name} Ay'ı`},
+    {key:'moon-moon',a:A.ml,b:bml,aN:"Ay'ın",bN:`${p.name} Ay'ı`},
+    {key:'venus-mars',a:A.pl.venus,b:bpl.mars,aN:"Venüs'ün",bN:`${p.name} Mars'ı`},
+    {key:'sun-sun',a:A.sl,b:bsl,aN:"Güneş'in",bN:`${p.name} Güneş'i`},
+    {key:'moon-sun',a:A.ml,b:bsl,aN:"Ay'ın",bN:`${p.name} Güneş'i`},
+    {key:'venus-venus',a:A.pl.venus,b:bpl.venus,aN:"Venüs'ün",bN:`${p.name} Venüs'ü`},
+    {key:'mars-moon',a:A.pl.mars,b:bml,aN:"Mars'ın",bN:`${p.name} Ay'ı`},
+    {key:'sun-asc',a:A.sl,b:bal,aN:"Güneş'in",bN:`${p.name} Yükseleni`}
   ];
-
-  let synScore=0,synCount=0;
-  const synRows=[];
-  synPairs.forEach(pair=>{
-    const asp=getAsp(pair.a,pair.b);
-    if(!asp)return;
-    synScore+=asp.score;synCount++;
-    const desc=getSynDesc(pair.key,asp.t);
-    synRows.push({ico:asp.s,cls:asp.c,aName:pair.aName,bName:pair.bName,type:asp.t,desc});
-  });
-
-  let finalScore=baseScore;
-  if(synCount>0)finalScore=Math.round(baseScore*0.4+(50+synScore*3)*0.6);
+  const SCORE={conjunction:8,trine:8,sextile:6,square:-4,opposition:-3};
+  let synScore=0;const rows=[];
+  synPairs.forEach(s=>{const a=E.aspectBetween(s.a,s.b,7);if(!a)return;synScore+=SCORE[a.key];rows.push({...s,asp:a,desc:getSynDesc(s.key,a.key)});});
+  let finalScore=rows.length?Math.round(baseScore*0.4+(50+synScore*3)*0.6):baseScore;
   finalScore=Math.max(20,Math.min(99,finalScore));
-
-  const scoreLabels=[
-    [85,'Olağanüstü uyum'],[70,'Güçlü bağlantı'],[55,'Dengeli ilişki'],[40,'Zorlayıcı ama büyütücü'],[0,'Farklı dünyalar']
-  ];
-  const lbl=scoreLabels.find(([s])=>finalScore>=s)?.[1]||'Büyüme fırsatı';
-
-  document.getElementById('uyum-score').textContent=finalScore;
-  document.getElementById('uyum-label').textContent=lbl;
-  setTimeout(()=>document.getElementById('score-bar').style.width=finalScore+'%',100);
-
-  // Kategori kartları
+  const labels=[[85,'olağanüstü uyum'],[70,'güçlü bağ'],[55,'dengeli ilişki'],[40,'zorlayıcı ama büyütücü'],[0,'farklı dünyalar']];
+  const cl=v=>Math.max(20,Math.min(99,Math.round(v)));
   const cats=[
-    {icon:'♡',name:'Aşk & Çekim',score:Math.min(99,Math.round(finalScore*1.05+(Math.random()*8-4))),},
-    {icon:'◎',name:'İletişim',    score:Math.min(99,Math.round(finalScore*0.95+(Math.random()*8-4))),},
-    {icon:'◈',name:'Uzun Vade',   score:Math.min(99,Math.round(baseScore+(Math.random()*10-5))),},
-    {icon:'◇',name:'Arkadaşlık',  score:Math.min(99,Math.round(finalScore*0.98+(Math.random()*8-4))),},
+    ['Aşk ve çekim',cl(EL_COMPAT[ELEMENTS[A.ss]][ELEMENTS[bss]]*0.6+synScore*4+35)],
+    ['İletişim',cl(EL_COMPAT[ELEMENTS[A.ms]][ELEMENTS[bss]]*0.5+baseScore*0.5)],
+    ['Uzun vade',cl(baseScore*0.8+MOD_COMPAT[aMod][bMod]*0.2)],
+    ['Arkadaşlık',cl(finalScore*0.9+5)]
   ];
-  // Seed with actual element compat for consistency
-  cats[0].score=Math.max(20,Math.min(99,Math.round((EL_COMPAT[ELEMENTS[userChart.ss]||'Hava']?.[ELEMENTS[bss]||'Hava']||65)*0.6+synScore*4+35)));
-  cats[1].score=Math.max(20,Math.min(99,Math.round((EL_COMPAT[ELEMENTS[userChart.ms]||'Su']?.[ELEMENTS[bss]||'Hava']||65)*0.5+baseScore*0.5)));
-  cats[2].score=Math.max(20,Math.min(99,Math.round(baseScore*0.8+(MOD_COMPAT[aMod]?.[bMod]||70)*0.2)));
-  cats[3].score=Math.max(20,Math.min(99,Math.round(finalScore*0.9+5)));
-
-  function fillClass(s){return s>=70?'fill-high':s>=50?'fill-mid':'fill-low';}
-  document.getElementById('compat-cats').innerHTML=cats.map(c=>`<div class="compat-cat"><div class="compat-cat-icon">${c.icon}</div><div class="compat-cat-name">${c.name}</div><div class="compat-cat-score">${c.score}</div><div class="compat-cat-bar"><div class="compat-cat-fill ${fillClass(c.score)}" style="width:${c.score}%"></div></div></div>`).join('');
-
-  // Synastry list
-  document.getElementById('syn-list').innerHTML=synRows.slice(0,6).map(r=>`<div class="syn-row"><div class="syn-ico ${r.cls}">${r.ico}</div><div class="syn-planets"><div class="syn-pl">${r.aName} <span>& ${r.bName}</span></div><div class="syn-type">${r.type}</div>${r.desc?`<div class="syn-desc">${r.desc}</div>`:''}</div></div>`).join('');
-
-  // Teaser metni
-  const teaserEl=document.getElementById('compat-teaser-txt');
-  if(teaserEl){
-    const tIdx=Math.floor(Math.random()*COMPAT_TEASERS.length);
-    teaserEl.textContent=COMPAT_TEASERS[tIdx](userChart.name,bName,finalScore);
+  $('pc-a-sun').textContent=A.ss;$('pc-b-name').textContent=p.name;$('pc-b-sun').textContent=bss;
+  $('uyum-score').textContent='%'+finalScore;
+  $('uyum-label').textContent=labels.find(([s])=>finalScore>=s)[1];
+  $('compat-cats').innerHTML=cats.map(([n,v],i)=>`<div class="cat"><div class="cat-top"><b>${n}</b><span class="muted">%${v}</span></div><div class="track"><div class="fill${i===cats.length-1?' alt':''}" style="width:0%" data-w="${v}"></div></div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#compat-cats .fill').forEach(el=>el.style.width=el.dataset.w+'%')));
+  // Öne çıkan bağlantı
+  const best=rows.slice().sort((x,y)=>x.asp.orb-y.asp.orb).find(r=>r.desc)||rows[0];
+  if(best){
+    $('ins-title').textContent=`${best.aN} ve ${best.bN}: ${aspName(best.asp.key)}`;
+    $('ins-txt').textContent=best.desc||COMPAT_TEASERS[hashStr(A.name+p.name)%COMPAT_TEASERS.length](A.name||'Sen',p.name,finalScore);
+  }else{
+    $('ins-title').textContent='Element dengesi';
+    $('ins-txt').textContent=COMPAT_TEASERS[hashStr(A.name+p.name)%COMPAT_TEASERS.length](A.name||'Sen',p.name,finalScore);
   }
-
-  // Göster / gizle
-  document.getElementById('uyum-form').style.display='none';
-  document.getElementById('uyum-result').style.display='block';
-  renderSavedProfiles();
-  setTimeout(()=>document.querySelectorAll('.compat-cat-fill').forEach(el=>{const w=el.style.width;el.style.width='0%';setTimeout(()=>el.style.width=w,50);}),200);
+  $('syn-list').innerHTML=rows.map(r=>`<div class="row" style="align-items:flex-start"><div><div class="t">${esc(r.aN)} ${aspName(r.asp.key)} ${esc(r.bN)}</div>${r.desc?`<div class="s">${esc(r.desc)}</div>`:''}</div><div class="r">${r.asp.orb.toFixed(1)}°</div></div>`).join('')||'<p class="loading-text">Belirgin bir gezegen bağlantısı yok.</p>';
+  $('syn-wrap').style.display='none';$('syn-toggle').textContent='Detaylı raporu aç';$('syn-toggle').setAttribute('aria-expanded','false');
+  $('del-person').onclick=()=>{if(confirm(`${p.name} kişisini silmek istiyor musun?`)){setSavedProfiles(getSavedProfiles().filter(x=>x.name!==p.name));activePerson=null;renderUyumHome();}};
+  $('uyum-form').style.display='none';$('uyum-empty').style.display='none';$('uyum-result').style.display='block';
 }
+function toggleSyn(){const w=$('syn-wrap'),o=w.style.display==='none';w.style.display=o?'block':'none';$('syn-toggle').textContent=o?'Raporu kapat':'Detaylı raporu aç';$('syn-toggle').setAttribute('aria-expanded',String(o));}
+function getSynDesc(pair,key){const d=SYN_DESC[pair];if(!d)return'';return d[key]||(key==='conjunction'?d.at:'')||'';}
 
-
-// ── CLAUDE API ──
-const CLAUDE_API = 'https://api.anthropic.com/v1/messages';
-const CLAUDE_MODEL = 'claude-sonnet-4-20250514';
-
-async function callClaude(prompt) {
-  const res = await fetch(CLAUDE_API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: CLAUDE_MODEL,
-      max_tokens: 1000,
-      messages: [{ role: 'user', content: prompt }]
-    })
-  });
-  const data = await res.json();
-  if (!data.content?.[0]?.text) throw new Error('API yanıtı boş');
-  return data.content[0].text.trim();
+// ── DÖNGÜLER ──
+let cyclesFor=null;
+function renderCyclesLazy(){
+  if(!userChart||cyclesFor===userChart)return;
+  cyclesFor=userChart;
+  $('cy-next').innerHTML='<p class="loading-text">Hesaplanıyor…</p>';
+  setTimeout(()=>{try{renderCycles();}catch(e){console.error(e);$('cy-next').innerHTML='<p class="loading-text">Döngüler hesaplanamadı.</p>';}},30);
 }
-
-// Günlük AI yorumu
-async function loadDailyAI() {
-  if (!userChart) return;
-  const btn = document.getElementById('daily-refresh');
-  const icon = document.getElementById('daily-refresh-icon');
-  const txt = document.getElementById('d-daily');
-
-  btn.disabled = true;
-  icon.style.animation = 'ldSpin 1s linear infinite';
-  txt.style.opacity = '0.4';
-
-  const today = new Date().toLocaleDateString('tr-TR', { weekday:'long', day:'numeric', month:'long' });
-  const prompt = `Sen bir astroloji uzmanısın. Aşağıdaki doğum haritasına sahip kişi için bugün (${today}) özel bir günlük enerji yorumu yaz.
-
-Kişinin haritası:
-- Güneş burcu: ${userChart.ss}
-- Ay burcu: ${userChart.ms}
-- Yükselen: ${userChart.as}
-
-Kurallar:
-- Sadece Türkçe yaz
-- 2-3 cümle, kısa ve derin
-- Jenerik burç yorumu değil, bu 3 burcun kombinasyonuna özel olsun
-- "Bugün" diye başlama, doğrudan içgörüyle başla
-- Nazik, samimi ve psikolojik derinlikte olsun`;
-
-  try {
-    const result = await callClaude(prompt);
-    txt.textContent = result;
-    txt.style.opacity = '1';
-  } catch (e) {
-    txt.textContent = 'Yorum yüklenemedi. Tekrar dene.';
-    txt.style.opacity = '1';
+function transitTitle(t){return`${t.transitName}, ${DAT[t.natal]} ${aspName(t.aspect)}`;}
+function transitText(t){return`${T_THEME[t.transit]} dönemi: ${N_AREA[t.natal]} ${A_TONE[t.aspect]}.`;}
+function renderCycles(){
+  const ch=userChart,now=new Date(),chart=ch.chart;
+  const active=E.activeTransits(chart,now,2);
+  const cyc=E.currentCycles(now);
+  // Şu an en güçlü etki
+  let blk;
+  if(active.length){
+    const t=active[0],pr=Math.max(3,Math.min(97,Math.round(t.progress*100)));
+    blk={small:'Şu an en güçlü etki',title:transitTitle(t),text:transitText(t),pr,s:monthYear(t.start),e:monthYear(t.end)};
+  }else{
+    const s=cyc.sun;
+    blk={small:'Şu an gökyüzünde',title:`Güneş ${LOC[s.sign]}`,text:`Güneş haritanın ${E.houseOf(s.lon,chart.houses.cusps)}. evinden geçiyor; bu haftalarda ${HOUSE_THEME[E.houseOf(s.lon,chart.houses.cusps)-1]} öne çıkıyor.`,pr:Math.round((s.progress||0)*100),s:dayMonth(s.start),e:dayMonth(s.end)};
   }
+  $('cy-now').innerHTML=`<div class="now-block"><small>${blk.small}</small><b>${esc(blk.title)}</b><p>${esc(blk.text)}</p><div style="padding-top:4px"><div class="track"><div style="width:${blk.pr}%"></div></div><div class="ends"><span>${blk.s}</span><span>${blk.e}</span></div></div></div>`;
 
-  btn.disabled = false;
-  icon.style.animation = '';
+  // Sırada
+  const items=[];
+  const activeKeys=new Set(active.map(t=>t.transit+t.natal+t.aspect));
+  // Kişisel transitler (en fazla 2) her zaman listede; kalan yerler tarih sırasıyla dolar
+  const personal=E.upcomingTransits(chart,now,365).filter(t=>!activeKeys.has(t.transit+t.natal+t.aspect)).slice(0,2)
+    .map(t=>({date:t.date,t:transitTitle(t),s:cap(`${N_AREA[t.natal]} ${A_TONE[t.aspect]}`)}));
+  const rx=E.nextRetrograde('mercury',now);
+  if(rx)items.push({date:rx.start,t:rx.start<=now?'Merkür geri hareket (sürüyor)':'Merkür geri hareket',s:`${dayMonth(rx.start)} – ${dayMonth(rx.end)}: iletişimde ve planlarda yanlış anlaşılmalara dikkat`});
+  const nm=E.nextMoonPhase(0,now);
+  if(nm)items.push({date:nm.date,t:`Yeni Ay, ${LOC[nm.sign]}`,s:nm.sign===ch.ss?'Kendi burcunda yeni bir başlangıç':`${dayMonth(nm.date)}: ${HOUSE_THEME[E.houseOf(nm.lon,chart.houses.cusps)-1]} için niyet zamanı`});
+  const fm=E.nextMoonPhase(180,now);
+  if(fm)items.push({date:fm.date,t:`Dolunay, ${LOC[fm.sign]}`,s:`${dayMonth(fm.date)}: ${HOUSE_THEME[E.houseOf(fm.lon,chart.houses.cusps)-1]} alanında bir şey olgunlaşıyor`});
+  if(cyc.sun.sign!==ch.ss){const d=E.nextSunIngress(SIGNS.indexOf(ch.ss),now);if(d)items.push({date:d,t:`${ch.ss} mevsimi başlıyor`,s:`${dayMonth(d)}: yıl içinde kendine en yakın hissettiğin dönem`});}
+  items.sort((a,b)=>a.date-b.date);
+  const shown=[...personal,...items.slice(0,5-personal.length)].sort((a,b)=>a.date-b.date);
+  $('cy-next').innerHTML=shown.map(i=>`<div class="row"><div><div class="t">${esc(i.t)}</div><div class="s">${esc(i.s)}</div></div><span class="date">${monthYear(i.date)}</span></div>`).join('');
+
+  // Uzun döngüler
+  const L=[cyc.saturn,cyc.jupiter,cyc.northNode].map(c=>({c,h:E.houseOf(c.lon,chart.houses.cusps)}));
+  const longTxt={saturn:'sorumluluk ve yeniden yapılanma',jupiter:'büyüme ve fırsat',northNode:'kolektif yön ve gelişim'};
+  $('cy-long').innerHTML=L.map(({c,h})=>`<div class="row"><div><div class="t">${c.name} ${LOC[c.sign]}${c.retrograde?'<span class="rx">Rx</span>':''}</div><div class="s">Haritanın ${h}. evinde ${longTxt[c.key]}: ${HOUSE_THEME[h-1]}</div></div><span class="date">${monthYear(c.start)} – ${monthYear(c.end)}</span></div>`).join('');
 }
 
-// Uyumluluk AI analizi
-let compatChartB = null;
-
-async function loadCompatAI() {
-  if (!userChart || !compatChartB) return;
-  const btn = document.getElementById('ai-compat-btn');
-  const icon = document.getElementById('ai-compat-icon');
-  const lbl = document.getElementById('ai-compat-btn-lbl');
-  const txt = document.getElementById('ai-compat-text');
-
-  btn.disabled = true;
-  icon.style.animation = 'ldSpin 1s linear infinite';
-  lbl.textContent = 'Analiz ediliyor…';
-  txt.style.opacity = '0.4';
-
-  const prompt = `Sen bir ilişki astrologusun. Aşağıdaki iki kişinin doğum haritalarını karşılaştırarak uyumlarını analiz et.
-
-Kişi A (${userChart.name}):
-- Güneş: ${userChart.ss} · Ay: ${userChart.ms} · Yükselen: ${userChart.as}
-
-Kişi B (${compatChartB.name}):
-- Güneş: ${compatChartB.ss} · Ay: ${compatChartB.ms} · Yükselen: ${compatChartB.as}
-
-Şunları analiz et ve Türkçe yaz:
-1. Bu iki kişinin temel dinamiği (1 cümle)
-2. En güçlü yönleri — nerede uyum sağlarlar (2 cümle)
-3. Potansiyel sürtüşme noktaları — nerede zorluk yaşarlar (2 cümle)
-4. Uzun vadeli potansiyel (1 cümle)
-
-Derin, psikolojik ve dürüst ol. Klişe kaçın. Sadece Türkçe.`;
-
-  try {
-    const result = await callClaude(prompt);
-    txt.textContent = result;
-    txt.style.opacity = '1';
-    lbl.textContent = 'Yenile';
-    icon.style.animation = '';
-  } catch (e) {
-    txt.textContent = 'Analiz yüklenemedi. Tekrar dene.';
-    txt.style.opacity = '1';
-    lbl.textContent = 'Analiz et';
-    icon.style.animation = '';
-  }
-
-  btn.disabled = false;
-}
-
-function resetCompat(){
-  compatChartB = null;
-  document.getElementById('uyum-form').style.display='block';
-  document.getElementById('uyum-result').style.display='none';
-  document.getElementById('score-bar').style.width='0%';
-  document.getElementById('ai-compat-text').textContent='İki kişinin haritasını karşılaştırarak derin bir uyum analizi almak için butona bas.';
-  document.getElementById('ai-compat-btn-lbl').textContent='Analiz et';
-  document.getElementById('ai-compat-icon').style.animation='';
-  // Form alanlarını temizle
-  document.getElementById('b-name').value='';
-  document.getElementById('b-date').value='';
-  renderSavedProfiles();
-}
+boot();
 </script>
 </body>
 </html>
