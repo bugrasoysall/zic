@@ -13,7 +13,7 @@ cd "$TMP"
 git init -q -b gh-pages
 git add -A
 git -c user.name="$(git -C "$OLDPWD" config user.name)" -c user.email="$(git -C "$OLDPWD" config user.email)" commit -q -m "Web yayını (main $SHA)"
-git push -q -f "$(git -C "$OLDPWD" remote get-url origin)" gh-pages
+git -c http.postBuffer=524288000 push -q -f "$(git -C "$OLDPWD" remote get-url origin)" gh-pages
 cd - >/dev/null
 rm -rf "$TMP"
 echo "Yayına gönderildi (main $SHA). GitHub Pages 1-2 dakikada günceller."
