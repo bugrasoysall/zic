@@ -20,12 +20,14 @@ import { color, font, highlightCorners, space } from '../../theme';
  * "Sende nasıl görünür" ve "Büyüme yönün" kartları dokununca uzun metni açar. Premium şimdilik yalnız görünüm.
  */
 export default function GezegenDetay() {
-  const { key } = useLocalSearchParams<{ key: string }>();
+  const { key, geri } = useLocalSearchParams<{ key: string; geri?: string }>();
   const data = useBirthChart();
   if (!data) return <View style={styles.screen} />;
   const k = String(key);
-  if (!isDetailKey(k)) return <NotFound />;
-  return <Detail d={planetDetail(data.chart, k)} chart={data.chart} />;
+  // Kişilik'teki soru kartlarından gelindiyse geri düğmesi "‹ Kişilik"
+  const back = geri === 'kisilik' ? { label: 'Kişilik', fallback: '/kisilik' } : { label: 'Harita', fallback: '/harita' };
+  if (!isDetailKey(k)) return <NotFound back={back} />;
+  return <Detail d={planetDetail(data.chart, k)} chart={data.chart} back={back} />;
 }
 
 const SCENE = { W: 390, H: 280 };
@@ -54,7 +56,9 @@ function Scene({ d, chart, width }: { d: PlanetDetail; chart: Chart; width: numb
   );
 }
 
-function Detail({ d, chart }: { d: PlanetDetail; chart: Chart }) {
+type Back = { label: string; fallback: string };
+
+function Detail({ d, chart, back }: { d: PlanetDetail; chart: Chart; back: Back }) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const t = d.text;
@@ -62,7 +66,7 @@ function Detail({ d, chart }: { d: PlanetDetail; chart: Chart }) {
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
       <View>
         <Scene d={d} chart={chart} width={width} />
-        <BackPill label="Harita" fallback="/harita" style={[styles.backFloat, { top: insets.top + 4 }]} />
+        <BackPill label={back.label} fallback={back.fallback} style={[styles.backFloat, { top: insets.top + 4 }]} />
       </View>
 
       {/* Kimlik */}
@@ -168,11 +172,11 @@ function ExpandCard({ title, text }: { title: string; text: string }) {
   );
 }
 
-function NotFound() {
+function NotFound({ back }: { back: Back }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 4, paddingHorizontal: space.screenX, gap: space.m }]}>
-      <BackPill label="Harita" fallback="/harita" />
+      <BackPill label={back.label} fallback={back.fallback} />
       <AppText variant="Heading/L">Bu gezegen bulunamadı</AppText>
     </View>
   );

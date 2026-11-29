@@ -1,0 +1,276 @@
+{
+  "surum": "1.0.0",
+  "alanlar": {
+    "ask": {
+      "ad": "Aşkta",
+      "kaynak": "venus",
+      "kaynakAd": "Venüs",
+      "not": "Venüs burcuna göre.",
+      "burclar": {
+        "koc": {
+          "kisa": "Hızla tutuşur, sevgini açıkça gösterirsin.",
+          "metin": "İlgini çeken birine ilk adımı atmaktan çekinmezsin; sevgi senin için heyecan ve canlılık demek. Belirsizlik ve uzun bekleyişler seni çabuk yorar.",
+          "ipucu": "Heyecan azaldığında bağın bittiğini değil, derinleşmeye başladığını düşünmeyi dene."
+        },
+        "boga": {
+          "kisa": "Yavaş açılır, sadakatle bağlanırsın.",
+          "metin": "Güveni zamanla kurarsın; dokunuş, emek ve süreklilik senin sevgi dilin. Bir kez bağlandığında kolay kolay vazgeçmezsin.",
+          "ipucu": "Değişime direnmek yerine, ilişkinin birlikte büyümesine alan aç."
+        },
+        "ikizler": {
+          "kisa": "Konuşarak, merakla yakınlaşırsın.",
+          "metin": "Seni en çok zihnini uyandıran biri çeker; sohbet, şakalaşma ve birlikte keşfetmek bağını besler. Tekdüzelik ilgini hızla dağıtabilir.",
+          "ipucu": "Hafiflik kadar derin konuşmalara da yer açtığında bağın güçlenir."
+        },
+        "yengec": {
+          "kisa": "Koruyan, şefkatli bir sevgi verirsin.",
+          "metin": "Sevdiklerine bir yuva hissi sunarsın; güvende hissetmek senin için her şeyden önce gelir. Kırıldığında içine kapanabilirsin.",
+          "ipucu": "İhtiyacını sezdirmek yerine açıkça söylemek yakınlığı kolaylaştırır."
+        },
+        "aslan": {
+          "kisa": "Cömertçe sever, görülmek istersin.",
+          "metin": "Sevgini sıcak ve gösterişli biçimde ifade edersin; takdir edilmek seni çiçek gibi açar. İlgi azaldığında incinebilirsin.",
+          "ipucu": "Takdiri dışarıdan beklemek kadar kendine vermek de seni özgürleştirir."
+        },
+        "basak": {
+          "kisa": "Küçük jestlerle, emekle seversin.",
+          "metin": "Sevgini sözlerden çok yardım ve özenle gösterirsin; ihtiyacı söylenmeden fark edersin. Kusur aramaya kayabilirsin.",
+          "ipucu": "Mükemmel olanı değil, gerçek olanı sevmeye izin ver; kendine de."
+        },
+        "terazi": {
+          "kisa": "Uyum arar, zarafetle yakınlaşırsın.",
+          "metin": "İlişki senin için bir ortaklık; denge, nezaket ve güzellik bağını besler. Çatışmadan kaçmak için kendi isteğini erteleyebilirsin.",
+          "ipucu": "Hayır demek de uyumun bir parçası; kendi sesine de yer aç."
+        },
+        "akrep": {
+          "kisa": "Derin ve tutkulu bağlanırsın.",
+          "metin": "Yüzeysel ilişkiler sana yetmez; tam güven ve derin yakınlık ararsın. Kırıldığında kendini korumaya alabilirsin.",
+          "ipucu": "Kontrolü biraz bırakmak, güvenin büyümesine yer açar."
+        },
+        "yay": {
+          "kisa": "Özgürce, birlikte keşfederek seversin.",
+          "metin": "Seni büyüten, ufkunu açan biriyle bağlanırsın; yol arkadaşlığı ve mizah önemli. Kısıtlanmış hissettiğinde uzaklaşabilirsin.",
+          "ipucu": "Özgürlüğü ve bağlılığı birbirinin karşıtı değil, ortağı gibi düşün."
+        },
+        "oglak": {
+          "kisa": "Ciddiye alır, kalıcı olanı kurarsın.",
+          "metin": "Sevgiyi sözden çok sorumluluk ve süreklilikle gösterirsin; güven yavaş ama sağlam kurulur. Duygularını göstermekte çekingen kalabilirsin.",
+          "ipucu": "Kırılganlığını göstermek seni zayıf değil, ulaşılabilir kılar."
+        },
+        "kova": {
+          "kisa": "Arkadaşlıkla başlayan, özgür bir bağ.",
+          "metin": "Seni anlayan ve alanına saygı duyan biriyle rahat edersin; alışılmadık ilişkiler sana yabancı değil. Duygusal yakınlıkta mesafeli kalabilirsin.",
+          "ipucu": "Mesafe kadar yakınlığa da izin verdiğinde bağın derinleşir."
+        },
+        "balik": {
+          "kisa": "Sınırsız şefkatle, romantik seversin.",
+          "metin": "Sevdiğin kişiyle ruhsal bir bağ hissetmek istersin; şefkatin ve hayal gücün güçlü. Karşındakini idealleştirip hayal kırıklığı yaşayabilirsin.",
+          "ipucu": "Karşındakini olduğu gibi görmek, sevgini daha sağlam bir zemine taşır."
+        }
+      }
+    },
+    "is": {
+      "ad": "İşte",
+      "kaynak": "mc",
+      "kaynakAd": "MC",
+      "not": "MC (tepe noktası) burcuna göre. Doğum saati yoksa Güneş burcu kullanılır.",
+      "yedek": "gunes",
+      "burclar": {
+        "koc": {
+          "kisa": "Öncülük ettiğin yerde parlarsın.",
+          "metin": "Kendi kararlarını verebildiğin, hızlı ve hareketli ortamlarda enerjin yükselir. Yavaş ilerleyen süreçler sabrını zorlayabilir.",
+          "ipucu": "Başlattığın işleri bitirecek bir düzen kurmak, enerjini kalıcı başarıya çevirir."
+        },
+        "boga": {
+          "kisa": "Sabırla, somut değer üretirsin.",
+          "metin": "Elle tutulur sonuçlar ve güvenli bir zemin sana iyi gelir; istikrarlı emekle sağlam işler kurarsın. Ani değişikliklere uyum sağlamak zaman alabilir.",
+          "ipucu": "Esnek kalmayı küçük adımlarla denemek sağlamlığını azaltmaz."
+        },
+        "ikizler": {
+          "kisa": "Fikirleri ve insanları birbirine bağlarsın.",
+          "metin": "Yazmak, konuşmak, öğretmek ya da insanları bir araya getirmek seni besler. Çok şeye aynı anda ilgi duyup dağılabilirsin.",
+          "ipucu": "Merakını birkaç ana hedefe toplamak etkini büyütür."
+        },
+        "yengec": {
+          "kisa": "İnsanlara özen gösteren işlerde güçlüsün.",
+          "metin": "Güvenli bir ortam kurduğun, ekibini sahiplendiğin yerlerde verimli olursun. Eleştiriyi kişisel algılayabilirsin.",
+          "ipucu": "Duygularını ciddiye alırken geri bildirimi işe dair görmek seni rahatlatır."
+        },
+        "aslan": {
+          "kisa": "Görünür, yaratıcı rollerde parlarsın.",
+          "metin": "Yaratıcılığını ve liderliğini gösterebildiğin işler seni canlı tutar. Takdir görmediğinde motivasyonun düşebilir.",
+          "ipucu": "Başarını başkalarının alkışından bağımsız ölçmek seni güçlendirir."
+        },
+        "basak": {
+          "kisa": "Ayrıntıda ustalaşır, işi düzeltirsin.",
+          "metin": "Sistem kurmak, iyileştirmek ve titiz çalışmak senin alanın; güvenilir biri olarak bilinirsin. Kusursuzluk arayışı seni yorabilir.",
+          "ipucu": "Yeterince iyi olanı tamamlanmış saymak enerjini korur."
+        },
+        "terazi": {
+          "kisa": "Uzlaştırır, estetikle çalışırsın.",
+          "metin": "İş birliği, tasarım, arabuluculuk ya da insan ilişkileri gerektiren işlerde güçlüsün. Karar verirken fazla tartabilirsin.",
+          "ipucu": "Herkesi memnun etmek yerine doğru olanı seçmek saygınlığını artırır."
+        },
+        "akrep": {
+          "kisa": "Derine iner, dönüştürürsün.",
+          "metin": "Araştırmak, zor durumları yönetmek ve görünmeyeni ortaya çıkarmak sana uygun. Kontrolü paylaşmakta zorlanabilirsin.",
+          "ipucu": "Güvendiğin insanlara yetki vermek gücünü azaltmaz, çoğaltır."
+        },
+        "yay": {
+          "kisa": "Anlam arar, ufuk açarsın.",
+          "metin": "Öğretmek, seyahat, yayıncılık ya da büyük fikirlerle çalışmak seni besler. Rutin ve ayrıntı seni sıkabilir.",
+          "ipucu": "Büyük vizyonunu küçük, takip edilebilir adımlara bölmek onu gerçeğe taşır."
+        },
+        "oglak": {
+          "kisa": "Hayali sabırla somuta çevirirsin.",
+          "metin": "Uzun vadeli hedefler koyup disiplinle ilerlersin; zamanla saygın bir yere ulaşırsın. İşi hayatının merkezine koyup dinlenmeyi unutabilirsin.",
+          "ipucu": "Başarıyı yalnızca sonuçla değil, yolda kendine iyi davranmakla da ölç."
+        },
+        "kova": {
+          "kisa": "Yenilikçi fikirlerle fark yaratırsın.",
+          "metin": "Teknoloji, topluluk ya da toplumsal fayda içeren alanlarda özgün bakışınla öne çıkarsın. Katı hiyerarşilere uymakta zorlanabilirsin.",
+          "ipucu": "Fikrini anlatırken karşındakinin hızını gözetmek değişimi kolaylaştırır."
+        },
+        "balik": {
+          "kisa": "Hayal gücü ve şefkatle çalışırsın.",
+          "metin": "Sanat, iyileştirme ya da insanlara yardım içeren işlerde ilham verirsin. Net sınırlar olmadığında yorulabilirsin.",
+          "ipucu": "Hayallerine bir takvim eklemek onları görünür kılar."
+        }
+      }
+    },
+    "dostluk": {
+      "ad": "Dostlukta",
+      "kaynak": "ev11",
+      "kaynakAd": "11. ev",
+      "not": "11. ev başlangıç burcuna göre. Doğum saati yoksa Ay burcu kullanılır.",
+      "yedek": "ay",
+      "burclar": {
+        "koc": {
+          "kisa": "Enerji veren, harekete geçiren bir dostsun.",
+          "metin": "Arkadaşlarını yeni şeyler denemeye teşvik eder, ilk adımı sen atarsın. Sabırsızlığın zaman zaman kırgınlık yaratabilir.",
+          "ipucu": "Dinlemek için biraz yavaşlamak dostluklarını derinleştirir."
+        },
+        "boga": {
+          "kisa": "Sadık ve güvenilir bir dostsun.",
+          "metin": "Az ama uzun soluklu dostluklar kurarsın; sofra, sohbet ve sakin anlar bağını besler. Değişen dostluklara uyum sağlamak zaman alabilir.",
+          "ipucu": "Yeni insanlara da biraz alan açmak çevreni zenginleştirir."
+        },
+        "ikizler": {
+          "kisa": "Geniş ve hareketli bir çevren olur.",
+          "metin": "Farklı insanlarla kolayca bağ kurar, grupları birbirine bağlarsın. Bazı dostlukların yüzeyde kalabilir.",
+          "ipucu": "Birkaç dostlukta derinleşmeye zaman ayırmak sana iyi gelir."
+        },
+        "yengec": {
+          "kisa": "Dostlarını ailen gibi sahiplenirsin.",
+          "metin": "Dostlarına sıcak bir yuva sunarsın; zor günlerinde yanlarındasın. Kırıldığında içine çekilebilirsin.",
+          "ipucu": "Kırgınlığını erken söylemek bağı korur."
+        },
+        "aslan": {
+          "kisa": "Cömert, neşeli ve sadık bir dostsun.",
+          "metin": "Arkadaşlarını kutlamayı, onları öne çıkarmayı seversin; çevrende bir sıcaklık merkezi olursun. Görülmediğinde incinebilirsin.",
+          "ipucu": "İhtiyacını açıkça söylemek beklentinin kırgınlığa dönüşmesini önler."
+        },
+        "basak": {
+          "kisa": "Yardıma koşan, pratik bir dostsun.",
+          "metin": "Dostlarının sorunlarına somut çözümler üretirsin; güvenilirliğin herkesçe bilinir. Eleştirin bazen fazla keskin gelebilir.",
+          "ipucu": "Çözüm sunmadan önce sadece dinlemeyi dene."
+        },
+        "terazi": {
+          "kisa": "Uyumlu, zarif ve adil bir dostsun.",
+          "metin": "İnsanları bir araya getirir, gerginlikleri yumuşatırsın. Herkesle iyi geçinmeye çalışırken kendi fikrini saklayabilirsin.",
+          "ipucu": "Dürüst bir anlaşmazlık da dostluğu güçlendirebilir."
+        },
+        "akrep": {
+          "kisa": "Az ama sarsılmaz bağlar kurarsın.",
+          "metin": "Güveni zor verirsin; verdiğinde ise sonuna kadar yanındasın. Güvenin sarsıldığında bu seni derinden etkiler.",
+          "ipucu": "Herkeste aynı derinliği aramadan farklı yakınlıklara da yer ver."
+        },
+        "yay": {
+          "kisa": "Macera ve kahkaha dolu dostluklar.",
+          "metin": "Farklı kültürlerden, farklı düşüncelerden insanlarla bağ kurmayı seversin. Uzun aralıklarla ortadan kaybolabilirsin.",
+          "ipucu": "Küçük ama düzenli temaslar uzak dostlukları canlı tutar."
+        },
+        "oglak": {
+          "kisa": "Zamanla kanıtlanmış dostluklar.",
+          "metin": "Arkadaşlığa ciddiyetle yaklaşır, söz verdiğinde tutarsın. Duygularını açmakta çekingen kalabilirsin.",
+          "ipucu": "Dostlarına ne hissettiğini söylemek bağı ısıtır."
+        },
+        "kova": {
+          "kisa": "Ortak fikirler etrafında bağlar kurarsın.",
+          "metin": "Aynı değerleri paylaştığın insanlarla, topluluklar içinde rahat edersin. Bire bir yakınlıkta mesafeli kalabilirsin.",
+          "ipucu": "Bir dostuna tek başına zaman ayırmak bağını kişiselleştirir."
+        },
+        "balik": {
+          "kisa": "Şefkatli, sezgisel bir dostsun.",
+          "metin": "Dostlarının söylemediğini hisseder, onları yargılamadan dinlersin. Başkalarının yükünü üstlenip yorulabilirsin.",
+          "ipucu": "Yardım ederken kendi sınırlarını da korumayı unutma."
+        }
+      }
+    }
+  },
+  "mizac": {
+    "hesap": {
+      "puanlar": "Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn, Uranüs, Neptün, Plüton ve (doğum saati varsa) Yükselen: her biri 1 puan.",
+      "enerji": "dışa = (ateş + hava) / toplam",
+      "karar": "mantık = (hava + toprak) / toplam",
+      "tempo": "sürdürür = (sabit + 0.5 × değişken) / toplam",
+      "esik": "0.45 altı sol kutup, 0.55 üstü sağ kutup, arası dengeli"
+    },
+    "olcekler": {
+      "enerji": {
+        "sol": "İçe dönük",
+        "sag": "Dışa dönük",
+        "ozet": {
+          "sol": "Daha çok içine dönük",
+          "sag": "Daha çok dışa dönük",
+          "denge": "İçe ve dışa dengeli"
+        },
+        "metin": {
+          "sol": "Enerjini yalnız ya da az kişiyle geçirdiğin zamanlarda toplarsın. Düşünmeden önce hissetmeye, konuşmadan önce tartmaya ihtiyaç duyarsın.",
+          "sag": "Enerjini insanlarla, hareketle ve yeni deneyimlerle toplarsın. Düşüncelerin konuşurken netleşir.",
+          "denge": "Bazen kalabalık, bazen yalnızlık iyi gelir; ortama göre kolayca ayar yaparsın."
+        }
+      },
+      "karar": {
+        "sol": "Sezgi",
+        "sag": "Mantık",
+        "ozet": {
+          "sol": "sezgiyle karar veren biri",
+          "sag": "mantıkla karar veren biri",
+          "denge": "hem sezgiyle hem mantıkla karar veren biri"
+        },
+        "metin": {
+          "sol": "Kararlarını çoğu zaman içinden gelen bir hisle verirsin. Gerekçeyi sonradan bulsan da ilk sezgin genellikle yolu gösterir.",
+          "sag": "Kararlarını gerekçelere, bilgiye ve somut verilere dayandırırsın. Tartmadan atılmak sana pek göre değil.",
+          "denge": "Önce hissedip sonra tartarsın; sezgini ve aklını birlikte kullanırsın."
+        }
+      },
+      "tempo": {
+        "sol": "Hızlı başlar",
+        "sag": "Sabırla sürdürür",
+        "ozet": null,
+        "metin": {
+          "sol": "Yeni başlangıçlar seni canlandırır; ilk adımı atmakta zorlanmazsın. Uzun süreçlerde ilgini korumak için çeşitlilik ararsın.",
+          "sag": "Başladığını sonuna kadar götürmek senin gücün. Acele etmeden, adım adım ilerlersin.",
+          "denge": "Hem yeni şeyleri başlatabilir hem de gerektiğinde sabırla sürdürebilirsin."
+        }
+      }
+    },
+    "baslikKurali": "{enerji.ozet}, {karar.ozet}  →  ör. \"Daha çok içine dönük, sezgiyle karar veren biri\""
+  },
+  "isikGolge": {
+    "kural": {
+      "isik": "gucluYanlar[0]: gunes, ay, yukselen, merkur, venus, mars (yükselen yoksa jupiter)",
+      "golge": "golgeTaraf[0]: gunes, ay, mars"
+    },
+    "not": "Aynı metin iki kez çıkarsa sıradaki maddeyi al."
+  },
+  "portre": {
+    "kart": {
+      "baslik": "Kişisel portren",
+      "bos": "Üç burcunun birlikte nasıl çalıştığını anlatan, sana özel bir okuma.",
+      "dugme": "Portreni oluştur"
+    },
+    "not": "Portre ve 3 kelimelik özü kisilik.tr.json → sentez.sistem_istemi ile Supabase Edge Function üretir; istemci Claude API çağırmaz. Üretilene kadar kartta \"bos\" metni ve başlık olarak \"Portreni oluştur\" görünür."
+  }
+}

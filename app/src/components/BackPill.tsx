@@ -7,7 +7,7 @@ import { AppText } from './AppText';
 export function BackPill({ label, fallback, style }: { label: string; fallback: string; style?: StyleProp<ViewStyle> }) {
   const back = () => (router.canGoBack() ? router.back() : router.replace(fallback as never));
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${label}'ya dön`} onPress={back} style={({ pressed }) => [styles.pill, style, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={`${label} sayfasına dön`} onPress={back} style={({ pressed }) => [styles.pill, style, pressed && styles.pressed]}>
       <AppText style={styles.text}>{`‹ ${label}`}</AppText>
     </Pressable>
   );
