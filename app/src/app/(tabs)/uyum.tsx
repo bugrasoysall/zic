@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,7 +26,14 @@ function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
   const insets = useSafeAreaInsets();
   const [people, setPeople] = useState<Person[] | null>(null);
   const [active, setActive] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
+  // Harita'daki "Kişi ekle" kısa yolu: /uyum?ekle=<zaman> ile gelir, kişi ekleme formunu açar
+  const { ekle } = useLocalSearchParams<{ ekle?: string }>();
+  const [adding, setAdding] = useState(!!ekle);
+  const [seenEkle, setSeenEkle] = useState(ekle);
+  if (ekle !== seenEkle) {
+    setSeenEkle(ekle);
+    if (ekle) setAdding(true);
+  }
 
   useEffect(() => {
     loadPeople().then((list) => {

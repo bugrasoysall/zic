@@ -1,324 +1,348 @@
 import { router } from 'expo-router';
-import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
-import { AppText, Button, ChartWheel, DecoWheel } from '../../components';
+import { AppText } from '../../components';
 import { BurcIkon, burcOf } from '../../components/burc';
-import { birthLine } from '../../data/birth';
-import { PLANET_INFO } from '../../data/content';
-import { aspectLine, degreeText, natalAspects, PLANETS, sunDescription, todayReading } from '../../data/reading';
+import { ELEMENT_AD, ELEMENT_RENK, denge, type Element } from '../../components/harita/harita-metin';
+import { GOK, carkOnizleme, gokKonum, gokSvg, IKON } from '../../components/harita/harita-svg';
+import { KartCentik, cardCorners } from '../../components/KartCentik';
+import { AY_UZUN } from '../../data/content';
+import { signDegree, type DetailKey } from '../../data/planet-detail';
+import { PLANETS, todayReading } from '../../data/reading';
 import { useBirthChart } from '../../data/use-birth-chart';
-import type { Body, BodyKey, Chart } from '../../engine';
-import { color, font, highlightCorners, minTouch, space } from '../../theme';
+import type { BodyKey, Chart } from '../../engine';
+import { color, font, space } from '../../theme';
 
-/** Ekran 5 · Harita — Figma "5 · Harita". Altında "Tüm haritayı gör" ile açılan gerçek çark ve listeler. */
+/**
+ * Ekran 5 · Harita — Figma "5 · Harita · yeni" (28:164).
+ * Sıra: doğduğun anın göğü (saat biliniyorsa) → Güneş burcun → Büyük üçlü → Bugün → Gezegenlerin (2 sütun) → Dengen → Haritanın tamamı.
+ * Kartlar detay sayfası açar (sağ alttaki çentik + ok): /gezegen/[key], /bugun, /harita-tamami. Dengen şimdilik bir yere gitmez.
+ */
 export default function Harita() {
   const data = useBirthChart();
   if (!data) return <View style={styles.screen} />;
-  return <HaritaContent name={data.birth.name} meta={birthLine(data.birth)} chart={data.chart} />;
+  return <HaritaContent name={data.birth.name} chart={data.chart} />;
 }
 
-function HaritaContent({ name, meta, chart }: { name: string; meta: string; chart: Chart }) {
+const GRID: Exclude<BodyKey, 'northNode'>[] = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+const openPlanet = (k: DetailKey) => router.push(`/gezegen/${k}`);
+const openFull = () => router.push('/harita-tamami');
+
+function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const scroll = useRef<ScrollViewInstance>(null);
-  const fullY = useRef(0);
   const [now] = useState(() => new Date());
   const [today] = useState(() => todayReading(chart, now));
-  const [open, setOpen] = useState(false);
-  const aspects = natalAspects(chart);
   const b = chart.bodies;
   const sun = b.sun.sign;
   const initial = (name || 'Z').charAt(0).toLocaleUpperCase('tr');
+  const sky = chart.timeKnown;
+  const skyH = (GOK.H * width) / GOK.W;
+  const bal = denge(PLANETS.map((k) => b[k].sign));
 
   return (
-    <ScrollView
-      ref={scroll}
-      style={styles.screen}
-      contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.top}>
-        <View style={[styles.deco, { top: Math.max(insets.top - 18, 12) }]} pointerEvents="none">
-          <DecoWheel />
-        </View>
+    <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 110 }} showsVerticalScrollIndicator={false}>
+      {sky ? <Sky chart={chart} width={width} height={skyH} /> : <View style={{ height: insets.top + 44 + 28 }} />}
 
-        <View style={[styles.head, { paddingTop: insets.top + 4 }]}>
-          <View style={styles.hello}>
-            <View style={styles.flex}>
-              <AppText style={styles.helloName}>{name ? `Merhaba, ${name}` : 'Merhaba'}</AppText>
-              <AppText variant="Label/M" tone="muted" style={styles.helloMeta}>
-                {meta}
-              </AppText>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Doğum bilgilerimi düzenle"
-              onPress={() => router.push('/dogum-bilgileri')}
-              style={styles.avatar}
-            >
-              <AppText tone="accent" style={styles.avatarText}>
-                {initial}
-              </AppText>
-            </Pressable>
+      {/* Üst bar: profil + kısa yollar */}
+      <View style={[styles.bar, { top: insets.top + 4 }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Doğum bilgilerimi düzenle" onPress={() => router.push('/dogum-bilgileri')} style={styles.profile}>
+          <View style={styles.avatar}>
+            <AppText style={styles.avatarText}>{initial}</AppText>
           </View>
-
-          <View style={styles.hero}>
-            <AppText variant="Body/M" tone="muted" style={styles.regular}>
-              Güneş burcun
-            </AppText>
-            <AppText variant="Display/Sign" tone="accent" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} accessibilityRole="header">
-              {sun}
-            </AppText>
-            <AppText variant="Body/M" style={[styles.regular, styles.desc]}>
-              {sunDescription(chart)}
-            </AppText>
-          </View>
-        </View>
-
-        <View style={styles.triad}>
-          <TriadCell label="Güneş" sign={sun} deg={degreeText(b.sun.lon)} />
-          <TriadCell label="Ay" sign={b.moon.sign} deg={degreeText(b.moon.lon)} divider />
-          <TriadCell
-            label={chart.timeKnown ? 'Yükselen' : 'Yükselen (tahmini)'}
-            sign={chart.angles.asc.sign}
-            deg={degreeText(chart.angles.asc.lon)}
-            divider
-            highlight
-          />
-        </View>
-
-        <View style={styles.today}>
-          <View style={styles.todayTop}>
-            <AppText variant="Heading/M" tone="onAccent" style={styles.todayTitle}>
-              Bugün
-            </AppText>
-            <AppText variant="Label/M" tone="onAccent" style={styles.semibold}>
-              {today.date}
-            </AppText>
-          </View>
-          <AppText tone="onAccent" style={styles.todayText}>
-            {today.text}
-          </AppText>
-          {open ? (
-            <AppText tone="onAccent" style={styles.todayText}>
-              {today.more}
+          {name ? (
+            <AppText numberOfLines={1} style={styles.userName}>
+              {name}
             </AppText>
           ) : null}
-          <Button styleType="OnAccent" label={open ? 'Daha az göster' : 'Yorumu derinleştir'} onPress={() => setOpen((o) => !o)} />
-        </View>
-
-        <View style={styles.strong}>
-          <View style={styles.flex}>
-            <AppText variant="Label/S" tone="muted">
-              En güçlü açın
-            </AppText>
-            <AppText style={styles.strongText}>{aspects.length ? aspectLine(aspects[0]) : '—'}</AppText>
-          </View>
+        </Pressable>
+        <View style={styles.shortcuts}>
           <Pressable
             accessibilityRole="button"
-            onPress={() => scroll.current?.scrollTo({ y: fullY.current - insets.top - space.m, animated: true })}
-            style={styles.link}
+            accessibilityLabel="Kişi ekle"
+            onPress={() => router.navigate({ pathname: '/uyum', params: { ekle: String(Date.now()) } })}
+            style={({ pressed }) => [styles.iconBtn, pressed && styles.pressed]}
           >
-            <AppText variant="Button/M" tone="accent">
-              Tüm haritayı gör
-            </AppText>
+            <SvgXml xml={IKON.kisiEkle} width={22} height={22} />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Haritanın tamamı" onPress={openFull} style={({ pressed }) => [styles.iconBtn, pressed && styles.pressed]}>
+            <SvgXml xml={IKON.haritaTamami} width={22} height={22} />
           </Pressable>
         </View>
       </View>
 
-      {/* Tüm harita */}
-      <View style={styles.full} onLayout={(e) => (fullY.current = e.nativeEvent.layout.y)}>
-        <AppText variant="Heading/S" accessibilityRole="header" style={styles.sectionBig}>
-          Haritan
-        </AppText>
-        <View style={styles.wheel}>
-          <ChartWheel chart={chart} size={Math.min(width - space.xxl * 2, 360)} />
+      <View style={styles.content}>
+        {/* Güneş burcun */}
+        <View style={styles.hero}>
+          <AppText style={styles.heroLabel}>Güneş burcun</AppText>
+          <View style={styles.heroRow}>
+            <BurcIkon burc={burcOf(sun)} size={54} renk={color.accent} />
+            <AppText variant="Display/Sign" tone="accent" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} accessibilityRole="header" style={styles.heroSign}>
+              {sun}
+            </AppText>
+          </View>
         </View>
-        <AppText variant="Label/S" tone="muted" style={styles.center}>
-          {chart.timeKnown
-            ? `Ev sistemi: ${chart.houses.system === 'placidus' ? 'Placidus' : 'Whole Sign'}`
-            : 'Doğum saati girilmediği için evler ve yükselen tahminidir.'}
-        </AppText>
 
-        <AppText variant="Heading/S" accessibilityRole="header" style={styles.sectionTitle}>
-          Gezegenler
-        </AppText>
-        <View>
-          {PLANETS.map((k, i) => (
-            <PlanetRow key={k} k={k} p={b[k]} last={i === PLANETS.length - 1} />
+        {/* Büyük üçlü */}
+        <View style={styles.triad}>
+          <TriadCard k="sun" label="Güneş" sign={sun} lon={b.sun.lon} />
+          <TriadCard k="moon" label="Ay" sign={b.moon.sign} lon={b.moon.lon} />
+          <TriadCard k="asc" label="Yükselen" sign={chart.angles.asc.sign} lon={chart.angles.asc.lon} accent estimated={!chart.timeKnown} />
+        </View>
+
+        {/* Bugün */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint="Günün tam yorumunu açar"
+          onPress={() => router.push('/bugun')}
+          style={({ pressed }) => [styles.today, pressed && styles.pressed]}
+        >
+          <View style={styles.todayTop}>
+            <AppText style={styles.todayTitle}>Bugün</AppText>
+            <AppText style={styles.todayDate}>{`${now.getDate()} ${AY_UZUN[now.getMonth()]}, ${GUNLER[now.getDay()]}`}</AppText>
+          </View>
+          <AppText style={styles.todayText}>{today.text}</AppText>
+          <KartCentik sari />
+        </Pressable>
+
+        {/* Gezegenlerin */}
+        <View style={styles.sectionHead}>
+          <AppText accessibilityRole="header" style={styles.sectionTitle}>
+            Gezegenlerin
+          </AppText>
+          <AppText style={styles.sectionSub}>Dokun, sende nasıl çalıştığını oku</AppText>
+        </View>
+        <View style={styles.grid}>
+          {[0, 2, 4, 6].map((i) => (
+            <View key={i} style={styles.gridRow}>
+              {GRID.slice(i, i + 2).map((k) => (
+                <PlanetCard key={k} k={k} chart={chart} />
+              ))}
+            </View>
           ))}
         </View>
 
-        <AppText variant="Heading/S" accessibilityRole="header" style={[styles.sectionTitle, { marginTop: space.xxxl }]}>
-          Açılar
-        </AppText>
-        <View>
-          {aspects.length ? (
-            aspects.slice(0, 10).map((x, i, arr) => (
-              <View key={i} style={[styles.row, i === arr.length - 1 && styles.rowLast]}>
-                <AppText variant="Heading/XS" style={styles.flex}>
-                  {aspectLine(x)}
-                </AppText>
-                <AppText variant="Label/M" tone="muted" style={styles.semibold}>
-                  {x.asp.orb.toFixed(1)}° orb
-                </AppText>
-              </View>
-            ))
-          ) : (
-            <AppText variant="Body/S" tone="muted">
-              Belirgin bir açı yok.
-            </AppText>
-          )}
+        {/* Dengen (şimdilik bir yere gitmez; çentik kalır) */}
+        <View style={styles.sectionHead}>
+          <AppText accessibilityRole="header" style={styles.sectionTitle}>
+            Dengen
+          </AppText>
         </View>
-        <AppText variant="Body/S" tone="muted" style={styles.note}>
-          Açılar gezegenler arasındaki ilişkiyi gösterir. Üçgen ve sekstil akışı kolay enerjilerdir; kare ve karşıt zorlayıcı ama büyütücü gerilimler
-          yaratır; kavuşumda iki enerji birleşir.
-        </AppText>
+        <View style={styles.balance}>
+          <AppText style={styles.cardTitle}>{bal.baslik}</AppText>
+          <View style={styles.bar4}>
+            {bal.sira
+              .filter((e) => bal.say[e] > 0)
+              .map((e) => (
+                <View key={e} style={[styles.barSeg, { flex: bal.say[e], backgroundColor: ELEMENT_RENK[e] }]} />
+              ))}
+          </View>
+          <View style={styles.legend}>
+            {bal.sira.map((e: Element) => (
+              <View key={e} style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: ELEMENT_RENK[e] }]} />
+                <AppText style={styles.legendText}>{`${ELEMENT_AD[e]} ${bal.say[e]}`}</AppText>
+              </View>
+            ))}
+          </View>
+          <AppText style={styles.balanceText}>{bal.metin}</AppText>
+          <KartCentik />
+        </View>
+
+        {/* Haritanın tamamı */}
+        <Pressable accessibilityRole="button" onPress={openFull} style={({ pressed }) => [styles.full, pressed && styles.pressed]}>
+          <SvgXml
+            xml={carkOnizleme(chart.angles.asc.lon, PLANETS.map((k) => ({ lon: b[k].lon, vurgu: k === 'sun' })))}
+            width={96}
+            height={96}
+          />
+          <View style={styles.fullText}>
+            <AppText style={styles.cardTitle}>Haritanın tamamı</AppText>
+            <AppText style={styles.fullSub}>Çark, 12 ev ve gezegenlerin arasındaki açılar</AppText>
+          </View>
+          <KartCentik />
+        </Pressable>
       </View>
     </ScrollView>
   );
 }
 
-function TriadCell({ label, sign, deg, divider, highlight }: { label: string; sign: string; deg: string; divider?: boolean; highlight?: boolean }) {
+// ── Doğduğun anın göğü ──
+
+/** Güneş/Ay'ın gökteki hâli: Yükselen'den ekliptik boyunca kaç derece yukarıda olduğuna göre. */
+function skyState(asc: number, lon: number) {
+  const d = (((asc - lon) % 360) + 360) % 360;
+  if (d > 180) return 'ufkun altında';
+  if (d < 30) return 'yeni doğmuş';
+  if (d > 150) return 'batmak üzere';
+  return 'gökyüzünde';
+}
+
+const LABEL_W = 132;
+const LABEL_H = 36;
+
+function Sky({ chart, width, height }: { chart: Chart; width: number; height: number }) {
+  const s = width / GOK.W;
+  const asc = chart.angles.asc.lon;
+  const { sun, moon } = chart.bodies;
+  const g = gokKonum(asc, sun.lon);
+  const a = gokKonum(asc, moon.lon);
+  const items = [
+    { key: 'sun', x: g.x, y: g.y, r: 24, label: `Güneş, ${skyState(asc, sun.lon)}`, value: `${sun.sign} ${signDegree(sun.lon)}` },
+    { key: 'asc', x: GOK.cx - GOK.R, y: GOK.hy, r: 10, label: 'Yükselen, doğu ufku', value: `${chart.angles.asc.sign} ${signDegree(asc)}` },
+    { key: 'moon', x: a.x, y: a.y, r: 16, label: `Ay, ${skyState(asc, moon.lon)}`, value: `${moon.sign} ${signDegree(moon.lon)}` },
+  ];
+  // Etiket öğenin sağında; ekranın sağına taşarsa solda. Üst üste binenler aşağı kaydırılır.
+  const placed = items
+    .map((it) => {
+      const x = it.x * s;
+      let left = x + it.r * s + 8;
+      let alignRight = false;
+      if (left + LABEL_W > width - 8) {
+        left = x - it.r * s - 8 - LABEL_W;
+        alignRight = true;
+      }
+      return { ...it, left, top: it.y * s - LABEL_H / 2, alignRight };
+    })
+    .sort((p, q) => p.top - q.top);
+  for (let i = 1; i < placed.length; i++) {
+    for (let j = 0; j < i; j++) {
+      const p = placed[j];
+      const q = placed[i];
+      const overlapX = q.left < p.left + LABEL_W && p.left < q.left + LABEL_W;
+      if (overlapX && q.top < p.top + LABEL_H) q.top = p.top + LABEL_H;
+    }
+  }
   return (
-    <View style={[styles.cell, divider && styles.cellDivider]}>
-      <AppText variant="Label/S" tone="muted">
-        {label}
-      </AppText>
-      <View style={styles.cellSignRow}>
-        <BurcIkon burc={burcOf(sign)} size={22} renk={highlight ? color.accent : color.text} />
-        <AppText tone={highlight ? 'accent' : 'text'} numberOfLines={1} adjustsFontSizeToFit style={styles.cellSign}>
-          {sign}
-        </AppText>
-      </View>
-      <AppText variant="Label/S" tone={highlight ? 'muted' : 'muted'}>
-        {deg}
-      </AppText>
+    <View style={{ width, height }}>
+      <SvgXml xml={gokSvg(asc, sun.lon, moon.lon)} width={width} height={height} />
+      {placed.map((p) => (
+        <View key={p.key} style={[styles.skyLabel, { left: p.left, top: p.top, width: LABEL_W }, p.alignRight && styles.skyLabelRight]}>
+          <AppText numberOfLines={1} style={styles.skyLabelSmall}>
+            {p.label}
+          </AppText>
+          <AppText numberOfLines={1} style={styles.skyLabelBig}>
+            {p.value}
+          </AppText>
+        </View>
+      ))}
     </View>
   );
 }
 
-/** Gezegen satırı: dokununca açıklaması açılır. */
-function PlanetRow({ k, p, last }: { k: BodyKey; p: Body; last: boolean }) {
-  const [open, setOpen] = useState(false);
-  const info = PLANET_INFO[k];
+// ── Kartlar ──
+
+function TriadCard({ k, label, sign, lon, accent, estimated }: { k: DetailKey; label: string; sign: string; lon: number; accent?: boolean; estimated?: boolean }) {
   return (
-    <View style={[styles.planet, last && styles.rowLast]}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen((o) => !o)}
-        style={[styles.row, styles.rowNoBorder]}
-      >
-        <View style={styles.flex}>
-          <View style={styles.planetName}>
-            <AppText variant="Heading/XS">{p.name}</AppText>
-            {p.retrograde ? (
-              <View style={styles.rx} accessibilityLabel="Geri hareket">
-                <AppText style={styles.rxText}>Rx</AppText>
-              </View>
-            ) : null}
+    <Pressable accessibilityRole="button" accessibilityLabel={`${label}, ${sign} ${signDegree(lon)}`} onPress={() => openPlanet(k)} style={({ pressed }) => [styles.triadCard, pressed && styles.pressed]}>
+      <AppText numberOfLines={1} style={styles.small}>
+        {label}
+      </AppText>
+      <BurcIkon burc={burcOf(sign)} size={30} renk={accent ? color.accent : color.text} />
+      <View style={styles.triadText}>
+        <AppText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[styles.triadSign, accent && { color: color.accent }]}>
+          {sign}
+        </AppText>
+        <AppText style={styles.small}>{estimated ? 'tahmini' : signDegree(lon)}</AppText>
+      </View>
+      <KartCentik />
+    </Pressable>
+  );
+}
+
+function PlanetCard({ k, chart }: { k: Exclude<BodyKey, 'northNode'>; chart: Chart }) {
+  const p = chart.bodies[k];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${p.name}, ${p.sign} ${signDegree(p.lon)}, ${p.house}. ev${p.retrograde ? ', geri hareket' : ''}`}
+      onPress={() => openPlanet(k)}
+      style={({ pressed }) => [styles.planet, pressed && styles.pressed]}
+    >
+      <View style={styles.planetHead}>
+        <AppText numberOfLines={1} style={styles.planetName}>
+          {p.name}
+        </AppText>
+        {p.retrograde ? (
+          <View style={styles.rx}>
+            <AppText style={styles.rxText}>Rx</AppText>
           </View>
-          <AppText variant="Body/S" tone="muted" style={styles.planetSub}>
-            {p.sign}, {p.house}. ev
-          </AppText>
-        </View>
-        <View style={styles.planetRight}>
-          <AppText variant="Label/M" tone="muted" style={styles.semibold}>
-            {degreeText(p.lon)}
-          </AppText>
-          <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" style={open ? styles.chevOpen : undefined} aria-hidden>
-            <Path d="M6 9l6 6 6-6" stroke={color.muted} strokeWidth={2} />
-          </Svg>
-        </View>
-      </Pressable>
-      {open ? (
-        <View style={styles.detail}>
-          <AppText variant="Body/M" tone="textSoft" style={styles.regular}>
-            {info.what}
-          </AppText>
-          <AppText variant="Label/S" tone="accent" style={styles.detailHead}>
-            {p.sign} burcunda, {p.house}. evde
-          </AppText>
-          <AppText variant="Body/M" tone="textSoft" style={styles.regular}>
-            {info.in(p.sign)}
-            {p.retrograde ? ' Doğduğunda geri hareket ediyordu: bu gezegenin temaları sende daha içe dönük ve düşünülerek yaşanır.' : ''}
-          </AppText>
-        </View>
-      ) : null}
-    </View>
+        ) : null}
+      </View>
+      <View style={styles.planetSign}>
+        <BurcIkon burc={burcOf(p.sign)} size={20} renk={color.accent} />
+        <AppText numberOfLines={1} style={styles.planetSignText}>{`${p.sign} ${signDegree(p.lon)}`}</AppText>
+      </View>
+      <AppText style={styles.small}>{`${p.house}. ev`}</AppText>
+      <KartCentik />
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
-  flex: { flex: 1 },
-  regular: { fontFamily: font.regular },
-  semibold: { fontFamily: font.semibold },
-  center: { textAlign: 'center', marginTop: space.s },
-  top: { overflow: 'hidden', paddingBottom: space.xxs },
-  deco: { position: 'absolute', right: -162 },
-  head: { paddingHorizontal: space.xxl },
-  hello: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: space.m },
-  helloName: { fontFamily: font.bold, fontSize: 17, lineHeight: 21 },
-  helloMeta: { fontFamily: font.regular, marginTop: 4 },
-  avatar: {
-    width: minTouch,
-    height: minTouch,
-    borderRadius: minTouch / 2,
-    borderWidth: 1.5,
-    borderColor: color.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: { fontFamily: font.blackItalic, fontSize: 16, lineHeight: 19 },
-  hero: { paddingTop: 40, gap: space.xs },
-  desc: { paddingTop: space.xs, maxWidth: 300 },
-  triad: {
-    marginTop: 30,
-    marginHorizontal: space.screenX,
-    paddingVertical: 14,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: color.line,
-    flexDirection: 'row',
-  },
-  cell: { flex: 1, gap: 2 },
-  cellDivider: { borderLeftWidth: 1, borderLeftColor: color.line, paddingLeft: 11 },
-  cellSign: { flexShrink: 1, fontFamily: font.extraboldItalic, fontSize: 20, lineHeight: 24 },
-  cellSignRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  today: { marginTop: 18, marginHorizontal: space.screenX, backgroundColor: color.accent, ...highlightCorners, padding: 20, paddingBottom: 18, gap: 10 },
-  todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  todayTitle: { fontSize: 24, lineHeight: 26 },
-  todayText: { fontFamily: font.medium, fontSize: 15, lineHeight: 23 },
-  strong: { marginTop: space.l, marginHorizontal: space.xxl, flexDirection: 'row', alignItems: 'center', gap: space.m },
-  strongText: { fontFamily: font.bold, fontSize: 16, lineHeight: 20, marginTop: 2 },
-  link: { minHeight: minTouch, justifyContent: 'center' },
-  full: { marginTop: 36, marginHorizontal: space.xxl },
-  sectionBig: { fontSize: 20, lineHeight: 24 },
-  wheel: { alignItems: 'center', marginTop: space.l },
-  sectionTitle: { marginTop: space.xxl, paddingBottom: space.s },
-  row: {
-    paddingVertical: 14,
-    borderTopWidth: 1,
-    borderTopColor: color.line,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: space.m,
-  },
-  rowNoBorder: { borderTopWidth: 0 },
-  rowLast: { borderBottomWidth: 1, borderBottomColor: color.line },
-  planet: { borderTopWidth: 1, borderTopColor: color.line },
-  planetName: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  planetSub: { marginTop: 3 },
-  planetRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  chevOpen: { transform: [{ rotate: '180deg' }] },
-  rx: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9, backgroundColor: color.accent2 },
-  rxText: { fontFamily: font.extraboldItalic, fontSize: 11, lineHeight: 14, color: color.bg },
-  detail: { paddingBottom: space.l },
-  detailHead: { fontFamily: font.bold, marginTop: 10, marginBottom: 4 },
-  note: { marginTop: space.m, lineHeight: 20 },
+  pressed: { opacity: 0.7 },
+
+  skyLabel: { position: 'absolute', gap: 1 },
+  skyLabelRight: { alignItems: 'flex-end' },
+  skyLabelSmall: { fontFamily: font.semibold, fontSize: 11, lineHeight: 14, color: color.muted },
+  skyLabelBig: { fontFamily: font.blackItalic, fontSize: 15, lineHeight: 19, color: color.text },
+
+  bar: { position: 'absolute', left: space.screenX, right: space.screenX, height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  profile: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
+  avatar: { width: 44, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: color.accent, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { fontFamily: font.blackItalic, fontSize: 16, lineHeight: 19, color: color.accent },
+  userName: { flexShrink: 1, fontFamily: font.bold, fontSize: 15, lineHeight: 19, color: color.text },
+  shortcuts: { flexDirection: 'row', gap: 8 },
+  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+
+  content: { paddingHorizontal: space.screenX },
+  hero: { paddingLeft: 4, paddingTop: 4, gap: 4 },
+  heroLabel: { fontFamily: font.regular, fontSize: 14, lineHeight: 22, color: color.muted },
+  heroRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  heroSign: { flexShrink: 1, lineHeight: 64 },
+
+  triad: { marginTop: 22, flexDirection: 'row', gap: 10 },
+  triadCard: { flex: 1, backgroundColor: color.surface, ...cardCorners, paddingTop: 16, paddingBottom: 18, paddingHorizontal: 14, gap: 8 },
+  triadText: { gap: 1 },
+  triadSign: { fontFamily: font.blackItalic, fontSize: 18, lineHeight: 22, color: color.text },
+  small: { fontFamily: font.medium, fontSize: 12, lineHeight: 16, color: color.muted },
+
+  today: { marginTop: 12, backgroundColor: color.accent, ...cardCorners, paddingTop: 20, paddingBottom: 22, paddingLeft: 20, paddingRight: 30, gap: 8 },
+  todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
+  todayTitle: { fontFamily: font.blackItalic, fontSize: 24, lineHeight: 26, letterSpacing: -0.24, color: color.onAccent },
+  todayDate: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.accentInk },
+  todayText: { fontFamily: font.medium, fontSize: 15, lineHeight: 22.5, color: color.onAccent },
+
+  sectionHead: { paddingLeft: 4, paddingTop: 26, paddingBottom: 12, gap: 3 },
+  sectionTitle: { fontFamily: font.extraboldItalic, fontSize: 18, lineHeight: 22.5, color: color.text },
+  sectionSub: { fontFamily: font.regular, fontSize: 13, lineHeight: 20, color: color.muted },
+
+  grid: { gap: 10 },
+  gridRow: { flexDirection: 'row', gap: 10 },
+  planet: { flex: 1, backgroundColor: color.surface, ...cardCorners, paddingVertical: 16, paddingLeft: 16, paddingRight: 22, gap: 10 },
+  planetHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  planetName: { flexShrink: 1, fontFamily: font.blackItalic, fontSize: 17, lineHeight: 20, color: color.text },
+  rx: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 9, backgroundColor: color.accent2 },
+  rxText: { fontFamily: font.extraboldItalic, fontSize: 10, lineHeight: 12, color: color.bg },
+  planetSign: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  planetSignText: { flexShrink: 1, fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.accent },
+
+  cardTitle: { fontFamily: font.blackItalic, fontSize: 19, lineHeight: 23, color: color.text },
+  balance: { backgroundColor: color.surface, ...cardCorners, paddingTop: 18, paddingBottom: 20, paddingLeft: 18, paddingRight: 30, gap: 12 },
+  bar4: { flexDirection: 'row', gap: 4 },
+  barSeg: { height: 14, borderRadius: 7 },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 6 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendDot: { width: 9, height: 9, borderRadius: 4.5 },
+  legendText: { fontFamily: font.semibold, fontSize: 13, lineHeight: 17, color: color.textSoft },
+  balanceText: { fontFamily: font.regular, fontSize: 13, lineHeight: 19, color: color.muted },
+
+  full: { marginTop: 12, backgroundColor: color.surface, ...cardCorners, paddingVertical: 16, paddingLeft: 16, paddingRight: 30, flexDirection: 'row', alignItems: 'center', gap: 16 },
+  fullText: { flex: 1, gap: 6 },
+  fullSub: { fontFamily: font.regular, fontSize: 13, lineHeight: 18, color: color.muted },
 });
