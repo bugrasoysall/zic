@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import library from '../../../../content/kisilik.tr.json';
 import { AppText } from '../../components';
+import { BurcIkon, BurcRozet, burcOf } from '../../components/burc';
 import { personalitySections, type LayerSection, type LayerText, type LayerTier, type PersonalityLibrary } from '../../data/personality';
 import { dominantElement } from '../../data/reading';
 import { useBirthChart } from '../../data/use-birth-chart';
@@ -40,9 +41,12 @@ function Content({ chart }: { chart: Chart }) {
         <AppText variant="Body/M" tone="muted" style={styles.regular}>
           Kişilik profilin
         </AppText>
-        <AppText variant="Display/Sign" tone="accent" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} accessibilityRole="header">
-          {sun}
-        </AppText>
+        <View style={styles.signRow}>
+          <AppText variant="Display/Sign" tone="accent" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} accessibilityRole="header" style={styles.flexShrink}>
+            {sun}
+          </AppText>
+          <BurcRozet burc={burcOf(sun)} size={56} />
+        </View>
         <AppText variant="Body/M" style={[styles.regular, styles.sub]}>
           {chart.timeKnown
             ? `Ay ${chart.bodies.moon.sign}, yükselen ${chart.angles.asc.sign}. ${dominantElement(chart)} elementi baskın.`
@@ -86,9 +90,12 @@ function Layer({ s }: { s: TextSection }) {
     <>
       <LayerLabel ad={s.ad} soru={s.soru} />
       <View style={styles.titleBlock}>
-        <AppText variant="Heading/L" tone="accent" accessibilityRole="header">
-          {s.burc}
-        </AppText>
+        <View style={styles.burcRow}>
+          <BurcIkon burc={burcOf(s.burc)} size={26} renk={color.accent} />
+          <AppText variant="Heading/L" tone="accent" accessibilityRole="header">
+            {s.burc}
+          </AppText>
+        </View>
         <AppText variant="Heading/M">{s.text.baslik}</AppText>
       </View>
       <LayerBody t={s.text} />
@@ -127,6 +134,7 @@ function Collapsible({ s, quiet, last }: { s: TextSection; quiet: boolean; last:
             {s.ad} · {s.soru}
           </AppText>
           <View style={styles.rowTitle}>
+            <BurcIkon burc={burcOf(s.burc)} size={quiet ? 18 : 22} renk={color.accent} />
             <AppText variant={quiet ? 'Heading/XS' : 'Heading/S'} tone="accent">
               {s.burc}
             </AppText>
@@ -238,6 +246,9 @@ const styles = StyleSheet.create({
   groupTitle: { paddingBottom: space.s },
   row: { borderTopWidth: 1, borderTopColor: color.line },
   rowHead: { minHeight: minTouch + 20, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: space.m },
-  rowTitle: { flexDirection: 'row', alignItems: 'baseline', gap: space.s, marginTop: 4 },
+  rowTitle: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: 4 },
+  signRow: { flexDirection: 'row', alignItems: 'center', gap: space.m },
+  flexShrink: { flexShrink: 1 },
+  burcRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
   rowBody: { paddingBottom: space.xxl, gap: space.m },
 });

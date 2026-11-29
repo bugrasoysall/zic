@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { color, font, radius } from '../theme';
 import { AppText } from './AppText';
+import { BurcIkon, burcOf } from './burc';
 
 /** Figma: SignCell — State=Default | Current (Güneş'in şu an bulunduğu burç sarı). */
 type Props = { name: string; dates: string; current?: boolean };
@@ -11,6 +12,7 @@ export function SignCell({ name, dates, current }: Props) {
       accessibilityLabel={current ? `${name}, ${dates}, Güneş şu an burada` : `${name}, ${dates}`}
       style={[styles.cell, current && styles.current]}
     >
+      <BurcIkon burc={burcOf(name)} size={22} renk={current ? color.onAccent : color.muted} />
       <AppText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} variant="Heading/XS" tone={current ? 'onAccent' : 'text'} style={[styles.name, current && styles.nameCurrent]}>
         {name}
       </AppText>

@@ -3,6 +3,7 @@ import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleShee
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { AppText, Button, Chip, CityField, DateTimeField, InputField } from '../../components';
+import { BurcIkon, burcOf } from '../../components/burc';
 import type { BirthInfo, CityKey } from '../../data/birth';
 import { compat, loadPeople, removePerson, upsertPerson, type Person } from '../../data/compat';
 import { useBirthChart } from '../../data/use-birth-chart';
@@ -109,7 +110,10 @@ function Result({ myName, chart, person, onDelete }: { myName: string; chart: Ch
             <AppText variant="Label/S" tone="muted">
               Sen
             </AppText>
-            <AppText style={styles.vsSign}>{r.aSun}</AppText>
+            <View style={styles.vsSignRow}>
+              <BurcIkon burc={burcOf(r.aSun)} size={22} />
+              <AppText style={styles.vsSign}>{r.aSun}</AppText>
+            </View>
           </View>
           <Svg width={64} height={28} viewBox="0 0 64 28" fill="none" aria-hidden>
             <Circle cx={22} cy={14} r={12} stroke={color.accent} strokeWidth={2} />
@@ -119,7 +123,10 @@ function Result({ myName, chart, person, onDelete }: { myName: string; chart: Ch
             <AppText variant="Label/S" tone="muted" numberOfLines={1}>
               {person.name}
             </AppText>
-            <AppText style={styles.vsSign}>{r.bSun}</AppText>
+            <View style={styles.vsSignRow}>
+              <AppText style={styles.vsSign}>{r.bSun}</AppText>
+              <BurcIkon burc={burcOf(r.bSun)} size={22} />
+            </View>
           </View>
         </View>
 
@@ -265,6 +272,7 @@ const styles = StyleSheet.create({
   vs: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   vsSide: { gap: 2, flex: 1 },
   vsRight: { alignItems: 'flex-end' },
+  vsSignRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   vsSign: { fontFamily: font.blackItalic, fontSize: 20, lineHeight: 24, color: color.text },
   score: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
   cats: { gap: space.m },

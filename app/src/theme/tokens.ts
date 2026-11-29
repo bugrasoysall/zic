@@ -21,6 +21,7 @@ export const color = {
   accent: '#E6FF2B', // Neon Sarı — ana vurgu
   accent2: '#9D6BFF', // Elektrik Mor — ikinci vurgu
   onAccent: '#150A2B', // sarı zemin üstündeki metin her zaman bg
+  accentInk: '#5B2BD9', // Figma color/accent-ink: sarı zemin üstünde ikincil vurgu metni (ör. tarih)
 } as const;
 
 export const radius = {

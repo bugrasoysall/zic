@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions, type Scro
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { AppText, Button, ChartWheel, DecoWheel } from '../../components';
+import { BurcIkon, burcOf } from '../../components/burc';
 import { birthLine } from '../../data/birth';
 import { PLANET_INFO } from '../../data/content';
 import { aspectLine, degreeText, natalAspects, PLANETS, sunDescription, todayReading } from '../../data/reading';
@@ -186,9 +187,12 @@ function TriadCell({ label, sign, deg, divider, highlight }: { label: string; si
       <AppText variant="Label/S" tone="muted">
         {label}
       </AppText>
-      <AppText tone={highlight ? 'accent' : 'text'} numberOfLines={1} adjustsFontSizeToFit style={styles.cellSign}>
-        {sign}
-      </AppText>
+      <View style={styles.cellSignRow}>
+        <BurcIkon burc={burcOf(sign)} size={22} renk={highlight ? color.accent : color.text} />
+        <AppText tone={highlight ? 'accent' : 'text'} numberOfLines={1} adjustsFontSizeToFit style={styles.cellSign}>
+          {sign}
+        </AppText>
+      </View>
       <AppText variant="Label/S" tone={highlight ? 'muted' : 'muted'}>
         {deg}
       </AppText>
@@ -283,7 +287,8 @@ const styles = StyleSheet.create({
   },
   cell: { flex: 1, gap: 2 },
   cellDivider: { borderLeftWidth: 1, borderLeftColor: color.line, paddingLeft: 11 },
-  cellSign: { fontFamily: font.extraboldItalic, fontSize: 20, lineHeight: 24 },
+  cellSign: { flexShrink: 1, fontFamily: font.extraboldItalic, fontSize: 20, lineHeight: 24 },
+  cellSignRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   today: { marginTop: 18, marginHorizontal: space.screenX, backgroundColor: color.accent, ...highlightCorners, padding: 20, paddingBottom: 18, gap: 10 },
   todayTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   todayTitle: { fontSize: 24, lineHeight: 26 },

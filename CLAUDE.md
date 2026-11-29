@@ -1,6 +1,6 @@
 # Zodia — Proje Rehberi
 
-Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulaması (The Pattern'dan ilham). Asıl kod Expo uygulaması (`app/`); web sürümü 28 Kasım 2026'dan beri https://bugrasoysall.github.io/zodia adresinde yayında (eski tek dosyalık `index.html` artık yayında değil, repoda yedek). Hedef: Google Play ve App Store.
+Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulaması (The Pattern'dan ilham). Asıl kod Expo uygulaması (`app/`); web sürümü 28 Kasım 2026'dan beri https://bugrasoysall.github.io/zodia adresinde yayında (eski tek dosyalık `index.html` artık yayında değil, repoda yedek). Hedef: önce App Store (her şey hazır olunca), Google Play sonra.
 
 ## Proje sahibi hakkında
 - Buğra, kıdemli grafik tasarımcı; yazılım deneyimi yok. Teknik terimleri kısaca açıkla, adımları tek tek ver.
@@ -25,6 +25,7 @@ Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulama
 | `muted` | `#BFAAF2` | Lavanta, ikincil metin ve etiketler |
 | `accent` | `#E6FF2B` | Neon Sarı, ana vurgu (burç adı, birincil buton, aktif sekme, "Bugün" bloğu) |
 | `accent2` | `#9D6BFF` | Elektrik Mor, ikinci vurgu (harita yayları, tarih etiketleri) |
+| `accentInk` | `#5B2BD9` | Figma `color/accent-ink`: sarı zemin üstünde ikincil vurgu metni (ör. etkin döngü kartındaki tarih) |
 Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 
 **Tipografi**
@@ -35,10 +36,15 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 
 **Şekil ve yerleşim**
 - Ekran yatay boşluğu 20–24 px. Kartlar 28 px, chip'ler 18 px, inputlar 16 px köşe yarıçapı; butonlar ve alt menü tam yuvarlak (pill).
-- "Bugün" / öne çıkan blok: sarı zemin, `28px 28px 28px 6px` köşeler (konuşma balonu hissi). Ekranda en fazla bir dolu sarı blok.
-- Her şeyi karta bölme: Güneş/Ay/Yükselen gibi gruplar ince `line` çizgilerle ayrılmış satırlar.
+- "Bugün" / öne çıkan blok: sarı zemin, `28px 28px 28px 6px` köşeler (konuşma balonu hissi). Detay sayfalarında en fazla bir dolu sarı blok. Liste ekranlarında etkin öğelerin kartları sarı olabilir.
+- Detay sayfalarında her şeyi karta bölme; gruplar ince line çizgileriyle ayrılır.
+- Liste ekranları kart listesi + ayrı detay sayfası mantığıyla çalışır; bu dil bütün ekranlar için geçerli. Liste kartında sağ alttaki çentik ve ok, kartın detay sayfası açtığını gösterir. Detay sayfalarının içi kartlara bölünmez, ince line çizgileriyle ayrılır.
 - Alt menü: 4 sekme (Harita, Kişilik, Uyum, Döngüler), ikonsuz kelimeler; aktif sekme sarı pill, 900 italik.
 - Dokunma alanları en az 44 px. Parıltı/gölge ve gradyan yok.
+
+**Burç ikonları:** Figma'daki BurcIkon (kalın italik çizgi, ana set; Figma 24:216) ve BurcRozet (Ay ısırığı rozeti, sadece vurgu anlarında; Figma 24:317). Uygulamada burç için Unicode karakter kullanma.
+- Kod: `app/src/components/burc/` (`burcSvg.ts` otomatik üretildi, elle düzenleme; `BurcIkon.tsx`; motorun burç adından anahtar `burcOf()`). Boyut: satır ve chip içinde 18–28 px, büyük başlık yanında 56 px.
+- Kullanıldığı yerler: Karşılama burç hücreleri (SignCell), Harita Güneş/Ay/Yükselen, Kişilik katman başlıkları ve satırları, Uyum skor paneli. BurcRozet şimdilik yalnız Kişilik'teki Güneş burcu başlığının yanında.
 
 **İkon: "Ay ısırığı" (B2), 28 Kasım 2026'da üretildi.** İtalik kalın Z; sağ üst köşesinden ay gibi bir "ısırık" alınmış, yanında Elektrik Mor (`#9D6BFF`) nokta. Mağaza ikonunda sarı zemin (`#E6FF2B`) üstünde Gece Moru Z; koyu zeminde sarı Z.
 - Paket: `~/Desktop/Claude/App Developer/Zodia/zodia-ikon-paketi/` (kaynak SVG'ler, ios, android, web, expo klasörleri; açıklama `BENIOKU.md`).
@@ -60,7 +66,7 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Expo SDK 58, TypeScript, Expo Router. Çalıştırma: `cd app && npx expo start`, iPhone'da Expo Go ile QR okut. Kontrol: `npx tsc --noEmit`, `npx expo lint`, `npm test`.
 - **Yayın (web):** `cd app && npm run yayinla` → `expo export --platform web` (app.json `experiments.baseUrl: "/zodia"`, `web.output: "single"`) + 404.html ve .nojekyll eklenir, `dist/` içeriği `gh-pages` dalına zorla gönderilir. GitHub Pages kaynağı `gh-pages` dalı (main değil). Önce main'i commit/push et.
 - Eski sitenin kayıtları (`zodia_chart`, `zodia_compat_profiles`; `dateV`/`timeV` biçimi) aynı adreste olduğu için `normalizeBirth` ile okunur.
-- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik` 6: Figma başlığı (chip'ler Buğra'nın kararıyla kaldırıldı), "Yakında: kişisel portren" sarı balonu (sentez Supabase Edge Function ile gelecek; istemci Claude API çağırmaz), sonra `content/kisilik.tr.json` katmanları (`app/src/data/personality.ts`; anahtar `katman.burc`, sıra `sira`, metni olmayan katman gizlenir, saat bilinmiyorsa Yükselen yerine "doğum saatin gerekiyor" satırı). Öbekler (`tierOf` in personality.ts): Güneş/Ay/Yükselen tam bölüm; "Kişisel gezegenler" ara başlığı altında Merkür/Venüs/Mars dokununca açılan satırlar; en altta daha sade "Sosyal gezegenler" (Jüpiter/Satürn, soluk etiket, küçük başlık); açılınca tam içerik. Katman bölümü: "Güneş · soru" etiketi, burç + arketip, kalın özet, paragraf, Güçlü yanların, Gölge tarafın, Büyüme yönü, Kendine sor (sarı dikey çizgili italik soru). Metinleri DEĞİŞTİRME. `uyum` 7 (Kişi ekle, kişi chip'leri, skor paneli 3 kategori: Duygusal bağ = Ay elementleri + Ay sinastrisi, İletişim = Merkür elementleri + taban, Tutku = Venüs–Mars elementleri + Venüs/Mars sinastrisi; hesap `app/src/data/compat.ts`, kişiler AsyncStorage `zodia_compat_profiles`; kişi ekleme formu ve "Kişiyi sil" Figma'da yok, Doğum bilgileri alanlarıyla kuruldu). `donguler` kuruldu (sarı blok = en güçlü etkin dönem, "Şu an etkin" sağda faz, "Sırada" sağda giriş ayı); satırlar ve sarı blok detay ekranını açar (`dongu/[id]`).
+- Ekranlar `app/src/app/` altında (her dosya bir ekran): `index` 1 Açılış (kayıt varsa doğrudan Harita), `karsilama` 2, `dogum-bilgileri` 3, `hesaplaniyor` 4, `(tabs)/harita` 5. Panel `(tabs)/_layout.tsx` (Expo Router Tabs + kendi NavBar'ımız; SDK 58'de sekme değişimi `navigateToTab(route.key)`). `kisilik` 6: Figma başlığı (chip'ler Buğra'nın kararıyla kaldırıldı), "Yakında: kişisel portren" sarı balonu (sentez Supabase Edge Function ile gelecek; istemci Claude API çağırmaz), sonra `content/kisilik.tr.json` katmanları (`app/src/data/personality.ts`; anahtar `katman.burc`, sıra `sira`, metni olmayan katman gizlenir, saat bilinmiyorsa Yükselen yerine "doğum saatin gerekiyor" satırı). Öbekler (`tierOf` in personality.ts): Güneş/Ay/Yükselen tam bölüm; "Kişisel gezegenler" ara başlığı altında Merkür/Venüs/Mars dokununca açılan satırlar; en altta daha sade "Sosyal gezegenler" (Jüpiter/Satürn, soluk etiket, küçük başlık); açılınca tam içerik. Katman bölümü: "Güneş · soru" etiketi, burç + arketip, kalın özet, paragraf, Güçlü yanların, Gölge tarafın, Büyüme yönü, Kendine sor (sarı dikey çizgili italik soru). Metinleri DEĞİŞTİRME. `uyum` 7 (Kişi ekle, kişi chip'leri, skor paneli 3 kategori: Duygusal bağ = Ay elementleri + Ay sinastrisi, İletişim = Merkür elementleri + taban, Tutku = Venüs–Mars elementleri + Venüs/Mars sinastrisi; hesap `app/src/data/compat.ts`, kişiler AsyncStorage `zodia_compat_profiles`; kişi ekleme formu ve "Kişiyi sil" Figma'da yok, Doğum bilgileri alanlarıyla kuruldu). `donguler` 8 (Figma 22:86, kart bileşeni DonguKarti 21:112): "Şu an etkin" sarı kartlar ve "Yaklaşan" soluk mor kartlar (ayrım motorun `status`'undan); kartta geri sayım halkası (ilerleme `progress`), başlık, tarih aralığı, tek satır açıklama, sağ altta çentik + ok; dokununca `dongu/[id]` detay sayfası (Figma 23:164 üst, 23:241 alt): TransitSahnesi, gezegen etiketi, başlık, üç sayı (kaldı, faz, tam açı anı), zaman çizelgesi, tema; Ne için uygun, Nelere dikkat, Tam açı anları dalgası, sarı Kendine sor, Premium kutusu (şimdilik yalnız görünüm). Aşağı kaydırınca üstte geri + başlık şeridi. Çizimler `components/donguler/dongu-svg.ts`, metinler `dongu-metin.ts` (Buğra'nın paketi; SvgXml ile).
 - Veri `app/src/data/`: `time.ts` (seçici ↔ metin dönüşümü UTC çerçevesinde; saat dilimi yalnız motorda, test `npm test`), `transits.ts` (Döngüler metin eşlemesi), `birth.ts` (şehirler, AsyncStorage `zodia_chart`), `content.ts` (index.html'den aktarılan metin tabloları: SD, PLANET_INFO, MOON_DAY, ekler), `reading.ts` (açılar, Bugün metni, derece biçimi), `use-birth-chart.ts`.
 - Tema: `app/src/theme/tokens.ts` (color/radius/space) ve `typography.ts` (metin stilleri: `Display/Sign`, `Heading/L`...). Figma adlarıyla eşleşmesi henüz doğrulanmadı (yalnızca `color/bg` okundu); Figma sınırı açılınca `get_variable_defs` ile kontrol et. RN'de her ağırlık/italik ayrı font dosyası; `font.*` kullan.
 - Bileşenler `app/src/components/`: Button (Primary/Secondary/OnAccent), Chip, NavItem, NavBar, InputField, SignCell; ayrıca Logo, StarField, AppText, BackButton, Sheet (alttan panel, Figma'da yok), DateTimeField, CityField, OrbitLoader, DecoWheel/ChartWheel.
@@ -82,19 +88,19 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Kişilik metinleri: `content/kisilik.tr.json` (1.0.0: 8 katman, 96 metin).
 - Transit metinleri: `content/transits.tr.json` (126 metin, Buğra onaylı, astrolog kontrolü bekliyor). DEĞİŞTİRME. Anahtar `gezegen.grup.nokta` (neptun, pluton, gunes, ay, yukselen, merkur…); eşleme `app/src/data/transits.ts`. JSON'da orb yok; orblar motorda.
 
-## Bilinen kritik hatalar (öncelik sırasıyla; motorla giderildi)
-1. **Gezegenler heliosentrik hesaplanıyor.** Merkür–Satürn için ortalama heliosentrik boylam kullanılıyor; astroloji jeosentrik konum ister. Test: 1968–2023 arası tarihlerin ~%85'inde Merkür, ~%74'ünde Venüs Güneş'ten imkânsız uzaklıkta çıkıyor.
-2. **Saat dilimi sabit UTC+3** (`toJD(..., hr-3, ...)`). Türkiye 2016 öncesi yaz/kış saati uyguluyordu (kışın UTC+2); 1970'lerde de farklı dönemler var. Yükselen burç bu yüzden kayabiliyor. Tarihe göre doğru ofset uygulanmalı.
-3. Ev numaraları ve Rx işaretleri sabit yer tutucu; gerçek hesap yok.
-4. Döngü/transit metinleri Mart 2026'ya göre sabit yazılmış; tarihe göre dinamik hesaplanmalı.
-5. Ay ve Güneş formülleri kaba; yükselen hesabını doğru zaman ve hassas yıldız zamanıyla doğrula.
+## Bilinen kritik hatalar (hepsi motorla giderildi; motor testleri geçiyor)
+1. **Giderildi.** **Gezegenler heliosentrik hesaplanıyor.** Merkür–Satürn için ortalama heliosentrik boylam kullanılıyor; astroloji jeosentrik konum ister. Test: 1968–2023 arası tarihlerin ~%85'inde Merkür, ~%74'ünde Venüs Güneş'ten imkânsız uzaklıkta çıkıyor.
+2. **Giderildi.** **Saat dilimi sabit UTC+3** (`toJD(..., hr-3, ...)`). Türkiye 2016 öncesi yaz/kış saati uyguluyordu (kışın UTC+2); 1970'lerde de farklı dönemler var. Yükselen burç bu yüzden kayabiliyor. Tarihe göre doğru ofset uygulanmalı.
+3. **Giderildi.** Ev numaraları ve Rx işaretleri sabit yer tutucu; gerçek hesap yok.
+4. **Giderildi.** Döngü/transit metinleri Mart 2026'ya göre sabit yazılmış; tarihe göre dinamik hesaplanmalı.
+5. **Giderildi.** Ay ve Güneş formülleri kaba; yükselen hesabını doğru zaman ve hassas yıldız zamanıyla doğrula.
 
 ## Yol haritası
 1. **Hesap motoru:** jeosentrik gezegen konumları (Astronomy Engine — MIT lisansı; Swiss Ephemeris AGPL olduğu için kullanma), gerçek Rx (hıza göre), ev sistemi (Placidus, yüksek enlemde Whole Sign'a düş), tarihe göre Türkiye saat dilimi, dinamik transitler. Bilinen haritalarla doğrula. Motoru UI'dan ayrı bir modül olarak yaz ki taşınabilsin.
 2. **Yeni yapı:** Expo (React Native) — iOS, Android ve web tek kod. Mor Sis tasarım sistemini tema dosyasına ve bileşenlere çevir, ekranları Figma dosyasındaki ekranlara göre kur, harita çarkını detaylandır. Mevcut `index.html` de Mor Sis'te; Expo'ya taşırken ekran yapısı ve metinler oradan alınabilir.
 3. **Backend:** Supabase — üyelik, profil senkronu; Claude API çağrıları Supabase Edge Function üzerinden (anahtar asla istemcide olmasın). KVKK metni (doğum verisi kişisel veri).
 4. **Farklılaşan içerik:** The Pattern tarzı derin analiz, uyum raporu, zamanlama/döngüler.
-5. **Premium ve yayın:** RevenueCat ile abonelik; önce Google Play, sonra App Store.
+5. **Premium ve yayın:** RevenueCat ile abonelik. Önce App Store, her şey hazır olunca. Google Play sonra.
 
 ## Yayın riski: App Store 4.3(b)
-Apple, falcılık/astrolojiyi doymuş kategori sayıyor ve "anlamlı derecede farklı" olmayan uygulamaları reddediyor. Bu yüzden önce Google Play. iOS başvurusunda derin analiz, Türkçe kalite ve özgün tasarım öne çıkarılmalı; kahve falı iOS'un ilk sürümünde öne çıkarılmamalı. Ret ihtimaline karşı itiraz metni hazır olsun.
+Apple, falcılık/astrolojiyi doymuş kategori sayıyor ve "anlamlı derecede farklı" olmayan uygulamaları reddediyor. Yayın sırası: önce App Store, her şey hazır olunca. Google Play sonra. iOS başvurusunda derin analiz, Türkçe kalite ve özgün tasarım öne çıkarılmalı; kahve falı iOS'un ilk sürümünde öne çıkarılmamalı. Ret ihtimaline karşı itiraz metni hazır olsun.
