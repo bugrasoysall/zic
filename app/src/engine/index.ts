@@ -8,6 +8,9 @@
 const Engine: ZodiaEngine = require('../../../engine/zodia-engine.js');
 export default Engine;
 
+/** Premium okumaların girdi paketi (bkz. AnalizPaketi). */
+export const analizPaketi = (chart: Chart): AnalizPaketi => Engine.analizPaketi(chart);
+
 export type BodyKey =
   | 'sun' | 'moon' | 'mercury' | 'venus' | 'mars'
   | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto' | 'northNode';
@@ -48,7 +51,20 @@ export type TransitPeriod = {
   status: 'active' | 'upcoming'; phase: TransitPhase; orbNow: number | null; progress: number; score: number;
 };
 
+/** Premium okumaların girdisi (analizPaketi). İsim, tarih, saat, şehir ve koordinat içermez. */
+export type PaketNokta = Exclude<BodyKey, 'northNode'> | 'asc' | 'mc';
+export type AnalizPaketi = {
+  zamanBiliniyor: boolean;
+  /** 10 gezegen + (saat biliniyorsa) asc, mc. derece burç içi (0–30, 1 ondalık); saat yoksa ev null. */
+  yerlesimler: { g: PaketNokta; burc: string; derece: number; ev: number | null; rx: boolean }[];
+  /** En güçlü 12 açı, güce göre azalan. guc = 1 − orb / izin verilen orb. Kuşak açıları ve asc–mc yok. */
+  acilar: { a: PaketNokta; b: PaketNokta; aci: AspectKey; orb: number; guc: number }[];
+  /** 10 gezegen + varsa Yükselen. */
+  denge: { element: { su: number; ates: number; toprak: number; hava: number }; nitelik: { oncu: number; sabit: number; degisken: number } };
+};
+
 export type ZodiaEngine = {
+  analizPaketi(chart: Chart): AnalizPaketi;
   transitPeriods(chart: Chart, date?: Date, opts?: { horizonMonths?: number }): TransitPeriod[];
   ASPECTS: { key: AspectKey; name: string; angle: number }[];
   aspectBetween(a: number, b: number, orb?: number): Aspect | null;

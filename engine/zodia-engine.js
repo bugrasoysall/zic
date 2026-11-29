@@ -566,6 +566,62 @@
     };
   }
 
+
+  // ── ANALİZ GİRDİ PAKETİ (Premium okumalar için) ───────────────────────
+  // Yalnız yerleşimler ve açılar: isim, tarih, saat, şehir, koordinat içermez.
+  var PAKET_ORB = { sun: 8, moon: 8, mercury: 6, venus: 6, mars: 6, jupiter: 5, saturn: 5, uranus: 4, neptune: 4, pluto: 4, asc: 5, mc: 5 };
+  var PAKET_GEZEGEN = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+  var KUSAK = { uranus: 1, neptune: 1, pluto: 1 };
+  var ELEMENT = ['ates', 'toprak', 'hava', 'su']; // burç sırası % 4
+  var NITELIK = ['oncu', 'sabit', 'degisken'];     // burç sırası % 3
+  function yuvarla(x, n) { var k = Math.pow(10, n); return Math.round(x * k) / k; }
+
+  /**
+   * analizPaketi(chart) → { zamanBiliniyor, yerlesimler, acilar, denge }
+   *   yerlesimler: [{ g, burc, derece, ev, rx }] — 10 gezegen + (saat biliniyorsa) asc, mc. Saat yoksa ev null.
+   *   acilar: en güçlü 12 açı [{ a, b, aci, orb, guc }]; orb = iki noktanın küçük orbu, guc = 1 − orb / izin verilen orb.
+   *           Kuşak açıları (Uranüs, Neptün, Plüton kendi aralarında) ve asc–mc dışarıda.
+   *   denge: element ve nitelik sayımı (10 gezegen + varsa Yükselen).
+   */
+  function analizPaketi(chart) {
+    var zaman = chart.timeKnown !== false;
+    var noktalar = PAKET_GEZEGEN.map(function (k) {
+      var b = chart.bodies[k];
+      return { g: k, lon: b.lon, signIndex: b.signIndex, burc: b.sign, derece: b.degree, ev: zaman ? b.house : null, rx: !!b.retrograde };
+    });
+    if (zaman) {
+      noktalar.push({ g: 'asc', lon: chart.angles.asc.lon, signIndex: chart.angles.asc.signIndex, burc: chart.angles.asc.sign, derece: chart.angles.asc.degree, ev: 1, rx: false });
+      noktalar.push({ g: 'mc', lon: chart.angles.mc.lon, signIndex: chart.angles.mc.signIndex, burc: chart.angles.mc.sign, derece: chart.angles.mc.degree, ev: 10, rx: false });
+    }
+    var acilar = [];
+    for (var i = 0; i < noktalar.length; i++) {
+      for (var j = i + 1; j < noktalar.length; j++) {
+        var a = noktalar[i].g, b = noktalar[j].g;
+        if (KUSAK[a] && KUSAK[b]) continue;
+        if ((a === 'asc' && b === 'mc') || (a === 'mc' && b === 'asc')) continue;
+        var izin = Math.min(PAKET_ORB[a], PAKET_ORB[b]);
+        var asp = aspectBetween(noktalar[i].lon, noktalar[j].lon, izin);
+        if (!asp) continue;
+        acilar.push({ a: a, b: b, aci: asp.key, orb: asp.orb, guc: 1 - asp.orb / izin });
+      }
+    }
+    acilar.sort(function (x, y) { return y.guc - x.guc; });
+    acilar = acilar.slice(0, 12).map(function (x) { return { a: x.a, b: x.b, aci: x.aci, orb: yuvarla(x.orb, 2), guc: yuvarla(x.guc, 2) }; });
+
+    var element = { su: 0, ates: 0, toprak: 0, hava: 0 }, nitelik = { oncu: 0, sabit: 0, degisken: 0 };
+    noktalar.forEach(function (n) {
+      if (n.g === 'mc') return;
+      element[ELEMENT[n.signIndex % 4]]++;
+      nitelik[NITELIK[n.signIndex % 3]]++;
+    });
+    return {
+      zamanBiliniyor: zaman,
+      yerlesimler: noktalar.map(function (n) { return { g: n.g, burc: n.burc, derece: yuvarla(n.derece, 1), ev: n.ev, rx: n.rx }; }),
+      acilar: acilar,
+      denge: { element: element, nitelik: nitelik }
+    };
+  }
+
   return {
     VERSION: VERSION,
     SIGNS: SIGNS,
@@ -592,6 +648,7 @@
     nextRetrograde: nextRetrograde,
     nextMoonPhase: nextMoonPhase,
     currentCycles: currentCycles,
+    analizPaketi: analizPaketi,
     _internal: { ramc: ramc, obliquity: obliquity, ascendant: ascendant, placidusCusp: placidusCusp, eclipticLonFromRA: eclipticLonFromRA }
   };
 });
