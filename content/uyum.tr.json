@@ -1,0 +1,186 @@
+{
+  "surum": "1.0.0",
+  "elementCifti": {
+    "ates-ates": {
+      "altBaslik": "Birlikte tutuşan, hızlı bir bağ",
+      "ozet": "İkiniz de hayata cesaretle ve coşkuyla yaklaşıyorsunuz. Birbirinizi harekete geçiriyor, yeni maceralara sürüklüyorsunuz; aynı anda öne atılmak istediğinizde ise sırayla yol vermeyi öğrenmek bağınızı güçlendirir.",
+      "birlikteSorun": "Birlikte başlayıp yarım bıraktığımız hangi şeyi tamamlamak isteriz?",
+      "ozetBurc": "İki burç da hayata cesaretle ve coşkuyla yaklaşır. Birbirini harekete geçirir, yeni maceralara sürükler; aynı anda öne atılmak istediklerinde sırayla yol vermeyi öğrenmek bağı güçlendirir."
+    },
+    "ates-toprak": {
+      "altBaslik": "Hız ile sabrın buluştuğu bir bağ",
+      "ozet": "Biriniz kıvılcımı getiriyor, diğeri onu kalıcı bir şeye dönüştürüyor. Tempolarınız farklı olsa da bu fark iyi yönetildiğinde hem heyecanı hem güveni aynı anda yaşatıyor.",
+      "birlikteSorun": "Birbirimizin temposuna yetişmek için neyi biraz değiştirebiliriz?",
+      "ozetBurc": "Biri kıvılcımı getirir, diğeri onu kalıcı bir şeye dönüştürür. Tempoları farklı olsa da bu fark iyi yönetildiğinde hem heyecanı hem güveni aynı anda yaşatır."
+    },
+    "ates-hava": {
+      "altBaslik": "Birbirini canlandıran, merak dolu bir bağ",
+      "ozet": "Fikirler ve hareket birbirini besliyor; biriniz konuştukça diğeri harekete geçiyor. Birlikte sıkılmanız zor; sadece hızın içinde birbirinizi dinlemeye de zaman ayırmak bağı derinleştirir.",
+      "birlikteSorun": "Hangi fikrimizi bu ay gerçekten hayata geçirebiliriz?",
+      "ozetBurc": "Fikirler ve hareket birbirini besler; biri konuştukça diğeri harekete geçer. Birlikte sıkılmaları zordur; hızın içinde birbirlerini dinlemeye zaman ayırmak bağı derinleştirir."
+    },
+    "ates-su": {
+      "altBaslik": "Tutku ile şefkatin buluştuğu bir bağ",
+      "ozet": "Biriniz ateşli ve doğrudan, diğeri derin ve sezgisel. Birbirinizde eksik kalan tarafı tamamlıyorsunuz; doğrudanlık bazen kırabilir, duygular bazen yavaşlatabilir, ama birlikte öğrenmeye açık olduğunuzda çok güçlü bir bağ kurarsınız.",
+      "birlikteSorun": "Birbirimize kendimizi en güvende hissettiğimiz anı nasıl anlatırız?",
+      "ozetBurc": "Biri ateşli ve doğrudan, diğeri derin ve sezgiseldir. Birbirlerinin eksik kalan tarafını tamamlarlar; doğrudanlık bazen kırabilir, duygular bazen yavaşlatabilir, ama öğrenmeye açık olduklarında çok güçlü bir bağ kurarlar."
+    },
+    "toprak-toprak": {
+      "altBaslik": "Sağlam temeller üzerine kurulan bir bağ",
+      "ozet": "İkiniz de güveni, emeği ve sürekliliği önemsiyorsunuz. Birlikte somut şeyler kurmak size iyi geliyor; rutinin içine küçük sürprizler eklemek bağınızı canlı tutar.",
+      "birlikteSorun": "Birlikte kurmak istediğimiz bir sonraki şey ne?",
+      "ozetBurc": "İki burç da güveni, emeği ve sürekliliği önemser. Birlikte somut şeyler kurmak onlara iyi gelir; rutinin içine küçük sürprizler eklemek bağı canlı tutar."
+    },
+    "toprak-hava": {
+      "altBaslik": "Fikir ile uygulamanın buluştuğu bir bağ",
+      "ozet": "Biriniz olasılıkları görüyor, diğeri onları gerçeğe dönüştürüyor. Bakış açılarınız farklı; bu farkı tartışma değil tamamlama olarak gördüğünüzde birbirinizden çok şey öğrenirsiniz.",
+      "birlikteSorun": "Birbirimizin bakış açısından en çok neyi öğrendik?",
+      "ozetBurc": "Biri olasılıkları görür, diğeri onları gerçeğe dönüştürür. Bakış açıları farklıdır; bu farkı tartışma değil tamamlama olarak gördüklerinde birbirlerinden çok şey öğrenirler."
+    },
+    "toprak-su": {
+      "altBaslik": "Güvenle derinleşen, besleyici bir bağ",
+      "ozet": "Biriniz güven ve düzen, diğeri şefkat ve sezgi getiriyor. Birbirinizi sakinleştiren, büyümeye alan açan bir ilişki; duyguları sözle ifade etmeye özen göstermek bağı daha da sağlamlaştırır.",
+      "birlikteSorun": "Birbirimize en çok hangi küçük jestle iyi geliyoruz?",
+      "ozetBurc": "Biri güven ve düzen, diğeri şefkat ve sezgi getirir. Birbirini sakinleştiren, büyümeye alan açan bir uyum; duyguları sözle ifade etmek bağı daha da sağlamlaştırır."
+    },
+    "hava-hava": {
+      "altBaslik": "Sohbetin hiç bitmediği bir bağ",
+      "ozet": "İkiniz de konuşarak, düşünerek ve keşfederek yakınlaşıyorsunuz. Birlikte fikir üretmek size keyif veriyor; zaman zaman duygulara da alan açmak bağınızı daha sıcak kılar.",
+      "birlikteSorun": "Hiç konuşmadığımız ama merak ettiğimiz bir konu ne?",
+      "ozetBurc": "İki burç da konuşarak, düşünerek ve keşfederek yakınlaşır. Birlikte fikir üretmek onlara keyif verir; zaman zaman duygulara da alan açmak bağı daha sıcak kılar."
+    },
+    "hava-su": {
+      "altBaslik": "Akıl ile kalbin birbirini tamamladığı bir bağ",
+      "ozet": "Biriniz düşünerek, diğeri hissederek anlıyor. Bu fark başta kafa karıştırsa da birbirinizin dilini öğrendikçe hem daha net hem daha derin bir iletişim kuruyorsunuz.",
+      "birlikteSorun": "Birbirimizi en iyi hangi anlarda anlıyoruz?",
+      "ozetBurc": "Biri düşünerek, diğeri hissederek anlar. Bu fark başta kafa karıştırsa da birbirlerinin dilini öğrendikçe hem daha net hem daha derin bir iletişim kurarlar."
+    },
+    "su-su": {
+      "altBaslik": "Derin ve sezgisel bir bağ",
+      "ozet": "Birbirinizi söze gerek kalmadan anlıyorsunuz; duygusal yakınlığınız güçlü. Aynı duygu dalgasına birlikte kapılmamak için zaman zaman birbirinize sağlam bir zemin olmayı hatırlamak iyi gelir.",
+      "birlikteSorun": "Zor günlerde birbirimize nasıl destek olmak isteriz?",
+      "ozetBurc": "Birbirlerini söze gerek kalmadan anlarlar; duygusal yakınlıkları güçlüdür. Aynı duygu dalgasına birlikte kapılmamak için birbirlerine sağlam bir zemin olmayı hatırlamak iyi gelir."
+    }
+  },
+  "kategoriler": {
+    "duygusal": {
+      "ad": "Duygusal bağ",
+      "renk": "accent",
+      "dusuk": "Duygularınızı farklı biçimlerde yaşıyor ve gösteriyorsunuz. Birbirinizin neye ihtiyaç duyduğunu sormak, tahmin etmekten daha çok yakınlaştırır.",
+      "orta": "Duygusal olarak birbirinize yaklaşabiliyorsunuz; bazı anlarda ise farklı ritimlerde akıyorsunuz. Zor anlarda neye ihtiyacınız olduğunu açıkça söylemek bağı güçlendirir.",
+      "yuksek": "{ad} ile birlikteyken duygularını rahatça gösterebiliyorsun. Birbirinizi güvende hissettiren doğal bir yakınlık var."
+    },
+    "iletisim": {
+      "ad": "İletişim",
+      "renk": "accent2",
+      "dusuk": "Düşünme ve konuşma biçimleriniz farklı. Birbirinizin cümlesini bitirmeden dinlemek ve anladığını tekrar etmek yanlış anlaşılmaları azaltır.",
+      "orta": "Çoğu zaman anlaşıyorsunuz; bazı konularda ise farklı dilleri konuşuyor gibisiniz. Bu farkı merakla karşıladığınızda sohbetleriniz zenginleşir.",
+      "yuksek": "Konuşunca kolayca anlaşıyorsunuz; fikirleriniz birbirini besliyor. Birlikte düşünmek ikinize de yeni bir bakış açısı kazandırıyor."
+    },
+    "tutku": {
+      "ad": "Tutku",
+      "renk": "#FF6A3D",
+      "dusuk": "Çekim ve heyecan aranızda daha sakin bir yerde duruyor. Birlikte yeni şeyler denemek ve küçük sürprizler yapmak kıvılcımı besler.",
+      "orta": "Aranızda bir çekim var; zamanlamanız her zaman örtüşmese de. Birbirinizi neyin heyecanlandırdığını konuşmak bağı canlandırır.",
+      "yuksek": "Aranızdaki çekim canlı ve oyunbaz; birbirinizi kolayca heyecanlandırıyorsunuz. Bu enerjiyi korumak için birlikte keşfetmeye devam etmek iyi gelir."
+    },
+    "esik": {
+      "dusuk": "0–49",
+      "orta": "50–74",
+      "yuksek": "75–100"
+    }
+  },
+  "baglanti": {
+    "tema": {
+      "sun": {
+        "sen": "kimliğin",
+        "o": "kimliği"
+      },
+      "moon": {
+        "sen": "duyguların",
+        "o": "duyguları"
+      },
+      "mercury": {
+        "sen": "düşünce tarzın",
+        "o": "düşünce tarzı"
+      },
+      "venus": {
+        "sen": "sevgin",
+        "o": "sevgisi"
+      },
+      "mars": {
+        "sen": "enerjin",
+        "o": "enerjisi"
+      }
+    },
+    "baslikKurali": "'{sen.tema} ve onun {o.tema}'  ör. 'Duyguların ve onun kimliği'",
+    "cumle": {
+      "sun": {
+        "uyumlu": "{ad} seni olduğun gibi görüyor; yanında kendin olmak kolay.",
+        "zorlu": "Kendini ifade etme biçimin onu zaman zaman zorlayabilir; birbirinize alan tanımak iyi gelir."
+      },
+      "moon": {
+        "uyumlu": "Ona güvendiğinde kendini saklamana gerek kalmıyor.",
+        "zorlu": "Duygusal ihtiyaçlarınız farklı zamanlarda ortaya çıkabilir; neye ihtiyacın olduğunu söylemek bağı korur."
+      },
+      "mercury": {
+        "uyumlu": "Konuşunca birbirinizi çabuk anlıyorsunuz.",
+        "zorlu": "Fikirlerini söylerken onun ne hissettiğini de sormak bağı korur."
+      },
+      "venus": {
+        "uyumlu": "Gösterdiğin ilgi ona iyi geliyor, o da sana sevgiyle karşılık veriyor.",
+        "zorlu": "Sevgiyi farklı biçimlerde gösteriyorsunuz; birbirinizin sevgi dilini öğrenmek yakınlaştırır."
+      },
+      "mars": {
+        "uyumlu": "Birlikte harekete geçtiğinizde birbirinizi güçlendiriyorsunuz.",
+        "zorlu": "Sen ve o farklı tempolarda ilerliyorsunuz; birbirinize zaman tanımak iyi gelir."
+      }
+    },
+    "uyumluAcilar": [
+      "kavuşum (Venüs/Ay/Jüpiter içerenler)",
+      "üçgen",
+      "altmışlık"
+    ],
+    "zorluAcilar": [
+      "kare",
+      "karşıt",
+      "kavuşum (Mars/Satürn içerenler)"
+    ],
+    "kural": "En küçük orbu olan en fazla 2 uyumlu ve 2 zorlu bağlantı. Cümle, senin gezegenine göre seçilir. Yalnızca Güneş, Ay, Merkür, Venüs, Mars."
+  },
+  "hizliUyum": {
+    "puan": "EL_COMPAT[elementA][elementB] (compat.ts) + mesafe düzeltmesi: 0:+5, 1:-5, 2:+8, 3:-8, 4:+12, 5:-6, 6:+4; 20–99 arasına sınırla",
+    "mesafeKurali": "İki burç arasındaki en kısa adım sayısı (0–6), zodyak sırasıyla.",
+    "mesafe": {
+      "0": {
+        "baslik": "Aynı burç",
+        "metin": "Aynı dili konuşuyorsunuz; birbirinizi aynada görür gibi kolay anlarsınız. Aynı zayıf noktaları paylaşmak ise bazen ikinizi de aynı yere sıkıştırabilir."
+      },
+      "1": {
+        "baslik": "Komşu burçlar",
+        "metin": "Birbirini izleyen iki burç: biri diğerinin bıraktığı yerden devam ediyor. İlk başta yabancı gelen farklar zamanla öğretici olur."
+      },
+      "2": {
+        "baslik": "Destekleyen burçlar",
+        "metin": "Aralarındaki açı kolay bir akış yaratıyor; arkadaşça, rahat ve birbirini cesaretlendiren bir uyum."
+      },
+      "3": {
+        "baslik": "Zorlayan burçlar",
+        "metin": "Farklı ihtiyaçlar ve tempolar birbirine sürtünebilir. Bu sürtünme, emek verildiğinde ikisini de büyüten bir enerjiye dönüşür."
+      },
+      "4": {
+        "baslik": "Uyumlu burçlar",
+        "metin": "Aynı elementin iki burcu; doğal bir anlayış ve akış var. Birbirinizi açıklamanıza gerek kalmadan anlarsınız."
+      },
+      "5": {
+        "baslik": "Uzak burçlar",
+        "metin": "Ortak noktaları az, bu yüzden birbirlerine sürekli uyum sağlamaları gerekiyor. Merakla yaklaşıldığında birbirine hiç beklenmedik pencereler açarlar."
+      },
+      "6": {
+        "baslik": "Karşıt burçlar",
+        "metin": "Birbirinin aynası gibi: birinin eksik bıraktığını diğeri tamamlıyor. Çekim güçlü; dengeyi bulmak ortak bir çaba istiyor."
+      }
+    },
+    "not": "Hızlı uyumda ikinci şahıs özet yerine ozetBurc kullanılır; başlık altBaslik, ikinci paragraf mesafe metni."
+  }
+}
