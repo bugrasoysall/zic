@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Basilir } from '../../components/Basilir';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ek from '../../../../content/kisilik-ek.tr.json';
@@ -92,13 +93,13 @@ function Content({ chart }: { chart: Chart }) {
           Mizacın
         </AppText>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Mizacın, ayrıntıları aç" onPress={() => router.push('/mizac')} style={({ pressed }) => [styles.mizac, pressed && styles.pressed]}>
+      <Basilir accessibilityRole="button" accessibilityLabel="Mizacın, ayrıntıları aç" onPress={() => router.push('/mizac')} style={styles.mizac}>
         <AppText style={styles.mizacTitle}>{m.baslik}</AppText>
         {m.olcekler.map((o) => (
           <Olcek key={o.id} sol={o.sol} sag={o.sag} deger={o.deger} />
         ))}
         <KartCentik />
-      </Pressable>
+      </Basilir>
 
       {/* Işık ve gölge */}
       <View style={styles.section}>
@@ -135,19 +136,19 @@ function Content({ chart }: { chart: Chart }) {
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.areasScroll} contentContainerStyle={styles.areas}>
         {alan.map((a) => (
-          <Pressable
+          <Basilir
             key={a.id}
             accessibilityRole="button"
             accessibilityLabel={`${a.ad}: ${a.kisa}`}
             onPress={() => router.push(`/alan/${a.id}`)}
-            style={({ pressed }) => [styles.area, pressed && styles.pressed]}
+            style={styles.area}
           >
             <SvgXml xml={ALAN_IKON[a.id](26)} width={26} height={26} />
             <AppText style={styles.areaTitle}>{a.ad}</AppText>
             <AppText style={styles.areaText}>{a.kisa}</AppText>
             <AppText style={styles.areaSource}>{a.kaynak}</AppText>
             <KartCentik />
-          </Pressable>
+          </Basilir>
         ))}
       </ScrollView>
     </ScrollView>
@@ -158,7 +159,7 @@ function SoruKart({ s }: { s: SoruKarti }) {
   // Saat yoksa Yükselen kartı Doğum bilgileri'ni açar (saat eklenince Yükselen hesaplanır)
   const go = () => (s.burc ? router.push(`/gezegen/${s.key}?geri=kisilik`) : router.push('/dogum-bilgileri'));
   return (
-    <Pressable accessibilityRole="button" onPress={go} style={({ pressed }) => [styles.q, pressed && styles.pressed]}>
+    <Basilir accessibilityRole="button" onPress={go} style={styles.q}>
       <AppText style={styles.qText}>{s.soru}</AppText>
       <View style={styles.qFoot}>
         {s.burc ? (
@@ -177,7 +178,7 @@ function SoruKart({ s }: { s: SoruKarti }) {
         )}
       </View>
       <KartCentik />
-    </Pressable>
+    </Basilir>
   );
 }
 

@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { Basilir } from '../../components/Basilir';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SvgXml } from 'react-native-svg';
@@ -119,17 +120,17 @@ function Content({ myName, chart, person }: { myName: string; chart: Chart; pers
         {m.ozen.length ? <Maddeler baslik="Özen isteyenler" renk={color.muted} ikon={HILAL} items={m.ozen} soft /> : null}
 
         <View style={styles.cards}>
-          <Pressable
+          <Basilir
             accessibilityRole="button"
             onPress={() => router.push({ pathname: '/uyum/[ad]/baglantilar', params: { ad } })}
-            style={({ pressed }) => [styles.linkCard, pressed && styles.pressed]}
+            style={styles.linkCard}
           >
             <AppText style={styles.linkTitle}>Gezegen bağlantıları</AppText>
             <AppText style={styles.linkText}>
               {r.rows.length ? `Haritalarınız arasındaki ${r.rows.length} bağlantı, tek tek` : 'Haritalarınız arasındaki bağlantılar'}
             </AppText>
             <KartCentik />
-          </Pressable>
+          </Basilir>
           <View style={styles.ask}>
             <AppText style={styles.askLabel}>Birlikte sorun</AppText>
             <AppText style={styles.askText}>{cift.birlikteSorun}</AppText>

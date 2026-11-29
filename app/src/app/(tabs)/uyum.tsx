@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { Basilir } from '../../components/Basilir';
 import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
@@ -106,7 +107,7 @@ function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
             <View style={styles.section}>
               <AppText style={styles.sectionTitle}>Burçlar arası</AppText>
             </View>
-            <Pressable accessibilityRole="button" onPress={() => router.push('/uyum/hizli')} style={({ pressed }) => [styles.quick, pressed && styles.pressed]}>
+            <Basilir accessibilityRole="button" onPress={() => router.push('/uyum/hizli')} style={styles.quick}>
               <View style={styles.quickIcons}>
                 <View style={[styles.quickCircle, { borderColor: color.accent, marginRight: -10 }]}>
                   <BurcIkon burc={burcOf(chart.bodies.sun.sign)} size={26} renk={color.accent} />
@@ -120,7 +121,7 @@ function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
                 <AppText style={styles.quickText}>İki burç seç, doğum bilgisi gerekmeden bak</AppText>
               </View>
               <KartCentik />
-            </Pressable>
+            </Basilir>
           </>
         )}
       </ScrollView>
@@ -135,11 +136,11 @@ function KisiKarti({ person, r, sari }: { person: Person; r: CompatResult; sari:
   const ink = sari ? color.onAccent : color.text;
   const burcRenk = sari ? color.accentInk : color.accent;
   return (
-    <Pressable
+    <Basilir
       accessibilityRole="button"
       accessibilityLabel={`${person.name}, yüzde ${r.score} uyum`}
       onPress={() => router.push({ pathname: '/uyum/[ad]', params: { ad: person.name } })}
-      style={({ pressed }) => [styles.card, { backgroundColor: sari ? color.accent : color.surface }, pressed && styles.pressed]}
+      style={[styles.card, { backgroundColor: sari ? color.accent : color.surface }]}
     >
       <View style={styles.ring}>
         <SvgXml xml={skorHalkaSvg(r.score, sari)} width={72} height={72} style={StyleSheet.absoluteFill} />
@@ -164,7 +165,7 @@ function KisiKarti({ person, r, sari }: { person: Person; r: CompatResult; sari:
         <AppText style={[styles.bag, { color: sari ? color.line : color.muted }]}>{bag}</AppText>
       </View>
       <KartCentik sari={sari} />
-    </Pressable>
+    </Basilir>
   );
 }
 

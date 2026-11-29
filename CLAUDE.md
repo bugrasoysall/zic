@@ -41,6 +41,8 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Liste ekranları kart listesi + ayrı detay sayfası mantığıyla çalışır; bu dil bütün ekranlar için geçerli. Liste kartında sağ alttaki çentik ve ok, kartın detay sayfası açtığını gösterir. Detay sayfalarının içi kartlara bölünmez, ince line çizgileriyle ayrılır.
 - Alt menü: 4 sekme (Harita, Kişilik, Uyum, Döngüler), ikonsuz kelimeler; aktif sekme sarı pill, 900 italik.
 - Dokunma alanları en az 44 px. Parıltı/gölge ve gradyan yok.
+- Hareket: tüm animasyon değerleri src/theme/motion.ts'den gelir; yeni animasyon eklerken oradaki yayları kullan, LayoutAnimation ve sabit süreli Animated kullanma.
+  - Paket (30.11.2026): Reanimated 4.7 + Worklets 0.13 + Gesture Handler 3.3. Bileşenler `Basilir` (sayfa açan kartlar basınca içe göçer), `useAcilma`/`AcilirAlan`/`DonenOk` (açılır kartlar), `ArkaSahne` (panel açıkken arka sayfa geri çekilir, zemin `bgDeep`), yaylı `Sheet`, kayan pill'li `NavBar`. Sayfa geçişi kök `_layout.tsx`'te (iOS itme, ekranın her yerinden geri kaydırma); detay sayfalarına ayrıca `animation` verme. Paylaşılan değerlere `.set()` ile yaz (lint kuralı).
 
 **Burç ikonları:** Figma'daki BurcIkon (kalın italik çizgi, ana set; Figma 24:216) ve BurcRozet (Ay ısırığı rozeti, sadece vurgu anlarında; Figma 24:317). Uygulamada burç için Unicode karakter kullanma.
 - Kod: `app/src/components/burc/` (`burcSvg.ts` otomatik üretildi, elle düzenleme; `BurcIkon.tsx`; motorun burç adından anahtar `burcOf()`). Boyut: satır ve chip içinde 18–28 px, büyük başlık yanında 56 px.

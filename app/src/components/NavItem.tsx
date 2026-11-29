@@ -1,17 +1,18 @@
-import { Pressable, StyleSheet } from 'react-native';
-import { color, radius } from '../theme';
+import { Pressable, StyleSheet, type LayoutChangeEvent } from 'react-native';
+import { minTouch, radius } from '../theme';
 import { AppText } from './AppText';
 
-/** Figma: NavItem — State=Default | Active. İkonsuz, yalnız kelime. */
-type Props = { label: string; active?: boolean; onPress?: () => void };
+/** Figma: NavItem — State=Default | Active. İkonsuz, yalnız kelime. Sarı zemini NavBar'daki kayan pill verir. */
+type Props = { label: string; active?: boolean; onPress?: () => void; onLayout?: (e: LayoutChangeEvent) => void };
 
-export function NavItem({ label, active, onPress }: Props) {
+export function NavItem({ label, active, onPress, onLayout }: Props) {
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: active }}
       onPress={onPress}
-      style={[styles.item, active && styles.active]}
+      onLayout={onLayout}
+      style={styles.item}
     >
       <AppText variant={active ? 'Nav/Active' : 'Nav/Default'} tone={active ? 'onAccent' : 'muted'}>
         {label}
@@ -21,6 +22,5 @@ export function NavItem({ label, active, onPress }: Props) {
 }
 
 const styles = StyleSheet.create({
-  item: { flex: 1, height: 52, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  active: { backgroundColor: color.accent },
+  item: { flex: 1, height: 52, minHeight: minTouch, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
 });

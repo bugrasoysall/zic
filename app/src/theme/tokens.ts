@@ -13,6 +13,7 @@
 
 export const color = {
   bg: '#150A2B', // Gece Moru — ekran zemini
+  bgDeep: '#0B0518', // Derin Gece — panel açıkken geri çekilen sayfanın arkasında görünen zemin
   surface: '#24134A', // Derin Mor — kartlar, inputlar, alt menü
   line: '#3A2470', // ayırıcı çizgiler, pasif çerçeveler
   text: '#F5F0FF', // ana metin

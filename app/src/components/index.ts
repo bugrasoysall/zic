@@ -14,3 +14,6 @@ export { Sheet } from './Sheet';
 export { OrbitLoader } from './OrbitLoader';
 export { ComingSoon } from './ComingSoon';
 export { ChartWheel, DecoWheel } from './ChartWheel';
+export { Basilir } from './Basilir';
+export { AcilirAlan, DonenOk, useAcilma } from './Acilir';
+export { ArkaSahne } from './ArkaSahne';

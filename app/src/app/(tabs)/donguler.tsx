@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
+import { Basilir } from '../../components/Basilir';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components';
@@ -103,12 +104,12 @@ function Card({ p, now }: { p: CyclePeriod; now: Date }) {
   const range = `${tarih(p.start)} – ${tarih(p.end)}`;
   const line = kisaSatir(gezegen, grup, nokta);
   return (
-    <Pressable
+    <Basilir
       accessibilityRole="button"
       accessibilityLabel={`${p.text.baslik}. ${range}. ${line}. ${sayac.sayi} ${sayac.birim}`}
       accessibilityHint="Dönemin ayrıntılarını açar"
       onPress={() => open(p)}
-      style={({ pressed }) => [styles.card, aktif ? styles.cardActive : styles.cardUpcoming, pressed && styles.pressed]}
+      style={[styles.card, aktif ? styles.cardActive : styles.cardUpcoming]}
     >
       <View style={styles.ring}>
         <SvgXml xml={halkaSvg(aktif, p.progress)} width={72} height={72} style={StyleSheet.absoluteFill} />
@@ -127,7 +128,7 @@ function Card({ p, now }: { p: CyclePeriod; now: Date }) {
         </AppText>
       </View>
       <SvgXml xml={centikSvg(aktif)} width={41} height={41} style={styles.notch} />
-    </Pressable>
+    </Basilir>
   );
 }
 

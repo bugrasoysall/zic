@@ -10,6 +10,8 @@ import { gezegenSahnesi, type GezegenKey } from '../../components/harita/gezegen
 import { GOK, gokSvg, IKON } from '../../components/harita/harita-svg';
 import { KartCentik, cardCorners } from '../../components/KartCentik';
 import { KesifBlok } from '../../components/KesifBlok';
+import { AcilirAlan, useAcilma } from '../../components/Acilir';
+import { useDerivedValue } from 'react-native-reanimated';
 import { kesifBlok } from '../../data/kesif';
 import { firstSentence, isDetailKey, planetDetail, signDegree, type PlanetDetail } from '../../data/planet-detail';
 import { useBirthChart } from '../../data/use-birth-chart';
@@ -157,9 +159,11 @@ function Box({ label, icon, value, wide }: { label: string; icon: React.ReactNod
   );
 }
 
-/** Kart: kısa metin (ilk cümle); dokununca alt kısımda uzun metin açılır. */
+/** Kart: kısa metin (ilk cümle); dokununca uzun metin yayla açılır, kısa metin aynı anda kapanır. */
 function ExpandCard({ title, text }: { title: string; text: string }) {
   const [open, setOpen] = useState(false);
+  const p = useAcilma(open);
+  const ters = useDerivedValue(() => 1 - p.value);
   const short = firstSentence(text);
   const hasMore = short.length < text.trim().length;
   return (
@@ -168,10 +172,21 @@ function ExpandCard({ title, text }: { title: string; text: string }) {
       accessibilityState={{ expanded: open }}
       onPress={() => setOpen((o) => !o)}
       disabled={!hasMore}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      style={styles.card}
     >
       <AppText style={styles.cardTitle}>{title}</AppText>
-      <AppText style={open ? styles.cardLong : styles.cardShort}>{open ? text : short}</AppText>
+      {hasMore ? (
+        <>
+          <AcilirAlan ilerleme={ters}>
+            <AppText style={styles.cardShort}>{short}</AppText>
+          </AcilirAlan>
+          <AcilirAlan ilerleme={p}>
+            <AppText style={styles.cardLong}>{text}</AppText>
+          </AcilirAlan>
+        </>
+      ) : (
+        <AppText style={styles.cardShort}>{short}</AppText>
+      )}
       <KartCentik />
     </Pressable>
   );

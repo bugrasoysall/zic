@@ -1,19 +1,14 @@
 import { useState } from 'react';
-import { LayoutAnimation, Platform, Pressable, StyleSheet, UIManager, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from './AppText';
 import type { Kesif, KesifBlok as Blok } from '../data/kesif';
 import { color, font, highlightCorners } from '../theme';
-
-if (Platform.OS === 'android') UIManager.setLayoutAnimationEnabledExperimental?.(true);
-
-const ok = (renk: string) =>
-  `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="${renk}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+import { AcilirAlan, DonenOk, useAcilma } from './Acilir';
 
 /**
  * "Senin haritanda fark ettiklerimiz" bloğu (Figma: KesifBalon 46:360, KesifSatiri 46:364).
- * Balon ekrandaki tek sarı bloktur. Satıra dokununca açıklaması altında açılır.
- * yatayBosluk: ekranın içerik yığını kenar boşluğu vermiyorsa 24 ver (Gezegen detayı, Uyum raporu, Döngü detayı).
+ * Balon ekrandaki tek sarı bloktur. Satıra dokununca açıklaması altında yayla açılır.
+ * yatayBosluk: ekranın içerik yığını kenar boşluğu vermiyorsa 24 ver.
  */
 export function KesifBlok({ blok, yatayBosluk = 0 }: { blok: Blok | null; yatayBosluk?: number }) {
   if (!blok || (!blok.balon && !blok.satirlar.length)) return null;
@@ -35,33 +30,31 @@ export function KesifBlok({ blok, yatayBosluk = 0 }: { blok: Blok | null; yatayB
 
 function Satir({ k }: { k: Kesif }) {
   const [acik, setAcik] = useState(false);
+  const p = useAcilma(acik);
   const acilir = !!k.anlami && k.anlami !== k.satir;
-  const icerik = (
-    <>
-      <View style={styles.satirUst}>
-        <View style={styles.isaret} />
-        <View style={{ flex: 1, gap: 3 }}>
-          <AppText style={styles.satirBaslik}>{k.satirBaslik}</AppText>
-          <AppText style={styles.satirMetin}>{acik ? k.anlami : k.satir}</AppText>
-        </View>
-        {acilir ? (
-          <View style={{ transform: [{ rotate: acik ? '90deg' : '0deg' }] }}>
-            <SvgXml xml={ok(color.muted)} width={16} height={16} />
-          </View>
-        ) : null}
+  const ust = (
+    <View style={styles.satirUst}>
+      <View style={styles.isaret} />
+      <View style={{ flex: 1, gap: 3 }}>
+        <AppText style={styles.satirBaslik}>{k.satirBaslik}</AppText>
+        <AppText style={styles.satirMetin}>{k.satir}</AppText>
       </View>
-    </>
+      {acilir ? <DonenOk ilerleme={p} renk={color.muted} /> : null}
+    </View>
   );
-  if (!acilir) return <View style={styles.satir}>{icerik}</View>;
+  if (!acilir) return <View style={styles.satir}>{ust}</View>;
   return (
     <Pressable
       style={styles.satir}
       accessibilityRole="button"
       accessibilityState={{ expanded: acik }}
       accessibilityHint={acik ? 'Açıklamayı kapatır' : 'Açıklamayı açar'}
-      onPress={() => { LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut); setAcik(!acik); }}
+      onPress={() => setAcik((a) => !a)}
     >
-      {icerik}
+      {ust}
+      <AcilirAlan ilerleme={p}>
+        <AppText style={styles.acilan}>{k.anlami}</AppText>
+      </AcilirAlan>
     </Pressable>
   );
 }
@@ -78,4 +71,5 @@ const styles = StyleSheet.create({
   isaret: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.accent2 },
   satirBaslik: { fontFamily: font.extraboldItalic, fontSize: 16, lineHeight: 19, color: color.text },
   satirMetin: { fontFamily: font.regular, fontSize: 13, lineHeight: 18, color: color.muted },
+  acilan: { fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: color.textSoft, paddingTop: 10, paddingLeft: 20 },
 });

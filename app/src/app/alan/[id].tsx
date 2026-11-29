@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { Basilir } from '../../components/Basilir';
 import { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components';
@@ -62,11 +63,11 @@ function Content({ chart, id }: { chart: Chart; id: AlanId }) {
         <AppText style={styles.tipText}>{a.ipucu}</AppText>
       </View>
       {UYUM_METNI[id] ? (
-        <Pressable accessibilityRole="button" onPress={() => router.navigate('/uyum')} style={({ pressed }) => [styles.compat, pressed && styles.pressed]}>
+        <Basilir accessibilityRole="button" onPress={() => router.navigate('/uyum')} style={styles.compat}>
           <AppText style={styles.compatTitle}>Biriyle uyumuna bak</AppText>
           <AppText style={styles.compatText}>{UYUM_METNI[id]}</AppText>
           <KartCentik />
-        </Pressable>
+        </Basilir>
       ) : null}
     </ScrollView>
   );

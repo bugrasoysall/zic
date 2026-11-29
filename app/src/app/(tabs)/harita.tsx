@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
+import { Basilir } from '../../components/Basilir';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components';
@@ -50,7 +51,7 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
 
       {/* Üst bar: profil + kısa yollar */}
       <View style={[styles.bar, { top: insets.top + 4 }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Doğum bilgilerimi düzenle" onPress={() => router.push('/dogum-bilgileri')} style={styles.profile}>
+        <Basilir accessibilityRole="button" accessibilityLabel="Doğum bilgilerimi düzenle" onPress={() => router.push('/dogum-bilgileri')} style={styles.profile}>
           <View style={styles.avatar}>
             <AppText style={styles.avatarText}>{initial}</AppText>
           </View>
@@ -59,19 +60,19 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
               {name}
             </AppText>
           ) : null}
-        </Pressable>
+        </Basilir>
         <View style={styles.shortcuts}>
-          <Pressable
+          <Basilir
             accessibilityRole="button"
             accessibilityLabel="Kişi ekle"
             onPress={() => router.navigate({ pathname: '/uyum', params: { ekle: String(Date.now()) } })}
-            style={({ pressed }) => [styles.iconBtn, pressed && styles.pressed]}
+            style={styles.iconBtn}
           >
             <SvgXml xml={IKON.kisiEkle} width={22} height={22} />
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Haritanın tamamı" onPress={openFull} style={({ pressed }) => [styles.iconBtn, pressed && styles.pressed]}>
+          </Basilir>
+          <Basilir accessibilityRole="button" accessibilityLabel="Haritanın tamamı" onPress={openFull} style={styles.iconBtn}>
             <SvgXml xml={IKON.haritaTamami} width={22} height={22} />
-          </Pressable>
+          </Basilir>
         </View>
       </View>
 
@@ -95,11 +96,11 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
         </View>
 
         {/* Bugün */}
-        <Pressable
+        <Basilir
           accessibilityRole="button"
           accessibilityHint="Günün tam yorumunu açar"
           onPress={() => router.push('/bugun')}
-          style={({ pressed }) => [styles.today, pressed && styles.pressed]}
+          style={styles.today}
         >
           <View style={styles.todayTop}>
             <AppText style={styles.todayTitle}>Bugün</AppText>
@@ -107,7 +108,7 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
           </View>
           <AppText style={styles.todayText}>{today.text}</AppText>
           <KartCentik sari />
-        </Pressable>
+        </Basilir>
 
         {/* Gezegenlerin */}
         <View style={styles.sectionHead}>
@@ -154,7 +155,7 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
         </View>
 
         {/* Haritanın tamamı */}
-        <Pressable accessibilityRole="button" onPress={openFull} style={({ pressed }) => [styles.full, pressed && styles.pressed]}>
+        <Basilir accessibilityRole="button" onPress={openFull} style={styles.full}>
           <SvgXml
             xml={carkOnizleme(chart.angles.asc.lon, PLANETS.map((k) => ({ lon: b[k].lon, vurgu: k === 'sun' })))}
             width={96}
@@ -165,7 +166,7 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
             <AppText style={styles.fullSub}>Çark, 12 ev ve gezegenlerin arasındaki açılar</AppText>
           </View>
           <KartCentik />
-        </Pressable>
+        </Basilir>
       </View>
     </ScrollView>
   );
@@ -238,7 +239,7 @@ function Sky({ chart, width, height }: { chart: Chart; width: number; height: nu
 
 function TriadCard({ k, label, sign, lon, accent, estimated }: { k: DetailKey; label: string; sign: string; lon: number; accent?: boolean; estimated?: boolean }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${label}, ${sign} ${signDegree(lon)}`} onPress={() => openPlanet(k)} style={({ pressed }) => [styles.triadCard, pressed && styles.pressed]}>
+    <Basilir accessibilityRole="button" accessibilityLabel={`${label}, ${sign} ${signDegree(lon)}`} onPress={() => openPlanet(k)} style={styles.triadCard}>
       <AppText numberOfLines={1} style={styles.small}>
         {label}
       </AppText>
@@ -250,18 +251,18 @@ function TriadCard({ k, label, sign, lon, accent, estimated }: { k: DetailKey; l
         <AppText style={styles.small}>{estimated ? 'tahmini' : signDegree(lon)}</AppText>
       </View>
       <KartCentik />
-    </Pressable>
+    </Basilir>
   );
 }
 
 function PlanetCard({ k, chart }: { k: Exclude<BodyKey, 'northNode'>; chart: Chart }) {
   const p = chart.bodies[k];
   return (
-    <Pressable
+    <Basilir
       accessibilityRole="button"
       accessibilityLabel={`${p.name}, ${p.sign} ${signDegree(p.lon)}, ${p.house}. ev${p.retrograde ? ', geri hareket' : ''}`}
       onPress={() => openPlanet(k)}
-      style={({ pressed }) => [styles.planet, pressed && styles.pressed]}
+      style={styles.planet}
     >
       <View style={styles.planetHead}>
         <AppText numberOfLines={1} style={styles.planetName}>
@@ -279,7 +280,7 @@ function PlanetCard({ k, chart }: { k: Exclude<BodyKey, 'northNode'>; chart: Cha
       </View>
       <AppText style={styles.small}>{`${p.house}. ev`}</AppText>
       <KartCentik />
-    </Pressable>
+    </Basilir>
   );
 }
 

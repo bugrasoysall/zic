@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { color, minTouch, radius } from '../theme';
 import { AppText } from './AppText';
+import { Basilir } from './Basilir';
 
-/** Figma: Button — Style=Primary | Secondary | OnAccent */
+/** Figma: Button — Style=Primary | Secondary | OnAccent. Basınca hafifçe içe göçer. */
 type Props = {
   label: string;
   onPress?: () => void;
@@ -14,17 +15,17 @@ type Props = {
 export function Button({ label, onPress, styleType = 'Primary', disabled, style }: Props) {
   const v = variants[styleType];
   return (
-    <Pressable
+    <Basilir
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [styles.base, v.box, style, (pressed || disabled) && { opacity: disabled ? 0.4 : 0.85 }]}
+      style={[styles.base, v.box, style, disabled && { opacity: 0.4 }]}
     >
       <AppText variant={v.text} style={{ color: v.color }}>
         {label}
       </AppText>
-    </Pressable>
+    </Basilir>
   );
 }
 

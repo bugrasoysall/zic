@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { AcilirAlan, DonenOk, useAcilma } from '../components/Acilir';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, ChartWheel } from '../components';
 import { BackPill } from '../components/BackPill';
@@ -82,6 +82,7 @@ function Content({ chart }: { chart: Chart }) {
 /** Gezegen satırı: dokununca açıklaması açılır. */
 function PlanetRow({ k, p, last }: { k: BodyKey; p: Body; last: boolean }) {
   const [open, setOpen] = useState(false);
+  const acilma = useAcilma(open);
   const info = PLANET_INFO[k];
   return (
     <View style={[styles.planet, last && styles.rowLast]}>
@@ -103,12 +104,10 @@ function PlanetRow({ k, p, last }: { k: BodyKey; p: Body; last: boolean }) {
           <AppText variant="Label/M" tone="muted" style={styles.semibold}>
             {degreeText(p.lon)}
           </AppText>
-          <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" style={open ? styles.chevOpen : undefined} aria-hidden>
-            <Path d="M6 9l6 6 6-6" stroke={color.muted} strokeWidth={2} />
-          </Svg>
+          <DonenOk ilerleme={acilma} renk={color.muted} />
         </View>
       </Pressable>
-      {open ? (
+      <AcilirAlan ilerleme={acilma}>
         <View style={styles.detail}>
           <AppText variant="Body/M" tone="textSoft" style={styles.regular}>
             {info.what}
@@ -121,7 +120,7 @@ function PlanetRow({ k, p, last }: { k: BodyKey; p: Body; last: boolean }) {
             {p.retrograde ? ' Doğduğunda geri hareket ediyordu: bu gezegenin temaları sende daha içe dönük ve düşünülerek yaşanır.' : ''}
           </AppText>
         </View>
-      ) : null}
+      </AcilirAlan>
     </View>
   );
 }
@@ -143,7 +142,6 @@ const styles = StyleSheet.create({
   planetName: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   planetSub: { marginTop: 3 },
   planetRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  chevOpen: { transform: [{ rotate: '180deg' }] },
   rx: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9, backgroundColor: color.accent2 },
   rxText: { fontFamily: font.extraboldItalic, fontSize: 11, lineHeight: 14, color: color.bg },
   detail: { paddingBottom: space.l },
