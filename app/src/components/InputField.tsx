@@ -29,7 +29,7 @@ export function InputField({ label, error, onPress, displayValue, showPlaceholde
       </AppText>
       {onPress ? (
         <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={[styles.box, { borderColor }]}>
-          <AppText style={[styles.value, showPlaceholder && { color: color.muted }]}>{displayValue}</AppText>
+          <AppText numberOfLines={1} style={[styles.value, showPlaceholder && { color: color.muted }]}>{displayValue}</AppText>
         </Pressable>
       ) : (
         <TextInput

@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
   avatarText: { fontFamily: font.blackItalic, fontSize: 16, lineHeight: 19, color: color.accent },
   userName: { flexShrink: 1, fontFamily: font.bold, fontSize: 15, lineHeight: 19, color: color.text },
   shortcuts: { flexDirection: 'row', gap: 8 },
-  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.accent, alignItems: 'center', justifyContent: 'center' },
 
   content: { paddingHorizontal: space.screenX },
   hero: { paddingLeft: 4, paddingTop: 4, gap: 4 },

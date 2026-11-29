@@ -45,8 +45,8 @@ export function gokSvg(asc: number, gunesLon: number, ayLon: number): string {
 
 /** İnce çizgili kısa yol ikonları (sağ üst, 44 px yuvarlak surface düğme içinde 22 px). */
 export const IKON = {
-  kisiEkle: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.text}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.6"/><path d="M2.8 20c.6-3.7 3.4-5.9 6.7-5.9s6.1 2.2 6.7 5.9"/><path d="M19 7.5v6M16 10.5h6"/></svg>`,
-  haritaTamami: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.text}" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="5.2"/><path d="M2.7 12h18.6"/><circle cx="7.6" cy="8.6" r="1.3" fill="${C.accent}" stroke="none"/><circle cx="16.2" cy="15.6" r="1.1" fill="${C.text}" stroke="none"/></svg>`,
+  kisiEkle: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.6"/><path d="M2.8 20c.6-3.7 3.4-5.9 6.7-5.9s6.1 2.2 6.7 5.9"/><path d="M19 7.5v6M16 10.5h6"/></svg>`,
+  haritaTamami: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.accent}" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="5.2"/><path d="M2.7 12h18.6"/><circle cx="7.6" cy="8.6" r="1.3" fill="${C.accent}" stroke="none"/><circle cx="16.2" cy="15.6" r="1.1" fill="${C.accent}" stroke="none"/></svg>`,
   ev: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.accent}" stroke-width="2.2" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7v9h-17z"/></svg>`,
   derece: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${C.accent}" stroke-width="2.2" stroke-linecap="round"><path d="M4 19h16M4 19 17 7"/><path d="M10 19a6 6 0 0 0-1.8-4.3"/></svg>`,
   isik: `<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0.5 C7.6 5 9 6.4 13.5 7 C9 7.6 7.6 9 7 13.5 C6.4 9 5 7.6 0.5 7 C5 6.4 6.4 5 7 0.5Z" fill="${C.accent}"/></svg>`,

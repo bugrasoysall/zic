@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { color, radius, space } from '../theme';
 import { AppText } from './AppText';
@@ -16,13 +16,15 @@ type Props = {
   onDone?: () => void;
   doneLabel?: string;
   children: ReactNode;
+  /** iOS'ta klavye açılınca panel yukarı kalksın (arama alanı olan paneller). */
+  avoidKeyboard?: boolean;
 };
 
-export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', children }: Props) {
+export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', children, avoidKeyboard }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.root}>
+      <KeyboardAvoidingView style={styles.root} behavior={avoidKeyboard && Platform.OS === 'ios' ? 'padding' : undefined} enabled={!!avoidKeyboard}>
         <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Kapat" />
         <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, space.xxxl) }]}>
           <View style={styles.handle} />
@@ -32,7 +34,7 @@ export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', ch
           {children}
           {onDone ? <Button label={doneLabel} onPress={onDone} /> : null}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
