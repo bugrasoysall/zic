@@ -25,6 +25,13 @@ export default function Alan() {
   return <Content chart={data.chart} id={k} />;
 }
 
+/** "Biriyle uyumuna bak" kartının açıklaması; İşte kart gösterilmez. */
+const UYUM_METNI: Record<AlanId, string | null> = {
+  ask: 'Venüs ve Mars yerleşimlerin bir başkasınınkiyle nasıl buluşuyor?',
+  dostluk: 'Bir arkadaşınla haritalarınızın nasıl buluştuğuna bak.',
+  is: null,
+};
+
 function Content({ chart, id }: { chart: Chart; id: AlanId }) {
   const insets = useSafeAreaInsets();
   const a = alanlarOf(chart).find((x) => x.id === id)!;
@@ -49,11 +56,13 @@ function Content({ chart, id }: { chart: Chart; id: AlanId }) {
         <AppText style={styles.tipLabel}>Sana bir ipucu</AppText>
         <AppText style={styles.tipText}>{a.ipucu}</AppText>
       </View>
-      <Pressable accessibilityRole="button" onPress={() => router.navigate('/uyum')} style={({ pressed }) => [styles.compat, pressed && styles.pressed]}>
-        <AppText style={styles.compatTitle}>Biriyle uyumuna bak</AppText>
-        <AppText style={styles.compatText}>Venüs ve Mars yerleşimlerin bir başkasınınkiyle nasıl buluşuyor?</AppText>
-        <KartCentik />
-      </Pressable>
+      {UYUM_METNI[id] ? (
+        <Pressable accessibilityRole="button" onPress={() => router.navigate('/uyum')} style={({ pressed }) => [styles.compat, pressed && styles.pressed]}>
+          <AppText style={styles.compatTitle}>Biriyle uyumuna bak</AppText>
+          <AppText style={styles.compatText}>{UYUM_METNI[id]}</AppText>
+          <KartCentik />
+        </Pressable>
+      ) : null}
     </ScrollView>
   );
 }

@@ -55,10 +55,7 @@ export default function Karsilama() {
       <View style={styles.spacer} />
 
       <Button label="Haritamı oluştur" onPress={() => router.push(NEXT)} />
-      <View style={styles.account}>
-        <Button styleType="Secondary" label="Giriş yap" style={styles.half} onPress={() => router.push(NEXT)} />
-        <Button styleType="Secondary" label="Üye ol" style={styles.half} onPress={() => router.push(NEXT)} />
-      </View>
+      {/* "Giriş yap" ve "Üye ol" üyelik (Supabase) gelene kadar gizli; o adımda geri gelecek. */}
     </ScrollView>
   );
 }
@@ -74,6 +71,4 @@ const styles = StyleSheet.create({
   gridRow: { flexDirection: 'row', gap: space.xs },
   sunNow: { marginTop: 10 },
   spacer: { flexGrow: 1, minHeight: space.xxxl },
-  account: { marginTop: 10, flexDirection: 'row', gap: 10 },
-  half: { flex: 1 },
 });

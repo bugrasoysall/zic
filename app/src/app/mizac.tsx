@@ -33,7 +33,7 @@ function Content({ chart }: { chart: Chart }) {
           <AppText style={styles.body}>{o.metin}</AppText>
         </View>
       ))}
-      <AppText style={styles.note}>Haritandaki gezegenlerin element ve niteliklerine göre hesaplanır.</AppText>
+      <AppText style={styles.note}>{"Bu ölçekler, haritandaki on gezegenin ve Yükselen'in hangi element ve niteliklerde toplandığına göre hesaplanır."}</AppText>
     </ScrollView>
   );
 }

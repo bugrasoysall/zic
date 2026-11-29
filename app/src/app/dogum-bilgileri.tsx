@@ -111,7 +111,7 @@ export default function DogumBilgileri() {
             />
           </View>
           <AppText variant="Body/S" tone="muted" style={styles.note}>
-            Saatini bilmiyorsan 12:00 seç. Güneş ve gezegenler doğru çıkar, yükselen burcun ve evlerin tahmini olur.
+            {"Saatini bilmiyorsan 12:00 seç. Güneş ve gezegenlerin burçları çoğunlukla doğru çıkar; Ay'ın burcu nadiren değişebilir, Yükselen ve evler ise tahmini olur."}
           </AppText>
           {errors.form ? (
             <AppText variant="Body/S" tone="accent2" accessibilityRole="alert" style={styles.note}>

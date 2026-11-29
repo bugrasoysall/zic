@@ -29,7 +29,7 @@ function Content({ myName, chart, person, ad }: { myName: string; chart: Chart; 
       <AppText accessibilityRole="header" style={styles.title}>
         Gezegen bağlantıları
       </AppText>
-      <AppText style={styles.sub}>İki haritanız arasındaki açılar. Derece, açının ne kadar sıkı olduğunu gösterir.</AppText>
+      <AppText style={styles.sub}>İki haritanız arasındaki açılar. Derece ne kadar küçükse bağlantı o kadar güçlü hissedilir.</AppText>
       {!person ? (
         <AppText style={styles.empty}>Bu kişi bulunamadı.</AppText>
       ) : rows.length === 0 ? (

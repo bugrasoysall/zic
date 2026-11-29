@@ -27,8 +27,8 @@ export function mizac(burclar: string[]) {
     baslik: `${O.enerji.ozet[te]}, ${O.karar.ozet[tk]}`,
     olcekler: [
       { id: 'enerji', baslik: 'Enerjin', sol: O.enerji.sol, sag: O.enerji.sag, deger: enerji, metin: O.enerji.metin[te] },
-      { id: 'karar', baslik: 'Karar verirken', sol: O.karar.sol, sag: O.karar.sag, deger: karar, metin: O.karar.metin[tk] },
-      { id: 'tempo', baslik: 'Temponun', sol: O.tempo.sol, sag: O.tempo.sag, deger: tempo, metin: O.tempo.metin[tt] },
+      { id: 'karar', baslik: 'Kararların', sol: O.karar.sol, sag: O.karar.sag, deger: karar, metin: O.karar.metin[tk] },
+      { id: 'tempo', baslik: 'Tempon', sol: O.tempo.sol, sag: O.tempo.sag, deger: tempo, metin: O.tempo.metin[tt] },
     ],
   };
 }

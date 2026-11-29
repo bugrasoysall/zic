@@ -206,53 +206,44 @@ export const ABBR: Record<string, string> = {
 
 export const PLANET_INFO: Record<string, { what: string; in: (s: string) => string }> = {
   sun: {
-    what: 'Kimliğini, yaşam amacını ve temel enerjini temsil eder.',
-    in: (s: string) =>
-      `Güneşin ${s} burcunda olması, hayatına ${s} enerjisini merkeze alarak yürüdüğünü gösterir. Başkalarına nasıl göründüğünden çok kim olduğunun özüdür.`,
+    what: 'Kim olduğunu, neyle canlı hissettiğini ve hayatta neyin peşinden gittiğini anlatır.',
+    in: (s: string) => `Güneş'in ${s} burcunda. Kendini en çok ${s} burcunun yollarıyla ifade ettiğinde kendin gibi hissedersin; bu, başkalarına nasıl göründüğünden çok özünle ilgilidir.`,
   },
   moon: {
-    what: 'Duygusal dünyanı, içgüdülerini ve güvenlik ihtiyacını yönetir.',
-    in: (s: string) =>
-      `Ay ${s} burcunda: duygusal tepkilerin ve iç huzur ihtiyacın ${s} rengiyle şekilleniyor. Kimseye söylemediğin ama içinde yaşadığın alan bu.`,
+    what: 'Duygusal ihtiyaçlarını, içgüdülerini ve kendini neyin güvende hissettirdiğini anlatır.',
+    in: (s: string) => `Ay'ın ${s} burcunda. Duygularını yaşama ve iç huzuru bulma biçimin ${s} burcunun izlerini taşır; çoğu zaman kimseye söylemediğin ama içinde taşıdığın alan budur.`,
   },
   mercury: {
-    what: 'Düşünce tarzını, iletişim biçimini ve öğrenme sürecini belirler.',
-    in: (s: string) =>
-      `Merkür ${s} burcunda: zihnin ve sözlerin ${s} enerjisiyle akar. Bilgiyi nasıl işlediğin, nasıl konuştuğun buradan gelir.`,
+    what: 'Nasıl düşündüğünü, öğrendiğini ve konuştuğunu anlatır.',
+    in: (s: string) => `Merkür'ün ${s} burcunda. Bilgiyi işleme ve kendini anlatma biçimin ${s} burcunun tarzını taşır.`,
   },
   venus: {
-    what: 'Aşk anlayışını, güzellik algını ve ne tür ilişkileri çektiğini gösterir.',
-    in: (s: string) =>
-      `Venüs ${s} burcunda: kalbin ve estetik duygun ${s} titreşiminde. Sevgiyi nasıl verip aldığını buradan okuyabilirsin.`,
+    what: 'Nasıl sevdiğini, neye değer verdiğini ve neden keyif aldığını anlatır.',
+    in: (s: string) => `Venüs'ün ${s} burcunda. Sevgiyi verme ve alma biçimin, güzel bulduğun şeyler ${s} burcunun diliyle konuşur.`,
   },
   mars: {
-    what: 'Eylem biçimini, arzularını, motivasyonunu ve enerji kullanımını temsil eder.',
-    in: (s: string) =>
-      `Mars ${s} burcunda: harekete geçme biçimin ve tutkun ${s} rengi taşıyor. Ne için savaşacağını ve nasıl kazanacağını buradan anlarsın.`,
+    what: 'Nasıl harekete geçtiğini, neyi istediğini ve enerjini nasıl kullandığını anlatır.',
+    in: (s: string) => `Mars'ın ${s} burcunda. Harekete geçme biçimin ve tutkun ${s} burcunun temposunu taşır; neyin peşinden koşacağını da buradan okuyabilirsin.`,
   },
   jupiter: {
-    what: 'Büyüme, bolluk, şans ve yaşam felsefenle ilgili alanlara işaret eder.',
-    in: (s: string) =>
-      `Jüpiter ${s} burcunda: hayatında en kolay büyüdüğün ve bolluğun aktığı alan burası. ${s} enerjisiyle uyumlu adımlar attığında kapılar açılıyor.`,
+    what: 'Nerede büyüdüğünü, fırsat bulduğunu ve hayata nasıl anlam kattığını anlatır.',
+    in: (s: string) => `Jüpiter'in ${s} burcunda. ${s} burcunun temalarına yöneldiğinde kapıların daha kolay açıldığını fark edebilirsin.`,
   },
   saturn: {
-    what: 'Disiplin, sorumluluk, sınırlar ve uzun vadeli öğrenme derslerini temsil eder.',
-    in: (s: string) => `Satürn ${s} burcunda: en çok direnç hissettiğin ve büyümeye zorlandığın alan. Zorlu ama en değerli öğretmen.`,
+    what: 'Sorumluluklarını, sınırlarını ve zamanla olgunlaştığın alanları anlatır.',
+    in: (s: string) => `Satürn'ün ${s} burcunda. En çok emek istediğin ama zamanla en sağlam ustalığı kazandığın alan burası.`,
   },
   uranus: {
-    what: 'Özgünlüğünü, değişim ihtiyacını ve beklenmedik dönüşleri temsil eder.',
-    in: (s: string) =>
-      `Uranüs ${s} burcunda: kuşağınla paylaştığın yenilik ve kopuş enerjisi. Haritandaki evi, kalıpları en çok kırmak istediğin alanı gösterir.`,
+    what: 'Özgünlüğünü, değişim ihtiyacını ve kalıpları kırma isteğini anlatır.',
+    in: (s: string) => `Uranüs ${s} burcunda; bu, kuşağınla paylaştığın bir yenilik isteği. Asıl kişisel olan, haritandaki evi: kalıpları en çok kırmak istediğin alanı gösterir.`,
   },
   neptune: {
-    what: 'Hayal gücünü, sezgini ve idealize ettiğin şeyleri temsil eder.',
-    in: (s: string) =>
-      `Neptün ${s} burcunda: kuşağının ortak rüyası. Haritandaki evi, ilham aldığın ama netliği zor bulduğun alanı gösterir.`,
+    what: 'Hayal gücünü, sezgini ve idealleştirdiğin şeyleri anlatır.',
+    in: (s: string) => `Neptün ${s} burcunda; bu, kuşağının ortak hayali. Asıl kişisel olan, haritandaki evi: ilham aldığın ama netliği zor bulduğun alanı gösterir.`,
   },
   pluto: {
-    what: 'Derin dönüşümü, gücü ve yeniden doğuş süreçlerini temsil eder.',
-    in: (s: string) =>
-      `Plüton ${s} burcunda: kuşağının dönüşüm teması. Haritandaki evi, hayatında köklü değişimlerin yaşandığı alanı gösterir.`,
+    what: 'Derin dönüşümü, gücünü ve yeniden doğuşlarını anlatır.',
+    in: (s: string) => `Plüton ${s} burcunda; bu, kuşağının dönüşüm teması. Asıl kişisel olan, haritandaki evi: hayatında köklü değişimlerin yaşandığı alanı gösterir.`,
   },
 };
 
@@ -347,41 +338,41 @@ export const MOD_COMPAT: Record<string, Record<string, number>> = {
 
 export const SYN_DESC: Record<string, Record<string, string>> = {
   'sun-moon': {
-    at: 'Güneş enerjin, diğer kişinin duygusal dünyasını besliyor — birbirinizi tamamlıyorsunuz.',
-    trine: 'Güneş-Ay trinesi: ilişkide doğal bir akış ve duygusal uyum var.',
-    sextile: 'Güneş-Ay sekstili: birbirinizi desteklemek için iyi bir temel.',
-    square: 'Güneş-Ay karesi: ego ile duygular zaman zaman çatışabilir.',
-    opposition: 'Güneş-Ay karşıtlığı: birbirinizi tamamlıyorsunuz ama denge gerekiyor.',
-    conjunction: 'Güneş-Ay kavuşumu: birbirinizle derin bir rezonans hissediyorsunuz.',
+    at: 'Güneş enerjin, onun duygusal dünyasını besliyor; birbirinizi tamamlıyorsunuz.',
+    trine: 'Güneş ile Ay üçgen: ilişkide doğal bir akış ve duygusal uyum var.',
+    sextile: 'Güneş ile Ay altmışlık: birbirinizi desteklemek için iyi bir zemin var.',
+    square: 'Güneş ile Ay kare: istekler ile duygular zaman zaman çatışabilir.',
+    opposition: 'Güneş ile Ay karşıt: birbirinizi tamamlıyorsunuz ama denge gerekiyor.',
+    conjunction: 'Güneş ile Ay kavuşum: birbirinizi derinden tanıdığınızı hissediyorsunuz.',
   },
   'venus-mars': {
-    trine: 'Venüs-Mars trinesi: fiziksel ve duygusal çekim çok güçlü.',
-    sextile: 'Venüs-Mars sekstili: aralarındaki çekim doğal ve akıcı.',
-    square: 'Venüs-Mars karesi: güçlü bir çekim var ama sürtüşme de kaçınılmaz.',
-    opposition: 'Venüs-Mars karşıtlığı: manyetik bir çekim, ama farklı ihtiyaçlar.',
-    conjunction: 'Venüs-Mars kavuşumu: tutkulu ve yoğun bir bağ.',
+    trine: 'Venüs ile Mars üçgen: aranızdaki çekim güçlü ve rahat.',
+    sextile: 'Venüs ile Mars altmışlık: aranızdaki çekim doğal ve akıcı.',
+    square: 'Venüs ile Mars kare: güçlü bir çekim var, yanında küçük sürtüşmeler de olabilir.',
+    opposition: 'Venüs ile Mars karşıt: manyetik bir çekim; ihtiyaçlarınız ise farklı.',
+    conjunction: 'Venüs ile Mars kavuşum: tutkulu ve yoğun bir bağ.',
   },
   'sun-sun': {
-    trine: 'Aynı elementi paylaşıyorsunuz — değerleriniz ve yaşam felsefeleri benzer.',
-    sextile: 'Güneş sekstili: birbirinizin büyümesini destekliyorsunuz.',
-    square: 'Güneş karesi: birbirinizi meydan okutuyorsunuz — büyütücü ama zorlu.',
-    opposition: 'Güneş karşıtlığı: farklı kişilikler, ama birbirini tamamlama potansiyeli.',
-    conjunction: 'Aynı güneş burcu: benzer değerler ve yaşam yönü.',
+    trine: 'Güneşleriniz aynı elementte: değerleriniz ve hayata bakışınız benzer.',
+    sextile: 'Güneşleriniz altmışlık: birbirinizin büyümesini destekliyorsunuz.',
+    square: 'Güneşleriniz kare: birbirinize meydan okuyorsunuz; zorlayıcı ama büyütücü.',
+    opposition: 'Güneşleriniz karşıt: farklı kişilikler, birbirini tamamlama imkânıyla.',
+    conjunction: 'Aynı Güneş burcu: benzer değerler ve benzer bir hayat yönü.',
   },
   'moon-moon': {
-    conjunction: 'Ay kavuşumu: duygusal dünyanız birbirine çok yakın, derin bir anlayış var.',
-    trine: 'Ay trinesi: birbirinizin iç dünyasını sezgisel olarak anlıyorsunuz.',
-    sextile: 'Ay sekstili: duygusal destek doğal geliyor.',
-    square: 'Ay karesi: farklı duygusal ihtiyaçlar — anlayış gerektirir.',
-    opposition: 'Ay karşıtlığı: farklı duygusal tepkiler, ama tamamlayıcı olabilir.',
+    conjunction: 'Aylarınız kavuşum: duygusal dünyalarınız çok yakın, derin bir anlayış var.',
+    trine: 'Aylarınız üçgen: birbirinizin iç dünyasını sezgiyle anlıyorsunuz.',
+    sextile: 'Aylarınız altmışlık: duygusal destek kendiliğinden geliyor.',
+    square: 'Aylarınız kare: duygusal ihtiyaçlarınız farklı; anlayış gerektirir.',
+    opposition: 'Aylarınız karşıt: duygulara farklı tepki veriyorsunuz, ama birbirinizi tamamlayabilirsiniz.',
   },
 };
 
 export const COMPAT_TEASERS: ((a: string, b: string, score: number) => string)[] = [
   (a: string, b: string, score: number) =>
-    `${a} ve ${b} arasındaki dinamik düşündüğünden ${score > 65 ? 'çok daha' : 'biraz daha'} karmaşık. Element uyumunun ötesinde, Mars ve Venüs açıları ilişkinin gerçek dokusunu belirliyor.`,
+    `${a} ve ${b} arasındaki bağ, ilk bakışta göründüğünden ${score > 65 ? 'çok daha' : 'biraz daha'} katmanlı. Element uyumunun ötesinde, Venüs ve Mars bağlantıları ilişkinin asıl dokusunu belirliyor.`,
   (a: string, b: string, score: number) =>
-    `İlk bakışta ${score > 70 ? 'güçlü bir uyum' : 'zorlu bir gerilim'} görünüyor — ama asıl hikaye Ay bağlantılarında gizli. ${a}'in iç dünyası ile ${b}'in enerjisi gerçekte nasıl konuşuyor?`,
+    `İlk bakışta ${score > 70 ? 'güçlü bir uyum' : 'belirgin bir gerilim'} görünüyor; asıl hikâye ise Ay bağlantılarında. İkinizin iç dünyası birbirine nasıl karşılık veriyor?`,
   (a: string, b: string, score: number) =>
-    `Bu iki harita arasında ${score > 65 ? 'sıradan dışı bir rezonans' : 'ilginç bir karşıtlık'} var. Derin analiz, hangi alanda büyüyeceğinizi ve nerede kendiniz kalacağınızı gösteriyor.`,
+    `Bu iki harita arasında ${score > 65 ? 'sıra dışı bir yakınlık' : 'ilginç bir karşıtlık'} var. Derin analiz, birlikte nerede büyüyeceğinizi ve nerede kendiniz kalacağınızı gösteriyor.`,
 ];

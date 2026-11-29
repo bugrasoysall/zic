@@ -92,7 +92,7 @@ function Content({ chart }: { chart: Chart }) {
           Mizacın
         </AppText>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Mizacın, ayrıntılar" onPress={() => router.push('/mizac')} style={({ pressed }) => [styles.mizac, pressed && styles.pressed]}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Mizacın, ayrıntıları aç" onPress={() => router.push('/mizac')} style={({ pressed }) => [styles.mizac, pressed && styles.pressed]}>
         <AppText style={styles.mizacTitle}>{m.baslik}</AppText>
         {m.olcekler.map((o) => (
           <Olcek key={o.id} sol={o.sol} sag={o.sag} deger={o.deger} />

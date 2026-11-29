@@ -205,7 +205,7 @@ function AddPerson({
     <View style={styles.form}>
       <AppText variant="Heading/S">{initial ? `${initial.name} kişisini düzenle` : 'Kimi ekleyelim?'}</AppText>
       <AppText variant="Label/S" tone="muted">
-        Bilgileri bu cihazda kişi olarak kaydedilir.
+        Bilgileri yalnızca bu cihazda saklanır.
       </AppText>
       <View style={styles.fields}>
         <InputField label="Adı" value={name} onChangeText={setName} placeholder="Adını yaz" maxLength={40} error={err.name} />
@@ -216,7 +216,7 @@ function AddPerson({
         </View>
         {clash ? (
           <AppText variant="Label/S" tone="muted">
-            Bu isimde biri kayıtlı; bilgileri güncellenecek.
+            Bu adla biri zaten kayıtlı; kaydedersen bilgileri güncellenir.
           </AppText>
         ) : null}
         <Button label={initial ? 'Kaydet' : 'Uyumu hesapla'} onPress={submit} />

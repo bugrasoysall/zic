@@ -72,8 +72,8 @@ function Content({ chart }: { chart: Chart }) {
         )}
       </View>
       <AppText variant="Body/S" tone="muted" style={styles.note}>
-        Açılar gezegenler arasındaki ilişkiyi gösterir. Üçgen ve sekstil akışı kolay enerjilerdir; kare ve karşıt zorlayıcı ama büyütücü gerilimler
-        yaratır; kavuşumda iki enerji birleşir.
+        Açılar gezegenlerin birbirleriyle nasıl konuştuğunu gösterir. Üçgen ve altmışlık kolay akar; kare ve karşıt zorlar ama büyütür; kavuşumda iki
+        gezegen birlikte çalışır.
       </AppText>
     </ScrollView>
   );

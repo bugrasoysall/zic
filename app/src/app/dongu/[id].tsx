@@ -193,7 +193,7 @@ function Detail({ p, now }: { p: CyclePeriod; now: Date }) {
           <View style={styles.premium}>
             <AppText style={styles.premiumLabel}>Premium</AppText>
             <AppText style={styles.premiumTitle}>Bu dönemi derinleştir</AppText>
-            <AppText style={styles.premiumText}>Bu transitin senin haritanda neye dokunduğunu, kişisel bir okumayla.</AppText>
+            <AppText style={styles.premiumText}>Bu dönemin haritanda neye dokunduğunu sana özel bir okumayla öğren.</AppText>
           </View>
         </View>
       </ScrollView>

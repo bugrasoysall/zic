@@ -287,7 +287,7 @@
   // ── KİŞİSEL TRANSİTLER ─────────────────────────────────────────────────
   var ASPECTS = [
     { key: 'conjunction', name: 'Kavuşum', angle: 0 },
-    { key: 'sextile', name: 'Sekstil', angle: 60 },
+    { key: 'sextile', name: 'Altmışlık', angle: 60 },
     { key: 'square', name: 'Kare', angle: 90 },
     { key: 'trine', name: 'Üçgen', angle: 120 },
     { key: 'opposition', name: 'Karşıt', angle: 180 }
