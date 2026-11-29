@@ -1,7 +1,7 @@
 {
- "versiyon": "0.2.0",
+ "versiyon": "1.0.0",
  "dil": "tr",
- "durum": "Üçlü çekirdek tamam: Güneş, Ay, Yükselen (36 metin, 29.11.2026). Gezegenler yazılıyor; eksik anahtarlar için ekran bölümü gizlenir.",
+ "durum": "Tamam: 96 metin (Güneş, Ay, Yükselen, Merkür, Venüs, Mars, Jüpiter, Satürn), 29.11.2026.",
  "burclar": {
   "koc": "Koç",
   "boga": "Boğa",
@@ -43,31 +43,36 @@
    "ad": "Merkür",
    "soru": "Nasıl düşünüp konuşuyorsun?",
    "sira": 4,
-   "durum": "planlandi"
+   "durum": "tamam",
+   "aciklama": "Nasıl düşündüğün, öğrendiğin ve konuştuğun."
   },
   "venus": {
    "ad": "Venüs",
    "soru": "Nasıl seviyor, neye değer veriyorsun?",
    "sira": 5,
-   "durum": "planlandi"
+   "durum": "tamam",
+   "aciklama": "Nasıl sevdiğin, neye değer verdiğin ve neden keyif aldığın."
   },
   "mars": {
    "ad": "Mars",
    "soru": "Nasıl harekete geçiyorsun?",
    "sira": 6,
-   "durum": "planlandi"
+   "durum": "tamam",
+   "aciklama": "Nasıl harekete geçtiğin, istediğin için nasıl mücadele ettiğin."
   },
   "jupiter": {
    "ad": "Jüpiter",
    "soru": "Nerede büyüyorsun?",
    "sira": 7,
-   "durum": "planlandi"
+   "durum": "tamam",
+   "aciklama": "Hayatında nerede büyüdüğün ve fırsat bulduğun. Jüpiter bir burçta yaklaşık bir yıl kalır."
   },
   "saturn": {
    "ad": "Satürn",
    "soru": "Nerede olgunlaşıyorsun?",
    "sira": 8,
-   "durum": "planlandi"
+   "durum": "tamam",
+   "aciklama": "Nerede sınandığın ve zamanla olgunlaştığın. Satürn bir burçta yaklaşık iki buçuk yıl kalır."
   }
  },
  "alanlar": {
@@ -670,6 +675,966 @@
    ],
    "buyumeYonu": "Kendi şeklini korumak, başkalarına uyum sağlama yeteneğini bir yük olmaktan çıkarır.",
    "kendineSor": "Kimseye uyum sağlamak zorunda olmasaydım nasıl görünürdüm?"
+  },
+  "merkur.koc": {
+   "baslik": "Hızlı karar",
+   "ozet": "Düşündüğünü hemen söyleyen, kararlarını çabuk ve cesurca veren bir zihin.",
+   "nasilGorunur": "Bir fikir aklına geldiğinde onu uzun uzun tartmaktansa hemen dile getirirsin. Tartışmadan kaçmaz, hatta zaman zaman ondan enerji alırsın. Lafı dolandırmayı sevmez, doğrudan konuya girersin. Hızlı düşünmen seni krizlerde öne çıkarır; ama bazen dinlemeyi bitirmeden cevap vermeye başlayabilirsin.",
+   "gucluYanlar": [
+    "Çabuk karar verebilmek",
+    "Açık ve dolaysız iletişim",
+    "Fikrini savunma cesareti"
+   ],
+   "golgeTaraf": [
+    "Karşındakini dinlemeden yanıt vermek",
+    "Sözlerin niyetinden sert çıkması"
+   ],
+   "buyumeYonu": "Cevap vermeden önce karşındakinin cümlesini bitirmesine izin vermek, fikirlerine daha çok kulak verilmesini sağlar.",
+   "kendineSor": "Son tartışmamda gerçekten dinledim mi, yoksa sıramı mı bekledim?"
+  },
+  "merkur.boga": {
+   "baslik": "Sağlam düşünce",
+   "ozet": "Yavaş ama derinden düşünen, bir kez öğrendiğini kolay kolay unutmayan pratik bir zihin.",
+   "nasilGorunur": "Bir konuyu kavramak için zamana ihtiyaç duyarsın, ama kavradığında sağlam kavrarsın. Somut örnekler ve uygulanabilir fikirler seni soyut teorilerden daha çok ikna eder. Sakin ve ölçülü konuşursun; sesinde güven veren bir tını vardır. Fikrini değiştirmen zordur, bu da seni hem güvenilir hem zaman zaman inatçı yapar.",
+   "gucluYanlar": [
+    "Kalıcı ve derin öğrenme",
+    "Pratik ve uygulanabilir fikirler",
+    "Sakin ve güven veren konuşma"
+   ],
+   "golgeTaraf": [
+    "Yeni fikirlere geç açılmak",
+    "Bir kez karar verince başka ihtimali dinlememek"
+   ],
+   "buyumeYonu": "Fikrini savunmadan önce karşı görüşü bir kez gerçekten tartmak, sağlamlığına esneklik katar.",
+   "kendineSor": "Uzun zamandır değiştirmediğim hangi fikrim yeniden düşünülmeyi hak ediyor?"
+  },
+  "merkur.ikizler": {
+   "baslik": "Çevik zihin",
+   "ozet": "Hızlı öğrenen, bağlantı kuran ve kelimelerle oynamayı seven meraklı bir zihin.",
+   "nasilGorunur": "Merkür burada kendi evindedir; zihnin en rahat çalıştığı yer burasıdır. Aynı anda birkaç konuyu takip edebilir, farklı bilgileri hızla birbirine bağlayabilirsin. Konuşmak, yazmak, soru sormak sana enerji verir. Esprili ve akıcı bir anlatımın vardır. Merakın o kadar geniştir ki bazen bir konuyu derinleştirmeden yenisine geçebilirsin.",
+   "gucluYanlar": [
+    "Hızlı öğrenme ve uyum",
+    "Esprili ve akıcı iletişim",
+    "Farklı fikirleri birleştirebilmek"
+   ],
+   "golgeTaraf": [
+    "Yüzeyde kalıp derinleşmemek",
+    "Zihnin sürekli meşgul olup dinlenememesi"
+   ],
+   "buyumeYonu": "Bir konuda yavaşlayıp derinleşmek, hızlı zihnine kalıcı bir uzmanlık kazandırır.",
+   "kendineSor": "Bu hafta hangi tek konuya daha derin bakmak istiyorum?"
+  },
+  "merkur.yengec": {
+   "baslik": "Hisseden zihin",
+   "ozet": "Düşüncelerini duygularıyla birlikte işleyen, hafızası güçlü ve sezgisel bir zihin.",
+   "nasilGorunur": "Bir konuyu sadece mantıkla değil, nasıl hissettirdiğiyle de değerlendirirsin. Hafızan güçlüdür; özellikle duygusal anları ve küçük ayrıntıları unutmazsın. Konuşurken karşındakinin ruh hâlini sezer, sözlerini ona göre seçersin. Güvendiğin ortamda rahat konuşur, yabancı bir ortamda daha temkinli olursun.",
+   "gucluYanlar": [
+    "Güçlü hafıza",
+    "Empatiyle iletişim kurabilmek",
+    "Sezgisel kavrayış"
+   ],
+   "golgeTaraf": [
+    "Kararları ruh hâline göre değiştirmek",
+    "Eleştiriyi kişisel algılamak"
+   ],
+   "buyumeYonu": "Bir eleştiriyi duymadan önce onu kişiliğinden ayırmak, öğrenmeni kolaylaştırır.",
+   "kendineSor": "Son aldığım eleştiride gerçekten söylenen neydi?"
+  },
+  "merkur.aslan": {
+   "baslik": "Sahnedeki ses",
+   "ozet": "Kendinden emin, yaratıcı ve etkileyici bir dille düşünen ve konuşan bir zihin.",
+   "nasilGorunur": "Bir fikri anlatırken onu bir hikâyeye dönüştürmeyi seversin. Konuşman sıcak, renkli ve ikna edicidir; insanlar seni dinlemekten keyif alır. Düşüncelerinde büyük resmi ve yaratıcı olanı görürsün. Fikirlerine bağlanırsın; onlar biraz da senin bir parçandır. Bu yüzden itiraz edildiğinde kendini savunma isteği duyabilirsin.",
+   "gucluYanlar": [
+    "Etkileyici ve sıcak anlatım",
+    "Yaratıcı düşünce",
+    "İnsanları ikna edebilme"
+   ],
+   "golgeTaraf": [
+    "Fikrine itirazı kendine itiraz sanmak",
+    "Konuşmayı fazla üstlenmek"
+   ],
+   "buyumeYonu": "Başkasının fikrini de sahneye davet etmek, sözlerinin etkisini artırır.",
+   "kendineSor": "En son ne zaman başkasının fikri sayesinde kendi fikrimi değiştirdim?"
+  },
+  "merkur.basak": {
+   "baslik": "Keskin analiz",
+   "ozet": "Ayrıntıları gören, düzenli düşünen ve her şeyi daha iyi hâle getirmek isteyen analitik bir zihin.",
+   "nasilGorunur": "Merkür burada da güçlüdür; zihnin net, dikkatli ve sistemlidir. Bir sorunu parçalarına ayırıp çözmek sana doğal gelir. Yanlışı, eksiği ya da tutarsızlığı başkalarından önce fark edersin. Sözlerini özenle seçer, açık ve işe yarar bir dil kullanırsın. Aynı titizlik bazen gereksiz kaygıya ve sonu gelmeyen düzeltmelere dönüşebilir.",
+   "gucluYanlar": [
+    "Ayrıntıya dikkat",
+    "Sistemli problem çözme",
+    "Net ve işe yarar iletişim"
+   ],
+   "golgeTaraf": [
+    "Aşırı düşünüp kaygılanmak",
+    "Eleştiriyi gereğinden sert dile getirmek"
+   ],
+   "buyumeYonu": "Neyin yeterince iyi olduğuna karar vermek, analiz gücünü yorgunluktan korur.",
+   "kendineSor": "Şu an zihnimde hangi küçük ayrıntıyı gereğinden büyütüyorum?"
+  },
+  "merkur.terazi": {
+   "baslik": "Dengeli söz",
+   "ozet": "Her iki tarafı da görmeye çalışan, nazik ve diplomatik bir zihin.",
+   "nasilGorunur": "Bir konuyu değerlendirirken farklı bakış açılarını yan yana koymayı seversin. Konuşurken kırıcı olmamaya özen gösterir, sözlerini incelikle seçersin. İyi bir arabulucu ve dinleyicisin. Fikirlerini başkalarıyla konuşarak netleştirirsin. Her ihtimali tartmak ise bazen karar vermeyi uzatabilir.",
+   "gucluYanlar": [
+    "Diplomatik ve nazik iletişim",
+    "Farklı görüşleri anlayabilmek",
+    "Adil değerlendirme"
+   ],
+   "golgeTaraf": [
+    "Karar vermeyi uzun süre ertelemek",
+    "Kırmamak için net konuşmamak"
+   ],
+   "buyumeYonu": "Kendi görüşünü de seçeneklerden biri olarak masaya koymak, dengeni gerçek kılar.",
+   "kendineSor": "Hangi kararı, yanlış seçmekten korktuğum için erteliyorum?"
+  },
+  "merkur.akrep": {
+   "baslik": "Derin sorgu",
+   "ozet": "Yüzeyin altına bakan, sırları ve gerçek nedenleri merak eden araştırmacı bir zihin.",
+   "nasilGorunur": "Sana söylenene değil, söylenmeyene dikkat edersin. Bir konuyu kökünden anlamadan rahat edemezsin. Az ama etkili konuşursun; sözlerin gerektiğinde keskin olabilir. İnsanların niyetlerini sezmekte güçlüsün. Bilgiyi kolay paylaşmaz, güvendiğin kişilere açılırsın.",
+   "gucluYanlar": [
+    "Derinlemesine araştırma",
+    "İnsanların niyetini sezebilmek",
+    "Odaklı ve etkili konuşma"
+   ],
+   "golgeTaraf": [
+    "Her şeyde gizli bir niyet aramak",
+    "Sözlerini bir silaha dönüştürmek"
+   ],
+   "buyumeYonu": "Merakını şüpheden ayırdığında, derin sezgin insanlarla arana duvar değil köprü kurar.",
+   "kendineSor": "Hangi konuşmada şüphe yerine merakla dinleyebilirim?"
+  },
+  "merkur.yay": {
+   "baslik": "Büyük resim",
+   "ozet": "Fikirleri, inançları ve anlamı keşfetmeye aç, iyimser ve açık sözlü bir zihin.",
+   "nasilGorunur": "Ayrıntılardan çok büyük resim ilgini çeker. Felsefe, kültür, yolculuk ve yeni bakış açıları zihnini besler. Düşündüğünü dolaysız söylersin; dürüstlüğün bazen fazla doğrudan bulunabilir. Öğretmeyi ve anlatmayı seversin. Heyecanlandığında ayrıntıları atlayabilir ya da fazla büyük sözler verebilirsin.",
+   "gucluYanlar": [
+    "İlham veren anlatım",
+    "Geniş bakış açısı",
+    "Dürüstlük"
+   ],
+   "golgeTaraf": [
+    "Ayrıntıları gözden kaçırmak",
+    "Düşünmeden kırıcı olabilmek"
+   ],
+   "buyumeYonu": "Büyük fikrini küçük ve somut bir adıma çevirmek, onu hayata geçirmenin yoludur.",
+   "kendineSor": "Çok sevdiğim bir fikri bu hafta hangi küçük adımla denerim?"
+  },
+  "merkur.oglak": {
+   "baslik": "Yapılandıran zihin",
+   "ozet": "Ciddi, planlı ve sonuç odaklı düşünen; sözünü ölçüp tartan bir zihin.",
+   "nasilGorunur": "Bir fikri sadece ilginç olduğu için değil, işe yarayıp yaramadığına bakarak değerlendirirsin. Plan yapmak, adım adım ilerlemek sana güven verir. Az ve öz konuşursun; söylediğin şeyin arkasında durursun. Kuru ve ince bir mizahın vardır. Fazla temkinli olmak ise bazen yeni fikirleri denemeden elemene yol açabilir.",
+   "gucluYanlar": [
+    "Planlı ve stratejik düşünce",
+    "Güvenilir sözler",
+    "Gerçekçi değerlendirme"
+   ],
+   "golgeTaraf": [
+    "Yeni fikirleri denemeden reddetmek",
+    "Fazla karamsar senaryolar kurmak"
+   ],
+   "buyumeYonu": "Bir fikre küçük bir deneme şansı vermek, gerçekçiliğini cesaretle birleştirir.",
+   "kendineSor": "Son zamanlarda hangi fikri denemeden 'olmaz' diye kenara koydum?"
+  },
+  "merkur.kova": {
+   "baslik": "Yenilikçi düşünce",
+   "ozet": "Alışılmışın dışında düşünen, sistemleri sorgulayan özgün bir zihin.",
+   "nasilGorunur": "Herkesin kabul ettiği bir şeyi sorgulamak sana doğal gelir. Fikirlerin çoğu zaman beklenmedik ve yenilikçidir. Teknolojiye, bilime ve toplumsal konulara ilgin olabilir. Tartışmayı kişisel değil fikirsel yaşarsın. Bu nesnellik güçlü bir yandır, ama bazen fikrini değiştirmeye kapalı ve mesafeli görünmene yol açabilir.",
+   "gucluYanlar": [
+    "Özgün ve yenilikçi fikirler",
+    "Nesnel bakabilme",
+    "Sistemleri sorgulama cesareti"
+   ],
+   "golgeTaraf": [
+    "Kendi fikrinde inatla direnmek",
+    "Duygusal konuşmalarda fazla mantıklı kalmak"
+   ],
+   "buyumeYonu": "Karşındakinin hissini de bir veri olarak dinlemek, fikirlerini daha etkili kılar.",
+   "kendineSor": "Haklı olmak mı, anlaşılmak mı benim için şu an daha önemli?"
+  },
+  "merkur.balik": {
+   "baslik": "Sezgisel zihin",
+   "ozet": "Mantıktan çok sezgiyle, imgelerle ve hislerle düşünen hayalci bir zihin.",
+   "nasilGorunur": "Bir şeyi anlamak için onu hissetmen gerekir. Zihnin resimlerle, sembollerle ve hikâyelerle çalışır. Şiir, müzik ya da sanat seni kuru bilgiden daha çok etkiler. İnsanların söylemediklerini sezersin. Düşüncelerin akışkandır; bu yaratıcılık getirir, ama ayrıntılar ve takvimler seni zorlayabilir.",
+   "gucluYanlar": [
+    "Güçlü sezgi ve hayal gücü",
+    "Yaratıcı ve şiirsel anlatım",
+    "Anlayışlı dinleme"
+   ],
+   "golgeTaraf": [
+    "Dağınık ya da belirsiz kalmak",
+    "Zor konuşmalardan kaçmak"
+   ],
+   "buyumeYonu": "Sezgini bir not ya da plana dökmek, onu başkalarının da görebileceği bir şeye dönüştürür.",
+   "kendineSor": "Hangi sezgimi bu hafta somut bir adıma çevirebilirim?"
+  },
+  "venus.koc": {
+   "baslik": "Cesur kalp",
+   "ozet": "Sevgisini hızla ve tutkuyla yaşayan, ilk adımı atmaktan çekinmeyen bir sevme biçimi.",
+   "nasilGorunur": "Birinden hoşlandığında bunu saklamaz, harekete geçersin. Kovalamayı ve heyecanı seversin; durgun ilişkiler seni sıkabilir. Sevgini doğrudan ve dürüstçe gösterirsin. Bağımsızlığına saygı duyan, seninle birlikte macera yaşayabilecek birine çekilirsin. Heyecan azaldığında ise ilgini kaybetme eğilimin olabilir.",
+   "gucluYanlar": [
+    "Sevgisini cesurca göstermek",
+    "İlişkiye canlılık katmak",
+    "Dürüstlük"
+   ],
+   "golgeTaraf": [
+    "Heyecan geçince sıkılmak",
+    "Sabırsızlıkla ilişkiyi zorlamak"
+   ],
+   "buyumeYonu": "Sakin dönemleri de ilişkinin bir parçası olarak sevmek, tutkuna derinlik katar.",
+   "kendineSor": "Heyecan olmadığında da beni bir ilişkiye bağlayan ne?"
+  },
+  "venus.boga": {
+   "baslik": "Sadık sevgi",
+   "ozet": "Sevgisini istikrar, güven ve dokunulabilir özenle gösteren duyusal bir sevme biçimi.",
+   "nasilGorunur": "Venüs burada kendi evindedir; sevgin sakin, derin ve kalıcıdır. Güzel bir yemek, yumuşak bir dokunuş, birlikte geçirilen huzurlu bir akşam senin için sevginin dilidir. Bağlanman zaman alır, ama bağlandığında sadakatin sarsılmaz. Kaliteli ve güzel şeylere değer verirsin. Güvende hissetmek ilişkide senin için her şeyden önce gelir.",
+   "gucluYanlar": [
+    "Sadakat ve istikrar",
+    "Duyusal ve özenli sevgi",
+    "Güzellik ve konfor yaratabilmek"
+   ],
+   "golgeTaraf": [
+    "Sahiplenici olmak",
+    "Rutine fazla bağlanıp değişime direnmek"
+   ],
+   "buyumeYonu": "Güveni kontrol ederek değil, birlikte değişebilerek korumak ilişkini canlı tutar.",
+   "kendineSor": "İlişkilerimde güven duymak için neye ihtiyaç duyuyorum?"
+  },
+  "venus.ikizler": {
+   "baslik": "Sohbetle sevmek",
+   "ozet": "Sevgiyi zihinsel bağ, merak ve oyunbazlıkla yaşayan hareketli bir sevme biçimi.",
+   "nasilGorunur": "Senin için çekim önce zihinde başlar. İyi bir sohbet, esprili bir mesajlaşma ya da birlikte öğrenilen yeni bir şey seni bağlar. İlişkide çeşitlilik ve hareket istersin. Seni şaşırtan, merakını canlı tutan biri ilgini çeker. Çok ağır ve kısıtlayıcı ilişkiler ise seni hızla bunaltabilir.",
+   "gucluYanlar": [
+    "Eğlenceli ve canlı bir ilişki",
+    "Güçlü iletişim",
+    "Esneklik"
+   ],
+   "golgeTaraf": [
+    "Derin bağlanmaktan kaçmak",
+    "Kararsız görünmek"
+   ],
+   "buyumeYonu": "Sohbetin bir gün sessiz bir yakınlığa dönüşmesine izin vermek, bağını derinleştirir.",
+   "kendineSor": "Konuşmadığımızda da birine yakın hissedebiliyor muyum?"
+  },
+  "venus.yengec": {
+   "baslik": "Koruyan sevgi",
+   "ozet": "Sevgisini şefkatle, bakım vererek ve güvenli bir yuva kurarak gösteren bir sevme biçimi.",
+   "nasilGorunur": "Sevdiğin birini korumak ve beslemek istersin. Ona yemek yapmak, onu dinlemek, zor gününde yanında olmak senin sevgi dilindir. Duygusal güven ilişkide en önemli şeydir; ancak kendini güvende hissettiğinde tam açılırsın. Aile ve yuva fikri seni çeker. Kırıldığında ise bunu dile getirmek yerine içine kapanabilirsin.",
+   "gucluYanlar": [
+    "Şefkatli ve besleyici sevgi",
+    "Sadakat",
+    "Duygusal derinlik"
+   ],
+   "golgeTaraf": [
+    "Kırgınlığı sessizce biriktirmek",
+    "Aşırı korumacı olmak"
+   ],
+   "buyumeYonu": "Kırgınlığını erken ve yumuşakça söylemek, sevgini koruyan en güçlü yoldur.",
+   "kendineSor": "Şu an içimde tuttuğum ve söylenmeyi bekleyen bir kırgınlık var mı?"
+  },
+  "venus.aslan": {
+   "baslik": "Gösterişli sevgi",
+   "ozet": "Sevgisini cömertçe, büyük jestlerle ve tüm kalbiyle gösteren sıcak bir sevme biçimi.",
+   "nasilGorunur": "Sevdiğinde bunu herkes bilsin istersin. Romantik sürprizler, cömert hediyeler ve özel anlar senin için sevginin ifadesidir. Partnerinle gurur duymak ve onun da seninle gurur duyduğunu hissetmek istersin. Sadık ve koruyucusun. Takdir görmediğinde ise sevginin karşılıksız kaldığını hissedebilirsin.",
+   "gucluYanlar": [
+    "Cömert ve sıcak sevgi",
+    "Romantizm",
+    "Sadakat ve koruyuculuk"
+   ],
+   "golgeTaraf": [
+    "Sürekli takdir beklemek",
+    "Gururun özür dilemeyi zorlaştırması"
+   ],
+   "buyumeYonu": "Gösterişsiz, gündelik sevgiyi de fark etmek, ilişkini daha dengeli kılar.",
+   "kendineSor": "Partnerimin bana gösterdiği hangi sessiz sevgiyi gözden kaçırıyorum?"
+  },
+  "venus.basak": {
+   "baslik": "Özenle sevmek",
+   "ozet": "Sevgisini küçük ve pratik iyiliklerle, özenli bir dikkatle gösteren mütevazı bir sevme biçimi.",
+   "nasilGorunur": "Senin için sevgi büyük sözlerde değil, ayrıntılarda saklıdır: hatırlanan bir tercih, düzeltilen bir sorun, zamanında gelen bir yardım. Sevdiğine faydalı olmak seni mutlu eder. Seçici ve temkinlisin; birine güvenmek için onu iyice tanıman gerekir. Bu dikkat, bazen kendini ya da partnerini fazla eleştirmene dönüşebilir.",
+   "gucluYanlar": [
+    "Pratik ve güvenilir sevgi",
+    "Ayrıntılara gösterilen özen",
+    "Sadakat"
+   ],
+   "golgeTaraf": [
+    "Partnerini ya da kendini fazla eleştirmek",
+    "Sevgiyi kusursuzluk şartına bağlamak"
+   ],
+   "buyumeYonu": "Kusurları da sevmenin bir parçası olarak kabul etmek, kalbini rahatlatır.",
+   "kendineSor": "Sevdiğim birinde hangi kusuru artık düzeltmeye çalışmadan kabul edebilirim?"
+  },
+  "venus.terazi": {
+   "baslik": "Uyumlu sevgi",
+   "ozet": "İlişkiyi ortaklık, denge ve güzellik içinde yaşayan zarif bir sevme biçimi.",
+   "nasilGorunur": "Venüs burada da kendi evindedir; ilişkiler senin için hayatın merkezindedir. Romantizm, nezaket ve estetik sana iyi gelir. Adil ve dengeli bir ortaklık istersin; ilişkide her iki tarafın da kendini değerli hissetmesine önem verirsin. Çatışmadan hoşlanmaz, uyumu korumak için çaba gösterirsin.",
+   "gucluYanlar": [
+    "Romantik ve nazik bir sevgi",
+    "Dengeli ortaklık kurabilmek",
+    "Estetik duyarlılık"
+   ],
+   "golgeTaraf": [
+    "Uyumu korumak için kendi isteğini bastırmak",
+    "Yalnız kalmaktan kaçmak için ilişkiye sığınmak"
+   ],
+   "buyumeYonu": "Kendi ihtiyacını dile getirmek, uyumu bozmaz; ilişkiyi iki kişilik kılar.",
+   "kendineSor": "İlişkilerimde kendi isteğimden en çok hangisini saklıyorum?"
+  },
+  "venus.akrep": {
+   "baslik": "Derin bağ",
+   "ozet": "Sevgiyi yoğun, tutkulu ve bütünüyle yaşayan; yüzeysel ilişkilerle yetinmeyen bir sevme biçimi.",
+   "nasilGorunur": "Sevdiğinde yarım sevmezsin. Duygusal ve fiziksel yakınlığın derin olmasını istersin. Güven senin için her şeydir; bir kez kırıldığında onu yeniden kurmak zordur. Partnerinin gerçek yüzünü görmek ve onunla gerçekten birleşmek istersin. Bu yoğunluk, bazen kıskançlık ya da kontrol isteğine dönüşebilir.",
+   "gucluYanlar": [
+    "Derin ve tutkulu bağlılık",
+    "Sadakat",
+    "Duygusal cesaret"
+   ],
+   "golgeTaraf": [
+    "Kıskançlık ve kontrol isteği",
+    "Güven kırılınca affetmekte zorlanmak"
+   ],
+   "buyumeYonu": "Güveni bir sınav değil bir armağan olarak vermek, bağını özgürleştirir.",
+   "kendineSor": "İlişkimde neyi kontrol etmeye çalışıyorum ve neden?"
+  },
+  "venus.yay": {
+   "baslik": "Özgür sevgi",
+   "ozet": "Sevgiyi macera, keşif ve özgürlük içinde yaşayan iyimser bir sevme biçimi.",
+   "nasilGorunur": "Seninle birlikte dünyayı keşfedecek, fikirlerini genişletecek birine çekilirsin. İlişkide neşe, dürüstlük ve hareket istersin. Kıskançlık ve kısıtlama seni hızla uzaklaştırır. Farklı kültürlerden ya da farklı dünyalardan insanlar ilgini çekebilir. Bağlanmak sana bazen özgürlüğünü kaybetmek gibi gelebilir.",
+   "gucluYanlar": [
+    "Neşeli ve dürüst bir sevgi",
+    "Birlikte büyüme isteği",
+    "Açık fikirlilik"
+   ],
+   "golgeTaraf": [
+    "Bağlılıktan kaçmak",
+    "Duygusal konuşmaları hafife almak"
+   ],
+   "buyumeYonu": "Bağlılığı birlikte çıkılan uzun bir yolculuk olarak görmek, özgürlüğünle çelişmez.",
+   "kendineSor": "Birine bağlanmak bana özgürlüğümle ilgili ne hissettiriyor?"
+  },
+  "venus.oglak": {
+   "baslik": "Kalıcı sevgi",
+   "ozet": "Sevgiyi ciddiyetle, sorumlulukla ve zamanla büyüyen bir bağ olarak yaşayan bir sevme biçimi.",
+   "nasilGorunur": "İlişkiye kolay girmez, ama girdiğinde uzun vadeli düşünürsün. Sevgini sözlerden çok sorumluluk alarak, söz tutarak ve birlikte bir gelecek kurarak gösterirsin. Olgun, güvenilir ve hedefleri olan insanlar seni çeker. Duygularını açmakta temkinli olabilirsin. Zaman geçtikçe sevgin daha sıcak ve daha derin hâle gelir.",
+   "gucluYanlar": [
+    "Uzun vadeli bağlılık",
+    "Güvenilirlik",
+    "Birlikte gelecek kurabilmek"
+   ],
+   "golgeTaraf": [
+    "Duyguları açmakta gecikmek",
+    "İlişkiyi bir görev gibi yaşamak"
+   ],
+   "buyumeYonu": "Planların arasına oyunu ve hafifliği de koymak, sevgini canlı tutar.",
+   "kendineSor": "Sevdiğimle en son ne zaman hiçbir amacı olmayan bir şey yaptık?"
+  },
+  "venus.kova": {
+   "baslik": "Özgün bağ",
+   "ozet": "Sevgiyi arkadaşlık, özgürlük ve özgünlük üzerine kuran bağımsız bir sevme biçimi.",
+   "nasilGorunur": "Senin için en iyi ilişki, aynı zamanda en iyi arkadaşlıktır. Partnerinin kendisi olabilmesine ve senin de kendin kalabilmene önem verirsin. Alışılmış ilişki kalıpları sana dar gelebilir. Zihinsel uyum ve ortak idealler seni bağlar. Yoğun duygusal talepler karşısında ise mesafe koyma eğilimin olabilir.",
+   "gucluYanlar": [
+    "Özgür ve eşit bir ortaklık",
+    "Derin dostluk",
+    "Önyargısız sevgi"
+   ],
+   "golgeTaraf": [
+    "Duygusal yakınlıkta mesafeli kalmak",
+    "Bağlanmayı ertelemek"
+   ],
+   "buyumeYonu": "Bağımsızlığını korurken kırılganlığını da paylaşmak, ilişkiye sıcaklık katar.",
+   "kendineSor": "Sevdiğim kişiye en son ne zaman bir korkumu anlattım?"
+  },
+  "venus.balik": {
+   "baslik": "Koşulsuz sevgi",
+   "ozet": "Sevgiyi romantizm, şefkat ve ruhsal bir bağ olarak yaşayan fedakâr bir sevme biçimi.",
+   "nasilGorunur": "Sevdiğinde bütünüyle verirsin. Romantik, hayalperest ve anlayışlısın; partnerinin acısını kendi acın gibi hissedebilirsin. Ruhsal ya da sanatsal bir bağ seni derinden çeker. Sevdiğini idealize etme eğilimin olabilir. Fedakârlığın bazen kendi ihtiyaçlarını unutmana yol açar.",
+   "gucluYanlar": [
+    "Derin şefkat ve anlayış",
+    "Romantizm ve hayal gücü",
+    "Koşulsuz destek"
+   ],
+   "golgeTaraf": [
+    "Partnerini idealize edip hayal kırıklığı yaşamak",
+    "Kendi ihtiyacını feda etmek"
+   ],
+   "buyumeYonu": "Sevdiğini olduğu gibi görmek ve kendini de sevgiye dahil etmek, bağını sağlamlaştırır.",
+   "kendineSor": "İlişkimde kendime ne kadar yer bırakıyorum?"
+  },
+  "mars.koc": {
+   "baslik": "Saf enerji",
+   "ozet": "İstediği şeye doğrudan ve hızla giden, rekabetten güç alan bir harekete geçme biçimi.",
+   "nasilGorunur": "Mars burada kendi evindedir; enerjin güçlü, doğrudan ve ateşlidir. Bir hedef gördüğünde beklemez, hemen harekete geçersin. Rekabet seni canlandırır. Öfken hızlı yükselir ama çabuk geçer. Başlatma gücün çok yüksektir; sürdürmek ise bazen daha fazla çaba ister.",
+   "gucluYanlar": [
+    "Hızlı ve cesur eylem",
+    "Rekabet gücü",
+    "Yüksek enerji"
+   ],
+   "golgeTaraf": [
+    "Düşünmeden harekete geçmek",
+    "Öfkeyi anında patlatmak"
+   ],
+   "buyumeYonu": "Enerjini bir hedefe kanalize etmek, gücünü dağılmaktan korur.",
+   "kendineSor": "Bu hafta enerjimi tek bir hedefe versem hangisi olurdu?"
+  },
+  "mars.boga": {
+   "baslik": "Sabırlı güç",
+   "ozet": "Yavaş başlayan ama durdurulamayan, kararlı ve dayanıklı bir harekete geçme biçimi.",
+   "nasilGorunur": "Harekete geçmeden önce düşünür, emin olmak istersin. Bir kez başladığında ise sonuna kadar gidersin. Dayanıklılığın ve sabrın, uzun soluklu işlerde seni öne çıkarır. Kolay kızmazsın; ama bir kez kızdığında öfken derin ve kalıcı olabilir. Zorlanmak ya da acele ettirilmek seni inatçılaştırır.",
+   "gucluYanlar": [
+    "Dayanıklılık ve sebat",
+    "Kararlılık",
+    "Sakin güç"
+   ],
+   "golgeTaraf": [
+    "İnatla direnmek",
+    "Öfkeyi biriktirip bir anda boşaltmak"
+   ],
+   "buyumeYonu": "Rahatsızlığını büyümeden dile getirmek, sakin gücünü korur.",
+   "kendineSor": "Şu an hangi rahatsızlığı biriktiriyorum?"
+  },
+  "mars.ikizler": {
+   "baslik": "Çok yönlü hareket",
+   "ozet": "Enerjisini zihinsel uğraşlara, konuşmaya ve birden fazla işe dağıtan çevik bir harekete geçme biçimi.",
+   "nasilGorunur": "Aynı anda birkaç projeyle uğraşmak seni canlı tutar. Zihinsel bir meydan okuma, tartışma ya da yeni bir beceri öğrenmek enerjini yükseltir. Sözlerin senin en güçlü silahındır. Tek bir işe uzun süre odaklanmak ise seni sıkabilir; enerjin dağıldığında yorgun düşebilirsin.",
+   "gucluYanlar": [
+    "Çevik ve uyumlu eylem",
+    "Zihinsel enerji",
+    "Birden çok işi yönetebilmek"
+   ],
+   "golgeTaraf": [
+    "Enerjiyi fazla dağıtmak",
+    "Tartışmalarda sözle incitmek"
+   ],
+   "buyumeYonu": "Bitirdiğin her küçük işi kutlamak, dağınık enerjini somut sonuçlara dönüştürür.",
+   "kendineSor": "Yarım bıraktığım işlerden hangisini önce bitirmeliyim?"
+  },
+  "mars.yengec": {
+   "baslik": "Koruyan güç",
+   "ozet": "Sevdiklerini korumak için harekete geçen, duygularıyla motive olan bir harekete geçme biçimi.",
+   "nasilGorunur": "Enerjin en çok sevdiklerin söz konusu olduğunda ortaya çıkar. Doğrudan çatışmadan kaçınır, daha dolaylı yollar seçebilirsin. Ruh hâlin enerjini doğrudan etkiler. Öfkeni açıkça göstermek yerine içine atma ya da küsme eğilimin olabilir. Güvende hissettiğinde ise inanılmaz bir kararlılık gösterirsin.",
+   "gucluYanlar": [
+    "Sevdikleri için savaşabilmek",
+    "Sezgisel strateji",
+    "Duygusal kararlılık"
+   ],
+   "golgeTaraf": [
+    "Öfkeyi dolaylı yollardan göstermek",
+    "Ruh hâline göre motivasyonu kaybetmek"
+   ],
+   "buyumeYonu": "Öfkeni açık ve sakin bir cümleyle söylemek, seni de ilişkini de korur.",
+   "kendineSor": "Küsmek yerine ne söylemek istiyorum?"
+  },
+  "mars.aslan": {
+   "baslik": "Yaratıcı ateş",
+   "ozet": "Tutkuyla, gururla ve yüreğini koyarak harekete geçen gösterişli bir harekete geçme biçimi.",
+   "nasilGorunur": "Bir işe inandığında tüm kalbinle girersin. Liderlik etmek, yaratmak ve fark edilmek seni motive eder. Enerjin sıcak ve bulaşıcıdır; çevrendekileri de harekete geçirirsin. Gururun incindiğinde öfken dramatik olabilir. Takdir görmediğin işlerde ise motivasyonunu kaybedebilirsin.",
+   "gucluYanlar": [
+    "Tutku ve yaratıcılık",
+    "Liderlik",
+    "İnsanları harekete geçirme"
+   ],
+   "golgeTaraf": [
+    "Gururu incinince sert tepki vermek",
+    "Takdir olmadan motivasyonu kaybetmek"
+   ],
+   "buyumeYonu": "İşi kendisi için sevmek, enerjini alkıştan bağımsız kılar.",
+   "kendineSor": "Kimse fark etmese de yapmaya devam edeceğim iş hangisi?"
+  },
+  "mars.basak": {
+   "baslik": "Verimli emek",
+   "ozet": "Enerjisini planlı, dikkatli ve verimli bir şekilde kullanan çalışkan bir harekete geçme biçimi.",
+   "nasilGorunur": "Bir işe başlamadan önce planlar, adım adım ve özenle ilerlersin. Verimli olmak ve iyi iş çıkarmak seni tatmin eder. Ayrıntılara gösterdiğin dikkat, işlerinin kalitesini yükseltir. Öfkeni çoğu zaman eleştiri olarak dile getirirsin. Mükemmeliyetçilik ise bazen başlamayı ya da bitirmeyi zorlaştırabilir.",
+   "gucluYanlar": [
+    "Verimlilik ve düzen",
+    "Kaliteli iş çıkarmak",
+    "Planlı hareket"
+   ],
+   "golgeTaraf": [
+    "Mükemmeli beklerken işi geciktirmek",
+    "Öfkeyi eleştiriye dönüştürmek"
+   ],
+   "buyumeYonu": "\"Bitmiş\" olanı \"kusursuz\" olana tercih etmek, emeğini görünür kılar.",
+   "kendineSor": "Hangi işi yeterince iyi olduğu için şimdi teslim edebilirim?"
+  },
+  "mars.terazi": {
+   "baslik": "Diplomatik güç",
+   "ozet": "Harekete geçmeden önce dengeyi gözeten, işbirliğiyle ilerleyen bir harekete geçme biçimi.",
+   "nasilGorunur": "Tek başına değil, birlikte hareket etmeyi tercih edersin. Adaletsizlik karşısında ise beklenmedik bir kararlılık gösterebilirsin. Doğrudan çatışmadan hoşlanmaz, ikna ve uzlaşma yolunu seçersin. Karar vermek için başkalarının görüşüne ihtiyaç duyabilirsin. Öfkeni bastırmak ise sonradan pasif bir dirence dönüşebilir.",
+   "gucluYanlar": [
+    "İşbirliği ve uzlaşma",
+    "Adalet için harekete geçmek",
+    "İkna gücü"
+   ],
+   "golgeTaraf": [
+    "Çatışmadan kaçıp öfkeyi bastırmak",
+    "Kararsızlıkla zaman kaybetmek"
+   ],
+   "buyumeYonu": "Gerektiğinde tek başına karar vermek, diplomatik gücüne yön verir.",
+   "kendineSor": "Başkalarının onayını beklemeden hangi adımı atabilirim?"
+  },
+  "mars.akrep": {
+   "baslik": "Kararlı odak",
+   "ozet": "Gücünü sessizce toplayan, hedefine yoğun ve kararlı bir odakla giden bir harekete geçme biçimi.",
+   "nasilGorunur": "İstediğin bir şey olduğunda onu açık etmeden, stratejik ve sabırla takip edersin. Odaklanma gücün çok yüksektir; vazgeçmek senin sözlüğünde pek yoktur. Krizlerde soğukkanlı kalır, zor durumları dönüştürebilirsin. Öfkeni kolay göstermezsin; ama içinde uzun süre taşıyabilirsin.",
+   "gucluYanlar": [
+    "Yoğun odak ve kararlılık",
+    "Stratejik düşünme",
+    "Krizde güç"
+   ],
+   "golgeTaraf": [
+    "Kin tutmak",
+    "Gücü kontrol için kullanmak"
+   ],
+   "buyumeYonu": "Gücünü bırakabileceğin yeri bilmek, kararlılığını özgürleştirir.",
+   "kendineSor": "Hangi mücadeleyi artık bırakmam bana güç verir?"
+  },
+  "mars.yay": {
+   "baslik": "Macera ateşi",
+   "ozet": "İnandığı bir amaç ya da yeni bir keşif için coşkuyla harekete geçen bir harekete geçme biçimi.",
+   "nasilGorunur": "Bir hedefin anlamlı olduğuna inandığında enerjin sınır tanımaz. Spor, yolculuk ve açık havada hareket sana iyi gelir. Kısıtlanmak ve rutin seni çabuk yorar. Öfkeni dolaysız söyler, çabuk unutursun. Coşkun bazen fazla iş üstlenmene ya da sonunu düşünmeden başlamana yol açabilir.",
+   "gucluYanlar": [
+    "Coşku ve iyimserlik",
+    "Anlam için harekete geçmek",
+    "Cesaret"
+   ],
+   "golgeTaraf": [
+    "Fazla iş üstlenmek",
+    "Sabırsızlıkla yarım bırakmak"
+   ],
+   "buyumeYonu": "Coşkunu bir plana bağlamak, maceranı bir yolculuğa dönüştürür.",
+   "kendineSor": "Başladığım işlerden hangisi beni gerçekten bir yere götürüyor?"
+  },
+  "mars.oglak": {
+   "baslik": "Disiplinli güç",
+   "ozet": "Enerjisini disiplinle, uzun vadeli hedeflere yönelik ve stratejik olarak kullanan bir harekete geçme biçimi.",
+   "nasilGorunur": "Mars burada çok güçlüdür; enerjin kontrollü, kararlı ve hedef odaklıdır. Uzun vadeli bir hedef için yıllarca çalışabilirsin. Kendine karşı disiplinlisin ve zorluklardan yılmazsın. Öfkeni kontrol eder, soğukkanlı kalırsın. Ancak çalışmayı dinlenmeye tercih etme eğilimin seni yorabilir.",
+   "gucluYanlar": [
+    "Disiplin ve sabır",
+    "Stratejik hedef koyma",
+    "Zorlukta dayanıklılık"
+   ],
+   "golgeTaraf": [
+    "Kendini aşırı çalıştırmak",
+    "Duygularını işe gömmek"
+   ],
+   "buyumeYonu": "Dinlenmeyi de planın bir parçası yapmak, gücünü uzun vadede korur.",
+   "kendineSor": "Bu hafta dinlenmeye ne kadar zaman ayırdım?"
+  },
+  "mars.kova": {
+   "baslik": "Fark yaratan güç",
+   "ozet": "Enerjisini bir dava, topluluk ya da yenilik için kullanan bağımsız bir harekete geçme biçimi.",
+   "nasilGorunur": "Kendi yolunu çizerek harekete geçersin; sana ne yapacağının söylenmesinden hoşlanmazsın. Toplumsal bir amaç, bir topluluk ya da yenilikçi bir proje seni motive eder. Ekip içinde ama kendi yönteminle çalışırsın. Öfkeni çoğu zaman soğuk bir mesafe olarak gösterirsin. Ani ve beklenmedik kararlar verebilirsin.",
+   "gucluYanlar": [
+    "Bağımsız eylem",
+    "Yenilik için harekete geçmek",
+    "Topluluk ruhu"
+   ],
+   "golgeTaraf": [
+    "İnatla kurallara karşı çıkmak",
+    "Öfkeyi soğuk mesafeyle göstermek"
+   ],
+   "buyumeYonu": "İsyanını bir amaca bağladığında, enerjin gerçek bir değişime dönüşür.",
+   "kendineSor": "Karşı çıktığım şeyin yerine ne kurmak istiyorum?"
+  },
+  "mars.balik": {
+   "baslik": "Akışla hareket",
+   "ozet": "Enerjisini sezgiyle, ilhamla ve başkalarına yardım ederek kullanan bir harekete geçme biçimi.",
+   "nasilGorunur": "Enerjin dalgalıdır; ilham geldiğinde çok verimli, gelmediğinde durgun olabilirsin. Doğrudan rekabet sana uymaz; başkalarına yardım etmek ya da yaratıcı bir işle uğraşmak seni daha çok motive eder. Öfkeni bastırma ya da kaçma eğilimin olabilir. Sezgilerine güvendiğinde doğru zamanda doğru adımı atarsın.",
+   "gucluYanlar": [
+    "Yaratıcı ilham",
+    "Şefkatle harekete geçmek",
+    "Sezgisel zamanlama"
+   ],
+   "golgeTaraf": [
+    "Çatışmadan kaçmak",
+    "Motivasyonu kolay kaybetmek"
+   ],
+   "buyumeYonu": "Küçük ve düzenli adımlar, ilhamının gelmediği günlerde de yolu açık tutar.",
+   "kendineSor": "Hangi hedefime bugün küçük bir adım atabilirim?"
+  },
+  "jupiter.koc": {
+   "baslik": "Cesaretle büyümek",
+   "ozet": "İnisiyatif alıp ilk adımı attığında şansı ve fırsatı kendine çeken bir büyüme biçimi.",
+   "nasilGorunur": "Hayatında kapılar, cesaret gösterdiğinde açılır. Yeni bir şey başlatmak, öncü olmak ve risk almak sana fırsat getirir. Bağımsız hareket ettiğinde kendini en iyimser hâlinde hissedersin. Bu cesaret bazen aceleye ve gereksiz risklere dönüşebilir.",
+   "gucluYanlar": [
+    "Fırsatları hızla yakalamak",
+    "Öncülük cesareti",
+    "Kendine güven"
+   ],
+   "golgeTaraf": [
+    "Aşırı risk almak",
+    "Sabırsızlıkla fırsatı harcamak"
+   ],
+   "buyumeYonu": "Cesaretine bir parça plan eklemek, şansını kalıcı bir başarıya çevirir.",
+   "kendineSor": "Hangi yeni başlangıç için içimde bir çağrı var?"
+  },
+  "jupiter.boga": {
+   "baslik": "Sabırla bereket",
+   "ozet": "Sabır, emek ve değer bilmekle bereketlenen; yavaş ama sağlam büyüyen bir büyüme biçimi.",
+   "nasilGorunur": "Senin için büyüme zamanla gelir. Emeğini bir şeye yatırdığında ve sabırla beklediğinde sonuçlar çoğalır. Güzel şeylerden, doğadan ve konfordan keyif alma yeteneğin seni besler. Maddi ve manevi değerleri biriktirmede şanslısın. Bu bolluk bazen rahata fazla alışmana yol açabilir.",
+   "gucluYanlar": [
+    "Sabırla büyüyen kazanç",
+    "Değer yaratabilmek",
+    "Keyif alma yeteneği"
+   ],
+   "golgeTaraf": [
+    "Rahata alışıp atılımı ertelemek",
+    "Bolluğu aşırı tüketimle karıştırmak"
+   ],
+   "buyumeYonu": "Biriktirdiğini paylaştığında bereketin daha da büyür.",
+   "kendineSor": "Sahip olduklarımdan hangisini paylaşmak beni zenginleştirir?"
+  },
+  "jupiter.ikizler": {
+   "baslik": "Merakla genişlemek",
+   "ozet": "Öğrenerek, konuşarak ve bağlantı kurarak fırsat yakalayan bir büyüme biçimi.",
+   "nasilGorunur": "Fırsatların çoğu bir sohbetten, bir kitaptan ya da tesadüfen tanıştığın birinden gelir. Merakın, seni yeni alanlara taşır. Farklı konuları bir araya getirme yeteneğin bir avantajdır. Çok fazla şeye ilgi duymak ise enerjini dağıtabilir.",
+   "gucluYanlar": [
+    "Ağ kurma ve iletişim",
+    "Çok yönlü öğrenme",
+    "Fırsatları fark edebilmek"
+   ],
+   "golgeTaraf": [
+    "Bilgiyi biriktirip derinleşmemek",
+    "Çok şeye aynı anda evet demek"
+   ],
+   "buyumeYonu": "Öğrendiklerinden birini derinleştirmek, merakını bir uzmanlığa dönüştürür.",
+   "kendineSor": "Hangi ilgi alanım bir uzmanlığa dönüşmeyi hak ediyor?"
+  },
+  "jupiter.yengec": {
+   "baslik": "Şefkatle bollaşmak",
+   "ozet": "Aile, yuva ve şefkat yoluyla büyüyen; başkalarını besleyerek bereketlenen bir büyüme biçimi.",
+   "nasilGorunur": "Jüpiter burada çok güçlüdür; sevgi ve koruma verdiğinde hayatın da sana cömert davranır. Aile, ev ve aidiyet senin şans alanlarındır. Başkalarını beslemek ve güven vermek sana da güç verir. Duygusal güvenliğe fazla bağlanmak ise bazen yeni deneyimlerden kaçınmana neden olabilir.",
+   "gucluYanlar": [
+    "Cömert şefkat",
+    "Güçlü aile ve yuva bağları",
+    "Duygusal zekâ"
+   ],
+   "golgeTaraf": [
+    "Aşırı korumacı olmak",
+    "Konfor alanından çıkmaktan çekinmek"
+   ],
+   "buyumeYonu": "Yuvadan güç alıp dünyaya açılmak, şefkatini daha geniş bir alana taşır.",
+   "kendineSor": "Bana güven veren yerden hangi yeni adımı atabilirim?"
+  },
+  "jupiter.aslan": {
+   "baslik": "Yaratıcı cömertlik",
+   "ozet": "Kendini yaratıcı biçimde ifade ettiğinde ve cömertçe paylaştığında büyüyen bir büyüme biçimi.",
+   "nasilGorunur": "Sahneye çıktığında, bir şey yarattığında ya da başkalarını yüreklendirdiğinde hayat sana kapılar açar. Neşen ve cömertliğin insanları çeker. Liderlik ve yaratıcılık senin şans alanlarındır. Gösteriş ve abartı ise bu ışığı bazen gölgeleyebilir.",
+   "gucluYanlar": [
+    "Yaratıcı ifade",
+    "Cömertlik ve neşe",
+    "Doğal liderlik"
+   ],
+   "golgeTaraf": [
+    "Abartıya kaçmak",
+    "Övgüye fazla ihtiyaç duymak"
+   ],
+   "buyumeYonu": "İçtenlikle yaratmak, alkıştan bağımsız bir bolluk getirir.",
+   "kendineSor": "Yaratmaktan en çok keyif aldığım şey ne?"
+  },
+  "jupiter.basak": {
+   "baslik": "Hizmetle büyümek",
+   "ozet": "Faydalı olarak, beceri geliştirerek ve düzen kurarak fırsat yakalayan bir büyüme biçimi.",
+   "nasilGorunur": "Senin için şans, iyi yapılmış bir işin içinde saklıdır. Beceri geliştirmek, başkalarına yardım etmek ve sistem kurmak seni ileri taşır. Sağlıklı alışkanlıklar ve düzenli bir yaşam sana iyi gelir. Küçük ayrıntılara fazla takılmak ise büyük resmi gözden kaçırmana yol açabilir.",
+   "gucluYanlar": [
+    "Beceri ve ustalık",
+    "Faydalı olmak",
+    "Düzen kurabilmek"
+   ],
+   "golgeTaraf": [
+    "Ayrıntıda kaybolmak",
+    "Fırsatları yeterince iyi olmadığı için geri çevirmek"
+   ],
+   "buyumeYonu": "Hazır hissetmeden de fırsata evet demek, ustalığını görünür kılar.",
+   "kendineSor": "Hangi fırsatı 'henüz hazır değilim' diye geri çevirdim?"
+  },
+  "jupiter.terazi": {
+   "baslik": "Ortaklıkla büyümek",
+   "ozet": "İlişkiler, işbirlikleri ve adil ortaklıklar yoluyla fırsat bulan bir büyüme biçimi.",
+   "nasilGorunur": "Hayatındaki en büyük fırsatlar çoğu zaman başkalarıyla birlikte gelir. Ortaklıklar, dostluklar ve iyi kurulan ilişkiler seni ileri taşır. Estetik ve diplomasi senin güçlü yanlarındır. Herkesi memnun etmeye çalışmak ise kendi yolunu bulmanı geciktirebilir.",
+   "gucluYanlar": [
+    "Güçlü işbirlikleri",
+    "Diplomasi",
+    "Estetik duyarlılık"
+   ],
+   "golgeTaraf": [
+    "Başkalarının onayına bağlı kalmak",
+    "Kararı başkasına bırakmak"
+   ],
+   "buyumeYonu": "Kendi değerini ortaklığa taşıdığında, işbirliklerin daha da verimli olur.",
+   "kendineSor": "Hangi ilişki beni gerçekten büyütüyor?"
+  },
+  "jupiter.akrep": {
+   "baslik": "Derinlikle güçlenmek",
+   "ozet": "Krizlerden, dönüşümlerden ve derin bağlardan güç alarak büyüyen bir büyüme biçimi.",
+   "nasilGorunur": "Senin büyümen çoğu zaman zor zamanların ardından gelir. Bir krizi dönüştürme, derin araştırma yapma ve güven ilişkisi kurma yeteneğin sana fırsat getirir. Ortak kaynaklar ve derin ortaklıklar şans alanlarındır. Yoğunluğun bazen kontrol isteğine dönüşebilir.",
+   "gucluYanlar": [
+    "Krizi dönüştürme gücü",
+    "Derin araştırma",
+    "Güvene dayalı bağlar"
+   ],
+   "golgeTaraf": [
+    "Kontrolü bırakamamak",
+    "Gücü saklı tutmak"
+   ],
+   "buyumeYonu": "Paylaşılan güç, yalnız taşınan güçten daha büyür.",
+   "kendineSor": "Hangi zor deneyimim bana beklenmedik bir güç kazandırdı?"
+  },
+  "jupiter.yay": {
+   "baslik": "Ufukla büyümek",
+   "ozet": "Öğrenerek, keşfederek ve anlam arayarak büyüyen; iyimserliğiyle şansı çeken bir büyüme biçimi.",
+   "nasilGorunur": "Jüpiter burada kendi evindedir; büyüme senin için doğal bir hâldir. Yolculuk, eğitim, felsefe ve farklı kültürler seni zenginleştirir. İyimserliğin zor zamanlarda bile sana yol gösterir. Her şeyin yoluna gireceğine dair güvenin bazen ayrıntıları ihmal etmene yol açabilir.",
+   "gucluYanlar": [
+    "Güçlü iyimserlik",
+    "Öğrenme ve keşif tutkusu",
+    "Geniş bakış açısı"
+   ],
+   "golgeTaraf": [
+    "Fazla söz verip yetişememek",
+    "Ayrıntıları hafife almak"
+   ],
+   "buyumeYonu": "Büyük vizyonunu küçük ve somut adımlara bölmek, onu gerçeğe dönüştürür.",
+   "kendineSor": "Hangi büyük hayalim için bu ay bir adım atabilirim?"
+  },
+  "jupiter.oglak": {
+   "baslik": "Emekle yükselmek",
+   "ozet": "Disiplin, sorumluluk ve uzun vadeli çabayla büyüyen; başarısını adım adım kuran bir büyüme biçimi.",
+   "nasilGorunur": "Senin için şans, çalışmanın karşılığıdır. Sorumluluk aldıkça, sabırla tırmandıkça fırsatlar artar. Gerçekçi ve stratejik hedefler koyduğunda büyük işler başarabilirsin. İyimserliğin temkinli bir iyimserliktir. Bu temkin bazen fırsatları fazla geç değerlendirmene yol açabilir.",
+   "gucluYanlar": [
+    "Stratejik büyüme",
+    "Sorumluluk ve güvenilirlik",
+    "Uzun vadeli başarı"
+   ],
+   "golgeTaraf": [
+    "Fırsatlara fazla temkinli yaklaşmak",
+    "Başarıyı tek ölçü sanmak"
+   ],
+   "buyumeYonu": "Biraz daha cesaret, emeğinin karşılığını daha erken almanı sağlar.",
+   "kendineSor": "Temkinli davrandığım için hangi fırsatı erteliyorum?"
+  },
+  "jupiter.kova": {
+   "baslik": "Toplulukla büyümek",
+   "ozet": "Yenilikler, topluluklar ve ortak idealler yoluyla fırsat bulan bir büyüme biçimi.",
+   "nasilGorunur": "Hayatındaki kapılar çoğu zaman bir grup, bir topluluk ya da paylaşılan bir amaç sayesinde açılır. Yenilikçi fikirler, teknoloji ve toplumsal projeler şans alanlarındır. Farklı insanları bir araya getirme yeteneğin sana güç verir. İdealler bazen gündelik gerçeklerden kopmana yol açabilir.",
+   "gucluYanlar": [
+    "Yenilikçi vizyon",
+    "Güçlü dostluklar ve ağlar",
+    "Toplumsal duyarlılık"
+   ],
+   "golgeTaraf": [
+    "İdeallerde kalıp uygulamayı ihmal etmek",
+    "Bireysel bağları gözden kaçırmak"
+   ],
+   "buyumeYonu": "Büyük ideali küçük bir toplulukta denemek, vizyonuna gerçeklik kazandırır.",
+   "kendineSor": "Hangi topluluğa katkı sunmak beni büyütür?"
+  },
+  "jupiter.balik": {
+   "baslik": "İnançla genişlemek",
+   "ozet": "Şefkat, sezgi ve inanç yoluyla büyüyen; görünmeyene güvenerek bereketlenen bir büyüme biçimi.",
+   "nasilGorunur": "Jüpiter burada da güçlüdür; şefkatin ve sezgin sana fırsat getirir. Yardım ettiğinde, yaratıcı bir işe kendini verdiğinde ya da içsel bir yola girdiğinde büyürsün. Hayal gücün geniştir. Sınır koymamak ve her şeye fazla iyimser bakmak ise seni zaman zaman yorabilir.",
+   "gucluYanlar": [
+    "Derin şefkat",
+    "Sezgisel bilgelik",
+    "Yaratıcı ilham"
+   ],
+   "golgeTaraf": [
+    "Sınır koyamamak",
+    "Gerçekçi olmayan beklentiler"
+   ],
+   "buyumeYonu": "Şefkatine bir sınır çizmek, verdiğin desteği daha kalıcı kılar.",
+   "kendineSor": "Yardım etmek isterken kendimi nerede unutuyorum?"
+  },
+  "saturn.koc": {
+   "baslik": "Sabrı öğrenmek",
+   "ozet": "Bağımsızlığını ve cesaretini olgunlaştırmak için sabrı ve özdenetimi öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Harekete geçmek ile beklemek arasında bir gerilim hissedebilirsin. Kendi başına karar vermek konusunda zamanla güvenini inşa edersin. Erken yaşlarda cesaretini göstermek zor gelmiş olabilir. Olgunlaştıkça dürtülerini yönetmeyi ve liderliği sorumlulukla taşımayı öğrenirsin.",
+   "gucluYanlar": [
+    "Zamanla kazanılan özgüven",
+    "Sorumlu liderlik",
+    "Özdenetim"
+   ],
+   "golgeTaraf": [
+    "Kendini engellemek",
+    "Öfkeyi bastırıp sonra patlatmak"
+   ],
+   "buyumeYonu": "Kendi adına küçük kararlar alarak, cesaretini adım adım güçlendirebilirsin.",
+   "kendineSor": "Kendi başıma karar vermekten en çok nerede çekiniyorum?"
+  },
+  "saturn.boga": {
+   "baslik": "Değerini inşa etmek",
+   "ozet": "Güvenliğini ve özdeğerini sabırla, kendi emeğiyle inşa etmeyi öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Maddi güvenlik ve kendi değerin konusunda temkinli ve ciddi olabilirsin. Kazandığın her şeyi emekle kazandığını hissedersin. Bu, sana sağlam bir zemin kurma gücü verir. Olgunlaştıkça güvenliğin sadece sahip olduklarından değil, kim olduğundan geldiğini öğrenirsin.",
+   "gucluYanlar": [
+    "Sağlam maddi temel",
+    "Sabır ve tutumluluk",
+    "Kalıcı değer yaratmak"
+   ],
+   "golgeTaraf": [
+    "Yoksunluk korkusuyla hareket etmek",
+    "Değişime aşırı direnmek"
+   ],
+   "buyumeYonu": "Değerini sahip olduklarından ayırdığında, güvenliğin daha sarsılmaz olur.",
+   "kendineSor": "Hiçbir şeyim olmasa da değerli olduğuma inanıyor muyum?"
+  },
+  "saturn.ikizler": {
+   "baslik": "Zihni derinleştirmek",
+   "ozet": "Düşüncesini ve iletişimini disiplinle derinleştirmeyi öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Kendini ifade etmek ya da öğrenmek konusunda zaman zaman kendinden şüphe duyabilirsin. Bu şüphe seni dikkatli, titiz ve derin bir düşünüre dönüştürür. Sözlerinin ağırlığını bilirsin. Olgunlaştıkça kendi sesine güvenmeyi ve bilgiyi yapılandırmayı öğrenirsin.",
+   "gucluYanlar": [
+    "Derin ve titiz düşünce",
+    "Sorumlu iletişim",
+    "Yapılandırılmış öğrenme"
+   ],
+   "golgeTaraf": [
+    "Konuşmaktan çekinmek",
+    "Zihinsel kaygı"
+   ],
+   "buyumeYonu": "Fikrini mükemmel olmasını beklemeden paylaşmak, sesine güven kazandırır.",
+   "kendineSor": "Hangi düşüncemi söylemekten çekiniyorum?"
+  },
+  "saturn.yengec": {
+   "baslik": "Duygusal sağlamlık",
+   "ozet": "Duygusal güvenliğini kendi içinde kurmayı öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Aile, yuva ve duygusal bağlar konusunda ciddi bir sorumluluk hissedebilirsin. Belki erken yaşta güçlü olmak zorunda kaldın. Bu seni dayanıklı kıldı, ama duygularını göstermeyi zorlaştırmış olabilir. Olgunlaştıkça kendi kendine şefkat göstermeyi ve sağlam bir iç yuva kurmayı öğrenirsin.",
+   "gucluYanlar": [
+    "Duygusal dayanıklılık",
+    "Aileye sorumluluk",
+    "İç güven inşası"
+   ],
+   "golgeTaraf": [
+    "Duygularını bastırmak",
+    "Yakınlıktan korunmak"
+   ],
+   "buyumeYonu": "Kendine şefkat göstermek, başkalarına verdiğin güvenin kaynağı olur.",
+   "kendineSor": "Bugün kendime nasıl şefkat gösterebilirim?"
+  },
+  "saturn.aslan": {
+   "baslik": "Işığını sahiplenmek",
+   "ozet": "Kendini ifade etmeyi ve yaratıcılığını cesaretle ortaya koymayı öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Sahneye çıkmak, fark edilmek ya da yaratıcılığını göstermek konusunda içinde bir çekingenlik olabilir. Takdir görmeyi istersin ama bunu istemekten utanabilirsin. Bu gerilim zamanla sana kalıcı ve sağlam bir özgüven kazandırır. Olgunlaştıkça ışığını onay beklemeden yakmayı öğrenirsin.",
+   "gucluYanlar": [
+    "Emekle kazanılan özgüven",
+    "Disiplinli yaratıcılık",
+    "Sorumlu liderlik"
+   ],
+   "golgeTaraf": [
+    "Kendini göstermekten çekinmek",
+    "Eleştiriye aşırı duyarlılık"
+   ],
+   "buyumeYonu": "Küçük de olsa yarattığın bir şeyi paylaşmak, ışığına güvenmeyi öğretir.",
+   "kendineSor": "Hangi yeteneğimi göstermekten çekiniyorum?"
+  },
+  "saturn.basak": {
+   "baslik": "Yeterliği kabul etmek",
+   "ozet": "Çalışma, sağlık ve düzen konusunda kusursuzluk yerine istikrarı öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "İşini iyi yapma konusunda kendine karşı çok talepkâr olabilirsin. Bu titizlik seni gerçek bir uzmana dönüştürür. Ancak hiçbir şeyin yeterince iyi olmadığı hissi seni yorabilir. Olgunlaştıkça mükemmeliyetçiliği bırakıp sürdürülebilir alışkanlıklar kurmayı öğrenirsin.",
+   "gucluYanlar": [
+    "Ustalık ve uzmanlık",
+    "Güvenilir çalışma disiplini",
+    "Sağlıklı rutinler"
+   ],
+   "golgeTaraf": [
+    "Aşırı öz eleştiri",
+    "Kaygıyla çalışmak"
+   ],
+   "buyumeYonu": "Kendine gösterdiğin anlayış, emeğinin kalitesini düşürmez; sürdürülebilir kılar.",
+   "kendineSor": "Kendimden beklediğim standart gerçekçi mi?"
+  },
+  "saturn.terazi": {
+   "baslik": "Adil ilişkiler",
+   "ozet": "İlişkilerde sorumluluğu, sınırları ve eşitliği öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Satürn burada güçlüdür; ilişkileri ciddiye alır, adaleti önemsersin. Bağlılık senin için büyük bir sorumluluktur. İlişkilerde sınır koymayı ve adil olmayı zamanla öğrenirsin. Erken yaşlarda ilişkilerde yalnızlık ya da dengesizlik yaşamış olabilirsin. Olgunlaştıkça uzun ömürlü ve dengeli bağlar kurarsın.",
+   "gucluYanlar": [
+    "Bağlılık ve sorumluluk",
+    "Adalet duygusu",
+    "Olgun ilişkiler"
+   ],
+   "golgeTaraf": [
+    "Yalnızlık korkusuyla kalmak",
+    "İlişkiyi bir görev gibi yaşamak"
+   ],
+   "buyumeYonu": "Sınırlarını net koyduğunda, ilişkilerin seni kısıtlamaz; destekler.",
+   "kendineSor": "İlişkilerimde koymam gereken hangi sınırı erteliyorum?"
+  },
+  "saturn.akrep": {
+   "baslik": "Güveni öğrenmek",
+   "ozet": "Kontrolü bırakmayı, güvenmeyi ve derin bağlarda kırılgan olmayı öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Güven ve yakınlık konusunda temkinli olabilirsin. Kırılgan olmak seni korkutabilir; bu yüzden kontrolü elde tutmak istersin. Bu temkin seni psikolojik olarak güçlü kılar. Olgunlaştıkça derin bağların ancak kontrolü bırakınca kurulduğunu öğrenirsin.",
+   "gucluYanlar": [
+    "Psikolojik dayanıklılık",
+    "Derin sadakat",
+    "Krizi yönetebilmek"
+   ],
+   "golgeTaraf": [
+    "Kontrolü bırakamamak",
+    "Geçmiş kırgınlıkları taşımak"
+   ],
+   "buyumeYonu": "Küçük adımlarla güvenmek, kırılganlığı bir zayıflık olmaktan çıkarır.",
+   "kendineSor": "Kime biraz daha güvenebilirim?"
+  },
+  "saturn.yay": {
+   "baslik": "İnancı sınamak",
+   "ozet": "Kendi inançlarını ve hayat felsefesini sorgulayarak sağlamlaştırmayı öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Hazır cevaplarla yetinmez, inandığın şeyleri sınamak istersin. Eğitim ve öğrenme konusunda ciddi ve disiplinli olabilirsin. Bu sorgulama seni sağlam bir dünya görüşüne taşır. Olgunlaştıkça kendi deneyiminden süzülmüş bir bilgeliğe ulaşırsın.",
+   "gucluYanlar": [
+    "Sağlam bir dünya görüşü",
+    "Disiplinli öğrenme",
+    "Sorumlu öğretmenlik"
+   ],
+   "golgeTaraf": [
+    "Katı inançlara sığınmak",
+    "İyimserliği bastırmak"
+   ],
+   "buyumeYonu": "Sorgulamayı merakla yapmak, inancını katılıktan korur.",
+   "kendineSor": "Hangi inancım yeniden düşünülmeyi hak ediyor?"
+  },
+  "saturn.oglak": {
+   "baslik": "Ustalaşan yapı",
+   "ozet": "Sorumluluğu, otoriteyi ve uzun vadeli başarıyı olgunlukla taşımayı öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Satürn burada kendi evindedir; disiplin ve sorumluluk sana doğal gelir. Uzun vadeli hedefler koyar ve onlara sadık kalırsın. Erken yaşta olgun davranmak zorunda kalmış olabilirsin. Olgunlaştıkça bu yükü bir güç kaynağına dönüştürür, sağlam yapılar kurarsın.",
+   "gucluYanlar": [
+    "Güçlü disiplin",
+    "Uzun vadeli başarı",
+    "Güvenilir otorite"
+   ],
+   "golgeTaraf": [
+    "Aşırı ciddiyet",
+    "Kendine dinlenme izni vermemek"
+   ],
+   "buyumeYonu": "Rahatlamaya izin vermek, kurduğun yapıyı daha sürdürülebilir kılar.",
+   "kendineSor": "Hangi sorumluluğu biraz hafifletebilirim?"
+  },
+  "saturn.kova": {
+   "baslik": "Özgünlüğü yapılandırmak",
+   "ozet": "Farklılığını ve ideallerini sağlam bir yapıya dönüştürmeyi öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Satürn burada da güçlüdür; özgün fikirlerini somut ve kalıcı biçimlere dönüştürme yeteneğin vardır. Topluluk içinde sorumluluk almaya yatkınsın. Bir gruba ait olmak ile farklı kalmak arasında gerilim hissedebilirsin. Olgunlaştıkça bu farklılığın topluluğa en büyük katkın olduğunu görürsün.",
+   "gucluYanlar": [
+    "Yenilikçi ama sağlam fikirler",
+    "Topluluk sorumluluğu",
+    "Bağımsız disiplin"
+   ],
+   "golgeTaraf": [
+    "Mesafeli ve soğuk görünmek",
+    "Aidiyetten kaçmak"
+   ],
+   "buyumeYonu": "Farklılığını bir aidiyet biçimi olarak görmek, yalnızlık hissini hafifletir.",
+   "kendineSor": "Hangi toplulukta hem farklı hem ait hissedebilirim?"
+  },
+  "saturn.balik": {
+   "baslik": "Sınır ve şefkat",
+   "ozet": "Şefkatini ve sezgisini sağlam sınırlar ve gerçekçilikle dengelemeyi öğrenen bir olgunlaşma alanı.",
+   "nasilGorunur": "Sezgilerine ve hayallerine güvenmekte zorlanabilirsin; belirsizlik seni kaygılandırabilir. Başkalarına yardım etmek istersin, ama sınır koymayı öğrenmen gerekir. Bu süreç seni şefkatli ama sağlam biri yapar. Olgunlaştıkça hayallerini somut adımlara dönüştürmeyi öğrenirsin.",
+   "gucluYanlar": [
+    "Sağlam şefkat",
+    "Hayalleri gerçeğe dönüştürme",
+    "Ruhsal disiplin"
+   ],
+   "golgeTaraf": [
+    "Belirsizlik kaygısı",
+    "Başkalarının yükünü taşımak"
+   ],
+   "buyumeYonu": "Sezgine bir plan eşlik ettiğinde, hayallerin somut bir yol bulur.",
+   "kendineSor": "Hangi hayalim için ilk somut adımı atabilirim?"
   }
  }
 }

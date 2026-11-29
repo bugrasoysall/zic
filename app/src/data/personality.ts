@@ -24,9 +24,22 @@ export type PersonalityLibrary = {
   metinler: Record<string, LayerText>;
 };
 
+/**
+ * Ekrandaki öbek (Buğra'nın kararı, 29.11.2026):
+ *  ana: Güneş, Ay, Yükselen (tam bölüm) · kisisel: Merkür, Venüs, Mars (kapalı satır)
+ *  sosyal: Jüpiter, Satürn (en altta, daha sade kapalı satır). Bilinmeyen yeni katman: kisisel.
+ */
+export type LayerTier = 'ana' | 'kisisel' | 'sosyal';
+const TIER: Record<string, LayerTier> = {
+  gunes: 'ana', ay: 'ana', yukselen: 'ana',
+  merkur: 'kisisel', venus: 'kisisel', mars: 'kisisel',
+  jupiter: 'sosyal', saturn: 'sosyal',
+};
+export const tierOf = (katman: string): LayerTier => TIER[katman] ?? 'kisisel';
+
 export type LayerSection =
-  | { kind: 'text'; katman: string; ad: string; soru: string; burc: string; text: LayerText }
-  | { kind: 'needsTime'; katman: string; ad: string; soru: string };
+  | { kind: 'text'; katman: string; tier: LayerTier; ad: string; soru: string; burc: string; text: LayerText }
+  | { kind: 'needsTime'; katman: string; tier: LayerTier; ad: string; soru: string };
 
 /** Katman → haritadaki konum */
 function signOfLayer(katman: string, chart: Chart): string | null {
@@ -55,14 +68,14 @@ export function personalitySections(lib: PersonalityLibrary, chart: Chart): Laye
     const hasAny = Object.keys(lib.metinler).some((k) => k.startsWith(`${katman}.`));
     if (!hasAny) continue; // bu katmanın metinleri henüz yazılmadı
     if (def.dogumSaatiGerekir && !chart.timeKnown) {
-      out.push({ kind: 'needsTime', katman, ad: def.ad, soru: def.soru });
+      out.push({ kind: 'needsTime', katman, tier: tierOf(katman), ad: def.ad, soru: def.soru });
       continue;
     }
     const sign = signOfLayer(katman, chart);
     const key = sign ? signKey[sign] : undefined;
     const text = key ? lib.metinler[`${katman}.${key}`] : undefined;
     if (!sign || !text) continue; // bu burç için metin yok: gizle
-    out.push({ kind: 'text', katman, ad: def.ad, soru: def.soru, burc: sign, text });
+    out.push({ kind: 'text', katman, tier: tierOf(katman), ad: def.ad, soru: def.soru, burc: sign, text });
   }
   return out;
 }

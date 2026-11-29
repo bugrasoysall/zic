@@ -61,3 +61,24 @@ test('doğum saati yoksa Yükselen yerine "saat gerekiyor" satırı', () => {
   const noAsc: PersonalityLibrary = { ...LIB, metinler: Object.fromEntries(Object.entries(LIB.metinler).filter(([k]) => !k.startsWith('yukselen.'))) };
   assert.equal(personalitySections(noAsc, chartFor('Koç', 'Ay-yok', 'İkizler', false)).some((x) => x.katman === 'yukselen'), false);
 });
+
+test('1.0.0: 8 katman × 12 burç birebir, doğru sırada ve öbekte', () => {
+  const katmanlar = ['gunes', 'ay', 'yukselen', 'merkur', 'venus', 'mars', 'jupiter', 'saturn'];
+  const keyOf = { sun: 'gunes', moon: 'ay', mercury: 'merkur', venus: 'venus', mars: 'mars', jupiter: 'jupiter', saturn: 'saturn' } as const;
+  for (const [key, name] of Object.entries(LIB.burclar)) {
+    // Her gezegen aynı burçta olan sahte harita
+    const chart = {
+      bodies: Object.fromEntries(Object.keys(keyOf).map((k) => [k, { sign: name }])),
+      angles: { asc: { sign: name } },
+      timeKnown: true,
+    } as never;
+    const s = personalitySections(LIB, chart);
+    assert.deepEqual(s.map((x) => x.katman), katmanlar, name);
+    for (const x of s) {
+      assert.equal(x.kind, 'text');
+      if (x.kind === 'text') assert.deepEqual(x.text, LIB.metinler[`${x.katman}.${key}`]);
+    }
+    assert.deepEqual(s.map((x) => x.tier), ['ana', 'ana', 'ana', 'kisisel', 'kisisel', 'kisisel', 'sosyal', 'sosyal']);
+  }
+  assert.equal(Object.keys(LIB.metinler).length, 96);
+});

@@ -1,17 +1,21 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import library from '../../../../content/kisilik.tr.json';
 import { AppText } from '../../components';
-import { personalitySections, type LayerSection, type LayerText, type PersonalityLibrary } from '../../data/personality';
+import { personalitySections, type LayerSection, type LayerText, type LayerTier, type PersonalityLibrary } from '../../data/personality';
 import { dominantElement } from '../../data/reading';
 import { useBirthChart } from '../../data/use-birth-chart';
 import type { Chart } from '../../engine';
-import { color, font, highlightCorners, space } from '../../theme';
+import { color, font, highlightCorners, minTouch, space } from '../../theme';
 
 /**
  * Ekran 6 · Kişilik. Üstte Figma 6 başlığı (chip'ler Buğra'nın kararıyla kaldırıldı),
  * altında "Yakında: kişisel portren" sarı balonu, sonra content/kisilik.tr.json katmanları
  * (sira sırasıyla). Bölümler kart değil, ince çizgilerle ayrılır.
+ * Öbekler (Buğra, 29.11.2026): Güneş/Ay/Yükselen tam bölüm; "Kişisel gezegenler" (Merkür, Venüs, Mars)
+ * ve en altta daha sade "Sosyal gezegenler" (Jüpiter, Satürn) dokununca açılan satırlar, açılınca tam içerik.
  * Kişisel portre Supabase Edge Function ile gelecek; istemci Claude API'yi çağırmaz.
  */
 const LIB = library as PersonalityLibrary;
@@ -26,6 +30,9 @@ function Content({ chart }: { chart: Chart }) {
   const insets = useSafeAreaInsets();
   const sun = chart.bodies.sun.sign;
   const sections = personalitySections(LIB, chart);
+  const main = sections.filter((s) => s.tier === 'ana');
+  const personal = sections.filter((s): s is TextSection => s.tier === 'kisisel' && s.kind === 'text');
+  const social = sections.filter((s): s is TextSection => s.tier === 'sosyal' && s.kind === 'text');
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 4, paddingBottom: insets.bottom + 110 }}>
@@ -51,12 +58,15 @@ function Content({ chart }: { chart: Chart }) {
       </View>
 
       <View style={styles.layers}>
-        {sections.map((s, i) => (
-          <View key={s.katman} style={[styles.layer, i === sections.length - 1 && styles.layerLast]}>
+        {main.map((s, i) => (
+          <View key={s.katman} style={[styles.layer, i === main.length - 1 && styles.layerLast]}>
             {s.kind === 'text' ? <Layer s={s} /> : <NeedsTime s={s} />}
           </View>
         ))}
       </View>
+
+      <Group title="Kişisel gezegenler" tier="kisisel" items={personal} />
+      <Group title="Sosyal gezegenler" tier="sosyal" items={social} />
     </ScrollView>
   );
 }
@@ -69,8 +79,9 @@ function LayerLabel({ ad, soru }: { ad: string; soru: string }) {
   );
 }
 
-function Layer({ s }: { s: Extract<LayerSection, { kind: 'text' }> }) {
-  const t: LayerText = s.text;
+type TextSection = Extract<LayerSection, { kind: 'text' }>;
+
+function Layer({ s }: { s: TextSection }) {
   return (
     <>
       <LayerLabel ad={s.ad} soru={s.soru} />
@@ -78,8 +89,69 @@ function Layer({ s }: { s: Extract<LayerSection, { kind: 'text' }> }) {
         <AppText variant="Heading/L" tone="accent" accessibilityRole="header">
           {s.burc}
         </AppText>
-        <AppText variant="Heading/M">{t.baslik}</AppText>
+        <AppText variant="Heading/M">{s.text.baslik}</AppText>
       </View>
+      <LayerBody t={s.text} />
+    </>
+  );
+}
+
+/** Öbek: ara başlık + dokununca açılan satırlar. "sosyal" öbek daha sade (soluk etiket, küçük başlık). */
+function Group({ title, tier, items }: { title: string; tier: LayerTier; items: TextSection[] }) {
+  if (items.length === 0) return null;
+  return (
+    <View style={styles.group}>
+      <AppText variant="Heading/S" tone={tier === 'sosyal' ? 'muted' : 'text'} accessibilityRole="header" style={styles.groupTitle}>
+        {title}
+      </AppText>
+      {items.map((s, i) => (
+        <Collapsible key={s.katman} s={s} quiet={tier === 'sosyal'} last={i === items.length - 1} />
+      ))}
+    </View>
+  );
+}
+
+function Collapsible({ s, quiet, last }: { s: TextSection; quiet: boolean; last: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={[styles.row, last && styles.layerLast]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`${s.ad}, ${s.burc}, ${s.text.baslik}`}
+        onPress={() => setOpen((o) => !o)}
+        style={({ pressed }) => [styles.rowHead, pressed && styles.pressed]}
+      >
+        <View style={styles.flex}>
+          <AppText variant="Label/M" tone={quiet ? 'muted' : 'accent2'}>
+            {s.ad} · {s.soru}
+          </AppText>
+          <View style={styles.rowTitle}>
+            <AppText variant={quiet ? 'Heading/XS' : 'Heading/S'} tone="accent">
+              {s.burc}
+            </AppText>
+            <AppText variant={quiet ? 'Heading/XS' : 'Heading/S'} style={styles.flex}>
+              {s.text.baslik}
+            </AppText>
+          </View>
+        </View>
+        <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" style={open ? styles.chevOpen : undefined} aria-hidden>
+          <Path d="M6 9l6 6 6-6" stroke={color.muted} strokeWidth={2} />
+        </Svg>
+      </Pressable>
+      {open ? (
+        <View style={styles.rowBody}>
+          <LayerBody t={s.text} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** Katmanın metin gövdesi: özet, paragraf, Güçlü yanların, Gölge tarafın, Büyüme yönü, Kendine sor. */
+function LayerBody({ t }: { t: LayerText }) {
+  return (
+    <>
       <AppText style={styles.ozet}>{t.ozet}</AppText>
       <AppText variant="Body/M" tone="textSoft" style={styles.paragraph}>
         {t.nasilGorunur}
@@ -160,4 +232,12 @@ const styles = StyleSheet.create({
   ring: { width: 8, height: 8, borderRadius: 4, borderWidth: 1.5, borderColor: color.muted },
   ask: { borderLeftWidth: 3, borderLeftColor: color.accent, paddingLeft: 14 },
   askText: { fontFamily: font.blackItalic, fontSize: 18, lineHeight: 23, color: color.text },
+  pressed: { opacity: 0.7 },
+  chevOpen: { transform: [{ rotate: '180deg' }] },
+  group: { marginTop: space.xxxl + space.s, marginHorizontal: space.xxl },
+  groupTitle: { paddingBottom: space.s },
+  row: { borderTopWidth: 1, borderTopColor: color.line },
+  rowHead: { minHeight: minTouch + 20, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: space.m },
+  rowTitle: { flexDirection: 'row', alignItems: 'baseline', gap: space.s, marginTop: 4 },
+  rowBody: { paddingBottom: space.xxl, gap: space.m },
 });
