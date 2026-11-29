@@ -7,6 +7,9 @@ import { AppText, Button, Sheet } from '../../components';
 import { BackPill } from '../../components/BackPill';
 import { BurcIkon, burcOf } from '../../components/burc';
 import { KartCentik, cardCorners } from '../../components/KartCentik';
+import { KesifBlok } from '../../components/KesifBlok';
+import { uyumKesifBlok } from '../../data/kesif';
+import { chartFromBirth } from '../../data/birth';
 import { KATEGORI_IKON, raporVennSvg } from '../../components/uyum/uyum-svg';
 import { compat, type Person } from '../../data/compat';
 import { confirmRemove, usePeople } from '../../data/use-people';
@@ -39,6 +42,7 @@ function Content({ myName, chart, person }: { myName: string; chart: Chart; pers
   const s = Math.min(width, 480) / 390; // Venn tuvali 390×300, ekrana orantılı
   const [menu, setMenu] = useState(false);
   const r = useMemo(() => compat(myName, chart, person), [myName, chart, person]);
+  const kesif = useMemo(() => uyumKesifBlok(chart, chartFromBirth(person)), [chart, person]);
   const cift = ciftMetni(r.aSun, r.bSun);
   const m = baglantiMaddeleri(r.baglantilar, person.name);
   const ad = person.name;
@@ -85,6 +89,8 @@ function Content({ myName, chart, person }: { myName: string; chart: Chart; pers
           <AppText style={styles.alt}>{cift.altBaslik}</AppText>
           <AppText style={styles.body}>{cift.ozet}</AppText>
         </View>
+
+        <KesifBlok blok={kesif} yatayBosluk={24} />
 
         <View style={[styles.pad, { paddingTop: 22 }]}>
           {r.cats.map((c) => {
@@ -218,9 +224,9 @@ const styles = StyleSheet.create({
   linkCard: { ...cardCorners, backgroundColor: color.surface, paddingTop: 16, paddingBottom: 18, paddingLeft: 18, paddingRight: 34, gap: 6 },
   linkTitle: { fontFamily: font.blackItalic, fontSize: 18, lineHeight: 21.6, color: color.text },
   linkText: { fontFamily: font.regular, fontSize: 13, lineHeight: 16.9, color: color.muted },
-  ask: { backgroundColor: color.accent, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
-  askLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.onAccent },
-  askText: { fontFamily: font.blackItalic, fontSize: 19, lineHeight: 22.8, color: color.onAccent },
+  ask: { backgroundColor: color.surface, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
+  askLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.muted },
+  askText: { fontFamily: font.blackItalic, fontSize: 19, lineHeight: 22.8, color: color.accent },
   premium: { borderWidth: 1.5, borderColor: color.accent2, borderRadius: 28, padding: 20, gap: 10 },
   premiumLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.accent2 },
   premiumTitle: { fontFamily: font.blackItalic, fontSize: 20, lineHeight: 24, color: color.text },

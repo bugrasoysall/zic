@@ -1,8 +1,11 @@
+import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../components';
 import { BackPill } from '../components/BackPill';
+import { KesifBlok } from '../components/KesifBlok';
 import { Olcek } from '../components/kisilik/Olcek';
+import { kesifBlok } from '../data/kesif';
 import { mizacOf } from '../data/kisilik-veri';
 import { useBirthChart } from '../data/use-birth-chart';
 import type { Chart } from '../engine';
@@ -18,6 +21,7 @@ export default function Mizac() {
 function Content({ chart }: { chart: Chart }) {
   const insets = useSafeAreaInsets();
   const m = mizacOf(chart);
+  const kesif = useMemo(() => kesifBlok(chart, { tur: 'mizac' }), [chart]);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 4, paddingBottom: insets.bottom + 40, paddingHorizontal: space.xxl }}>
       <BackPill label="Kişilik" fallback="/kisilik" />
@@ -25,6 +29,7 @@ function Content({ chart }: { chart: Chart }) {
         Mizacın
       </AppText>
       <AppText style={styles.summary}>{m.baslik}</AppText>
+      <KesifBlok blok={kesif} />
       <View style={{ height: 10 }} />
       {m.olcekler.map((o) => (
         <View key={o.id} style={styles.block}>

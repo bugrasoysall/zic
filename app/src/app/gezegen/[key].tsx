@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,8 @@ import { BurcIkon, burcOf } from '../../components/burc';
 import { gezegenSahnesi, type GezegenKey } from '../../components/harita/gezegenSahne';
 import { GOK, gokSvg, IKON } from '../../components/harita/harita-svg';
 import { KartCentik, cardCorners } from '../../components/KartCentik';
+import { KesifBlok } from '../../components/KesifBlok';
+import { kesifBlok } from '../../data/kesif';
 import { firstSentence, isDetailKey, planetDetail, signDegree, type PlanetDetail } from '../../data/planet-detail';
 import { useBirthChart } from '../../data/use-birth-chart';
 import type { Chart } from '../../engine';
@@ -62,6 +64,7 @@ function Detail({ d, chart, back }: { d: PlanetDetail; chart: Chart; back: Back 
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const t = d.text;
+  const kesif = useMemo(() => (d.key === 'asc' ? null : kesifBlok(chart, { tur: 'gezegen', key: d.key })), [chart, d.key]);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
       <View>
@@ -84,6 +87,8 @@ function Detail({ d, chart, back }: { d: PlanetDetail; chart: Chart; back: Back 
         <Box label="Ev" icon={<SvgXml xml={IKON.ev} width={22} height={22} />} value={`${d.house}.`} />
         <Box label="Derece" icon={<SvgXml xml={IKON.derece} width={22} height={22} />} value={signDegree(d.lon)} />
       </View>
+
+      <KesifBlok blok={kesif} yatayBosluk={space.xxl} />
 
       {t ? (
         <>
@@ -213,9 +218,9 @@ const styles = StyleSheet.create({
   cardShort: { fontFamily: font.regular, fontSize: 13, lineHeight: 19, color: color.muted },
   cardLong: { fontFamily: font.regular, fontSize: 15, lineHeight: 22.5, color: color.textSoft },
 
-  ask: { backgroundColor: color.accent, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
-  askLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.onAccent },
-  askText: { fontFamily: font.blackItalic, fontSize: 20, lineHeight: 24, color: color.onAccent },
+  ask: { backgroundColor: color.surface, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
+  askLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.muted },
+  askText: { fontFamily: font.blackItalic, fontSize: 20, lineHeight: 24, color: color.accent },
 
   premium: { borderWidth: 1.5, borderColor: color.accent2, borderRadius: 28, padding: 20, gap: 10 },
   premiumLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.accent2 },

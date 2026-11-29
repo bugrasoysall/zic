@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,6 +7,8 @@ import { AppText } from '../../components';
 import { BackPill } from '../../components/BackPill';
 import { BurcIkon, burcOf } from '../../components/burc';
 import { KartCentik, cardCorners } from '../../components/KartCentik';
+import { KesifBlok } from '../../components/KesifBlok';
+import { kesifBlok } from '../../data/kesif';
 import { ALAN_IKON } from '../../components/kisilik/kisilik-ikon';
 import { alanlarOf, isAlanId, type AlanId } from '../../data/kisilik-veri';
 import { useBirthChart } from '../../data/use-birth-chart';
@@ -35,6 +38,7 @@ const UYUM_METNI: Record<AlanId, string | null> = {
 function Content({ chart, id }: { chart: Chart; id: AlanId }) {
   const insets = useSafeAreaInsets();
   const a = alanlarOf(chart).find((x) => x.id === id)!;
+  const kesif = useMemo(() => kesifBlok(chart, { tur: 'alan', id }), [chart, id]);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 4, paddingBottom: insets.bottom + 40, paddingHorizontal: space.xxl }}>
       <BackPill label="Kişilik" fallback="/kisilik" />
@@ -52,6 +56,7 @@ function Content({ chart, id }: { chart: Chart; id: AlanId }) {
       <View style={styles.rule}>
         <AppText style={styles.body}>{a.metin}</AppText>
       </View>
+      <KesifBlok blok={kesif} />
       <View style={styles.tip}>
         <AppText style={styles.tipLabel}>Sana bir ipucu</AppText>
         <AppText style={styles.tipText}>{a.ipucu}</AppText>
@@ -87,9 +92,9 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: font.bold, fontSize: 12, lineHeight: 15.6, color: color.textSoft },
   rule: { marginTop: 18, borderTopWidth: 1, borderTopColor: color.line, paddingTop: 18 },
   body: { fontFamily: font.regular, fontSize: 15, lineHeight: 22.5, color: color.textSoft },
-  tip: { marginTop: 22, backgroundColor: color.accent, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
-  tipLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.onAccent },
-  tipText: { fontFamily: font.blackItalic, fontSize: 19, lineHeight: 22.8, color: color.onAccent },
+  tip: { marginTop: 22, backgroundColor: color.surface, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
+  tipLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.muted },
+  tipText: { fontFamily: font.blackItalic, fontSize: 19, lineHeight: 22.8, color: color.accent },
   compat: { marginTop: 12, backgroundColor: color.surface, ...cardCorners, paddingTop: 16, paddingBottom: 18, paddingLeft: 18, paddingRight: 34, gap: 6 },
   compatTitle: { fontFamily: font.blackItalic, fontSize: 18, lineHeight: 21.6, color: color.text },
   compatText: { fontFamily: font.regular, fontSize: 13, lineHeight: 18.85, color: color.muted },

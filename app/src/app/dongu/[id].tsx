@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +7,9 @@ import { AppText } from '../../components';
 import { dalgaCumlesi, GEZEGEN, geriSayim, kisaSatir, kisaTarih, NOKTA, tarih } from '../../components/donguler/dongu-metin';
 import { cizelgeSvg, dalgaSvg } from '../../components/donguler/dongu-svg';
 import TransitSahnesi from '../../components/donguler/TransitSahnesi';
+import { KesifBlok } from '../../components/KesifBlok';
+import { donguKesifBlok } from '../../data/kesif';
+import type { Chart } from '../../engine';
 import { cachedCyclePeriods, getCyclePeriods, periodId, phaseLabel, sceneOf, type CyclePeriod } from '../../data/transits';
 import { useBirthChart } from '../../data/use-birth-chart';
 import { color, font, highlightCorners, minTouch, space } from '../../theme';
@@ -20,7 +23,7 @@ import { color, font, highlightCorners, minTouch, space } from '../../theme';
 export default function DonguDetay() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const data = useBirthChart();
-  const [state, setState] = useState<{ p: CyclePeriod | null; now: Date } | undefined>(undefined);
+  const [state, setState] = useState<{ p: CyclePeriod | null; now: Date; list: CyclePeriod[] } | undefined>(undefined);
 
   useEffect(() => {
     if (!data) return;
@@ -29,14 +32,14 @@ export default function DonguDetay() {
     const hit = cachedCyclePeriods(birthKey, now);
     const t = setTimeout(() => {
       const list = hit ?? getCyclePeriods(birthKey, data.chart, now);
-      setState({ p: list.find((p) => periodId(p) === decodeURIComponent(String(id))) ?? null, now });
+      setState({ p: list.find((p) => periodId(p) === decodeURIComponent(String(id))) ?? null, now, list });
     }, hit ? 0 : 50);
     return () => clearTimeout(t);
   }, [data, id]);
 
   if (state === undefined) return <View style={styles.screen} />;
-  if (state.p === null) return <NotFound />;
-  return <Detail p={state.p} now={state.now} />;
+  if (state.p === null || !data) return <NotFound />;
+  return <Detail p={state.p} now={state.now} harita={data.chart} list={state.list} />;
 }
 
 const back = () => (router.canGoBack() ? router.back() : router.replace('/donguler'));
@@ -62,8 +65,10 @@ const PLANET_COLOR: Record<string, string> = {
 const DAY = 86400000;
 const SCENE_H = 400;
 
-function Detail({ p, now }: { p: CyclePeriod; now: Date }) {
+function Detail({ p, now, harita, list }: { p: CyclePeriod; now: Date; harita: Chart; list: CyclePeriod[] }) {
   const insets = useSafeAreaInsets();
+  // Geçmiş ve sıradaki geçişleri motorla tarar (birkaç on ms)
+  const kesif = useMemo(() => donguKesifBlok(harita, p, list), [harita, p, list]);
   const { width } = useWindowDimensions();
   const W = width - space.xxl * 2;
   const sceneUid = `s${useId().replace(/[^a-zA-Z0-9]/g, '')}`; // aynı ekranda birden fazla sahne olursa clipPath kimlikleri çakışmasın
@@ -128,6 +133,8 @@ function Detail({ p, now }: { p: CyclePeriod; now: Date }) {
             <Stat value={String(n)} label="tam açı anı" />
           </View>
         </View>
+
+        <KesifBlok blok={kesif} yatayBosluk={space.xxl} />
 
         {/* Zaman çizelgesi */}
         <View style={styles.timeline}>
@@ -310,9 +317,9 @@ const styles = StyleSheet.create({
   waveDateNext: { fontFamily: font.blackItalic, fontSize: 13, lineHeight: 17, color: color.text, textAlign: 'center' },
   waveCaption: { fontFamily: font.medium, fontSize: 10, lineHeight: 13, color: color.accent2 },
 
-  ask: { marginTop: 8, backgroundColor: color.accent, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
-  askLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.onAccent },
-  askText: { fontFamily: font.blackItalic, fontSize: 20, lineHeight: 24, color: color.onAccent },
+  ask: { marginTop: 8, backgroundColor: color.surface, ...highlightCorners, paddingTop: 20, paddingBottom: 22, paddingHorizontal: 20, gap: 8 },
+  askLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.muted },
+  askText: { fontFamily: font.blackItalic, fontSize: 20, lineHeight: 24, color: color.accent },
 
   premium: { marginTop: 14, borderWidth: 1, borderColor: color.line, borderRadius: 28, paddingHorizontal: 20, paddingVertical: 18, gap: 6 },
   premiumLabel: { fontFamily: font.bold, fontSize: 13, lineHeight: 17, color: color.accent2 },
