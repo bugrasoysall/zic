@@ -46,7 +46,7 @@
     "scheme": "zodia",
     "backgroundColor": "#150A2B",
     "experiments": {
-      "baseUrl": "/zodia"
+      "baseUrl": "/zic"
     }
   }
 }

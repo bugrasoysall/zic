@@ -1,5 +1,5 @@
 // Web derlemesinden sonra GitHub Pages için iki küçük ek:
-//  - 404.html = index.html: /zodia/harita gibi adresler yenilenince uygulama yine açılır (tek sayfa uygulama)
+//  - 404.html = index.html: /zic/harita gibi adresler yenilenince uygulama yine açılır (tek sayfa uygulama)
 //  - .nojekyll: GitHub Pages'in "_expo" gibi alt çizgiyle başlayan klasörleri gizlemesini engeller
 import fs from 'node:fs';
 import path from 'node:path';
