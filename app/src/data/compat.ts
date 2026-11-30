@@ -75,14 +75,20 @@ export type CompatResult = {
 };
 
 export function compat(myName: string, A: Chart, person: Person): CompatResult {
-  const B = chartFromBirth(person);
+  return compatHarita(myName, A, chartFromBirth(person), person.name);
+}
+
+/**
+ * Uyum, karşı tarafın hazır haritasıyla (arkadaşların paylaştığı harita; doğum tarihi yok).
+ * Arkadaşın doğum saati bilinmiyorsa haritasında Yükselen olmaz; o bağlantı atlanır.
+ */
+export function compatHarita(myName: string, A: Chart, B: Chart, n: string): CompatResult {
   const a = A.bodies;
   const b = B.bodies;
   const aSun = a.sun.sign;
   const bSun = b.sun.sign;
   const base = Math.round(EL_COMPAT_TR[el(aSun)][el(bSun)] * 0.5 + MOD_COMPAT[MODALITIES[aSun]][MODALITIES[bSun]] * 0.5);
 
-  const n = person.name;
   const pairs = [
     { key: 'sun-moon', a: a.sun.lon, b: b.moon.lon, aN: "Güneş'in", bN: `${n} Ay'ı` },
     { key: 'moon-moon', a: a.moon.lon, b: b.moon.lon, aN: "Ay'ın", bN: `${n} Ay'ı` },
@@ -91,7 +97,7 @@ export function compat(myName: string, A: Chart, person: Person): CompatResult {
     { key: 'moon-sun', a: a.moon.lon, b: b.sun.lon, aN: "Ay'ın", bN: `${n} Güneş'i` },
     { key: 'venus-venus', a: a.venus.lon, b: b.venus.lon, aN: "Venüs'ün", bN: `${n} Venüs'ü` },
     { key: 'mars-moon', a: a.mars.lon, b: b.moon.lon, aN: "Mars'ın", bN: `${n} Ay'ı` },
-    { key: 'sun-asc', a: a.sun.lon, b: B.angles.asc.lon, aN: "Güneş'in", bN: `${n} Yükseleni` },
+    ...(B.angles?.asc ? [{ key: 'sun-asc', a: a.sun.lon, b: B.angles.asc.lon, aN: "Güneş'in", bN: `${n} Yükseleni` }] : []),
   ];
   let syn = 0;
   let moonSyn = 0;

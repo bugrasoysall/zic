@@ -6,7 +6,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
-import { color, radius, space } from '../theme';
+import { color, font, radius, space } from '../theme';
 import { arkaSahne, panelIcerik, yay } from '../theme/motion';
 import { usePanelAcikligi } from './ArkaSahne';
 import { AppText } from './AppText';
@@ -19,7 +19,10 @@ import { Button } from './Button';
  */
 type Props = {
   visible: boolean;
-  title: string;
+  /** Yoksa başlık çizilmez (ör. kişi menüsünde başlık yerine kişi satırı). */
+  title?: string;
+  /** Başlığın altında küçük açıklama (Kişi ekle paneli). */
+  subtitle?: string;
   onClose: () => void;
   onDone?: () => void;
   doneLabel?: string;
@@ -31,7 +34,7 @@ type Props = {
 const KAPANMA_HIZI = 600; // nokta/saniye
 const KAPANMA_ORANI = 0.45; // panel yüksekliğinin bu kadarı aşağı inmişse kapanır
 
-export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', children, avoidKeyboard }: Props) {
+export function Sheet({ visible, title, subtitle, onClose, onDone, doneLabel = 'Tamam', children, avoidKeyboard }: Props) {
   const insets = useSafeAreaInsets();
   const [mounted, setMounted] = useState(visible);
   const [acilisSayaci, setAcilisSayaci] = useState(0);
@@ -45,7 +48,7 @@ export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', ch
     if (visible) {
       // Modal açılmadan önce odaktaki yazı alanını bırak: iOS panel kapanınca odağı ona geri verip klavyeyi açıyordu
       Keyboard.dismiss();
-      TextInput.State.currentlyFocusedInput()?.blur();
+      TextInput.State?.currentlyFocusedInput?.()?.blur?.();
       // Panel kapanış yayı bitene kadar ekranda kalır; açılışta hemen yerleşmesi gerekiyor
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMounted(true);
@@ -106,9 +109,14 @@ export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', ch
               }}
             >
               <View style={styles.handle} />
-              <AppText variant="Heading/S" accessibilityRole="header">
-                {title}
-              </AppText>
+              {title ? (
+                <View style={styles.baslik}>
+                  <AppText variant="Heading/S" accessibilityRole="header" style={subtitle ? styles.buyukBaslik : undefined}>
+                    {title}
+                  </AppText>
+                  {subtitle ? <AppText style={styles.altBaslik}>{subtitle}</AppText> : null}
+                </View>
+              ) : null}
               {Children.toArray(children).map((c, i) => (
                 <Suzulen key={`${acilisSayaci}-${i}`} sira={i}>{c}</Suzulen>
               ))}
@@ -148,5 +156,9 @@ const styles = StyleSheet.create({
     gap: space.l,
     maxHeight: '85%',
   },
+  baslik: { gap: 4 },
+  // Figma 10 · Kişi ekle paneli: 22 px başlık ve 14 px açıklama
+  buyukBaslik: { fontFamily: font.extraboldItalic, fontSize: 22, lineHeight: 24 },
+  altBaslik: { fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: color.muted },
   handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: color.line },
 });

@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { Basilir } from '../../components/Basilir';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { AppState, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../components';
@@ -15,7 +15,11 @@ import { PLANETS, todayReading } from '../../data/reading';
 import { useBirthChart } from '../../data/use-birth-chart';
 import { onbellekleriTemizle } from '../../data/onbellek';
 import { cikisYap } from '../../data/oturum';
-import { HizliMenu } from '../../components/HizliMenu';
+import { HizliMenu, type HizliMenuOgesi } from '../../components/HizliMenu';
+import { HESAP_IKON } from '../../components/hesap/hesap-ikon';
+import { okunmamisSayisi } from '../../data/arkadas';
+import { giriseBasla } from '../../data/giris-akisi';
+import { useOturum } from '../../data/hesap';
 import type { BodyKey, Chart } from '../../engine';
 import { color, font, space } from '../../theme';
 
@@ -37,6 +41,21 @@ const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'
 const openPlanet = (k: DetailKey) => router.push(`/gezegen/${k}`);
 const openFull = () => router.push('/harita-tamami');
 
+/** Zildeki sayı: Harita odaklanınca ve uygulama öne gelince yenilenir (yalnız oturum açıkken). */
+function useOkunmamis(acik: boolean) {
+  const [sayi, setSayi] = useState(0);
+  const yenile = useCallback(() => {
+    if (!acik) return setSayi(0);
+    okunmamisSayisi().then(setSayi).catch(() => {});
+  }, [acik]);
+  useFocusEffect(yenile);
+  useEffect(() => {
+    const abone = AppState.addEventListener('change', (d) => d === 'active' && yenile());
+    return () => abone.remove();
+  }, [yenile]);
+  return sayi;
+}
+
 function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -48,6 +67,14 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
   const sky = chart.timeKnown;
   const skyH = (GOK.H * width) / GOK.W;
   const bal = denge(PLANETS.map((k) => b[k].sign));
+  const { oturum } = useOturum();
+  const okunmamis = useOkunmamis(!!oturum);
+  const menu: HizliMenuOgesi[] = [
+    ...(oturum ? [{ anahtar: 'bildirim', ad: 'Bildirimler', ikon: HESAP_IKON.zil, rozet: okunmamis, onPress: () => router.push('/bildirimler') }] : []),
+    { anahtar: 'kisi', ad: 'Kişi ekle', ikon: IKON.kisiEkle, onPress: () => router.navigate({ pathname: '/uyum', params: { ekle: String(Date.now()) } }) },
+    { anahtar: 'tam', ad: 'Haritanın tamamı', ikon: IKON.haritaTamami, onPress: openFull },
+    { anahtar: 'cikis', ad: 'Çıkış yap', ikon: IKON.cikis, onPress: () => cikisYap(onbellekleriTemizle) },
+  ];
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 110 }} showsVerticalScrollIndicator={false}>
@@ -55,7 +82,12 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
 
       {/* Üst bar: profil + kısa yollar */}
       <View style={[styles.bar, { top: insets.top + 4 }]}>
-        <Basilir accessibilityRole="button" accessibilityLabel="Doğum bilgilerimi düzenle" onPress={() => router.push('/dogum-bilgileri')} style={styles.profile}>
+        <Basilir
+          accessibilityRole="button"
+          accessibilityLabel={oturum ? 'Profilin' : 'Hesap oluştur ya da giriş yap'}
+          onPress={() => (oturum ? router.push('/profil') : giriseBasla('Harita'))}
+          style={styles.profile}
+        >
           <View style={styles.avatar}>
             <AppText style={styles.avatarText}>{initial}</AppText>
           </View>
@@ -65,13 +97,7 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
             </AppText>
           ) : null}
         </Basilir>
-        <HizliMenu
-          ogeler={[
-            { anahtar: 'kisi', ad: 'Kişi ekle', ikon: IKON.kisiEkle, onPress: () => router.navigate({ pathname: '/uyum', params: { ekle: String(Date.now()) } }) },
-            { anahtar: 'tam', ad: 'Haritanın tamamı', ikon: IKON.haritaTamami, onPress: openFull },
-            { anahtar: 'cikis', ad: 'Çıkış yap', ikon: IKON.cikis, onPress: () => cikisYap(onbellekleriTemizle) },
-          ]}
-        />
+        <HizliMenu ogeler={menu} yeniBildirim={okunmamis > 0} />
       </View>
 
       <View style={styles.content}>

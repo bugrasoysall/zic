@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, BackButton, Button, CityField, DateTimeField, InputField } from '../components';
 import { chartFromBirth, loadBirth, saveBirth, validDate, type CityKey } from '../data/birth';
+import { haritayiSessizcePaylas } from '../data/giris-akisi';
 import { kullaniciAdiHatasi, kullaniciAdiOner, kullaniciAdiYaz } from '../data/kullanici-adi';
 import { color, space } from '../theme';
 
@@ -50,6 +51,8 @@ export default function DogumBilgileri() {
     try {
       chartFromBirth(birth); // hesap gerçekten çalışıyor mu, kaydetmeden önce dene
       await saveBirth(birth);
+      // Oturum açıksa haritayı hesaba da yaz (arkadaşlar güncel haritayı görsün); beklemeden devam
+      void haritayiSessizcePaylas(birth);
       router.push(NEXT);
     } catch {
       setErrors({ form: 'Harita hesaplanamadı. Bilgileri kontrol edip tekrar dene.' });

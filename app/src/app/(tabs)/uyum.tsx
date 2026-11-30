@@ -9,7 +9,10 @@ import { BurcIkon, burcOf } from '../../components/burc';
 import { KartCentik, cardCorners } from '../../components/KartCentik';
 import { skorHalkaSvg } from '../../components/uyum/uyum-svg';
 import type { BirthInfo, CityKey } from '../../data/birth';
-import { compat, removePerson, upsertPerson, type CompatResult, type Person } from '../../data/compat';
+import { KisiEklePaneli } from '../../components/hesap/KisiEklePaneli';
+import { arkadasAnahtari, useArkadaslar } from '../../data/arkadaslar';
+import { compat, compatHarita, removePerson, upsertPerson, type CompatResult, type Person } from '../../data/compat';
+import { useOturum } from '../../data/hesap';
 import { usePeople } from '../../data/use-people';
 import { baglantiMaddeleri, ciftMetni } from '../../data/uyum-hesap';
 import { useBirthChart } from '../../data/use-birth-chart';
@@ -18,8 +21,9 @@ import { color, font, space } from '../../theme';
 
 /**
  * Ekran 7 · Uyum — liste (Figma 36:292). Kişiler skora göre azalan; en yüksek skorlu kişinin kartı sarı.
- * Kart → /uyum/[ad] raporu. "Kişi ekle" ve "Birini ekle" kişi ekleme formunu açar
- * (Harita'dan /uyum?ekle=<zaman>, rapordaki Düzenle'den /uyum?duzenle=<ad> ile de açılır).
+ * Kart → /uyum/[ad] raporu. "Kişi ekle" ve "Birini ekle" Kişi ekle panelini açar (Figma 48:462; Harita'dan /uyum?ekle=<zaman> ile de);
+ * paneldeki "Bilgileri elle gir" ve rapordaki Düzenle (/uyum?duzenle=<ad>) kişi formunu açar.
+ * Oturum açıksa kabul edilmiş arkadaşlar da listeye katılır (paylaştıkları haritayla; doğum tarihi yok), kartta küçük "@ad".
  */
 export default function Uyum() {
   const data = useBirthChart();
@@ -35,24 +39,29 @@ const kucukIlk = (s: string) => s.charAt(0).toLocaleLowerCase('tr') + s.slice(1)
 function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
   const insets = useSafeAreaInsets();
   const [people, setPeople] = usePeople();
+  const { oturum } = useOturum();
+  const arkadaslar = useArkadaslar(!!oturum);
 
   // Formu açan parametreler: ?ekle=<zaman> (Harita, Hızlı uyum), ?duzenle=<ad> (rapor)
   // (t: her açılışta yeni zaman, aynı kişi tekrar düzenlenebilsin)
   const { ekle, duzenle, t } = useLocalSearchParams<{ ekle?: string; duzenle?: string; t?: string }>();
   const istek = duzenle ? `d:${duzenle}:${t}` : ekle ? `e:${ekle}` : '';
-  const [form, setForm] = useState<{ edit?: string } | null>(duzenle ? { edit: duzenle } : ekle ? {} : null);
+  const [form, setForm] = useState<{ edit?: string } | null>(duzenle ? { edit: duzenle } : null);
+  const [panel, setPanel] = useState(!duzenle && !!ekle);
   const [seen, setSeen] = useState(istek);
   if (istek !== seen) {
     setSeen(istek);
-    if (istek) setForm(duzenle ? { edit: duzenle } : {});
+    if (duzenle) setForm({ edit: duzenle });
+    else if (ekle) setPanel(true);
   }
 
   const liste = useMemo(
     () =>
-      (people ?? [])
-        .map((p) => ({ p, r: compat(me.name, chart, p) }))
-        .sort((x, y) => y.r.score - x.r.score),
-    [people, me.name, chart],
+      [
+        ...(people ?? []).map((p) => ({ anahtar: p.name, ad: p.name, kullaniciAdi: undefined as string | undefined, r: compat(me.name, chart, p) })),
+        ...arkadaslar.map((a) => ({ anahtar: arkadasAnahtari(a.kisi), ad: a.kisi.gorunen_ad, kullaniciAdi: a.kisi.kullanici_adi, r: compatHarita(me.name, chart, a.harita, a.kisi.gorunen_ad) })),
+      ].sort((x, y) => y.r.score - x.r.score),
+    [people, arkadaslar, me.name, chart],
   );
 
   const editing = form?.edit ? people?.find((p) => p.name === form.edit) : undefined;
@@ -73,7 +82,7 @@ function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
             </AppText>
             <AppText style={styles.sub}>Haritanı sevdiklerininkiyle birlikte oku</AppText>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Kişi ekle" onPress={() => setForm({})} style={({ pressed }) => [styles.addBtn, pressed && styles.pressed]}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Kişi ekle" onPress={() => setPanel(true)} style={({ pressed }) => [styles.addBtn, pressed && styles.pressed]}>
             <SvgXml xml={KISI_EKLE_IKON} width={22} height={22} />
           </Pressable>
         </View>
@@ -93,11 +102,11 @@ function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
               {liste.length > 1 ? <AppText style={styles.sectionSub}>Uyumu en yüksek olan en üstte</AppText> : null}
             </View>
             <View style={styles.cards}>
-              {liste.map(({ p, r }, i) => (
-                <KisiKarti key={p.name} person={p} r={r} sari={i === 0} />
+              {liste.map((k, i) => (
+                <KisiKarti key={k.anahtar} anahtar={k.anahtar} ad={k.ad} kullaniciAdi={k.kullaniciAdi} r={k.r} sari={i === 0} />
               ))}
               {people ? (
-                <Pressable accessibilityRole="button" onPress={() => setForm({})} style={({ pressed }) => [styles.addBox, pressed && styles.pressed]}>
+                <Pressable accessibilityRole="button" onPress={() => setPanel(true)} style={({ pressed }) => [styles.addBox, pressed && styles.pressed]}>
                   <AppText style={styles.addPlus}>+</AppText>
                   <AppText style={styles.addText}>Birini ekle</AppText>
                 </Pressable>
@@ -125,21 +134,22 @@ function Content({ me, chart }: { me: BirthInfo; chart: Chart }) {
           </>
         )}
       </ScrollView>
+      <KisiEklePaneli visible={panel} oturumAcik={!!oturum} onClose={() => setPanel(false)} onElle={() => setForm({})} />
     </KeyboardAvoidingView>
   );
 }
 
 /** Kişi kartı: skor halkası, baş harf, ad, Güneş ve Ay burcu, en güçlü bağ. */
-function KisiKarti({ person, r, sari }: { person: Person; r: CompatResult; sari: boolean }) {
-  const g = baglantiMaddeleri(r.baglantilar, person.name).guclendiren[0];
+function KisiKarti({ anahtar, ad, kullaniciAdi, r, sari }: { anahtar: string; ad: string; kullaniciAdi?: string; r: CompatResult; sari: boolean }) {
+  const g = baglantiMaddeleri(r.baglantilar, ad).guclendiren[0];
   const bag = g ? `En güçlü bağ: ${kucukIlk(g.baslik)}` : ciftMetni(r.aSun, r.bSun).altBaslik;
   const ink = sari ? color.onAccent : color.text;
   const burcRenk = sari ? color.accentInk : color.accent;
   return (
     <Basilir
       accessibilityRole="button"
-      accessibilityLabel={`${person.name}, yüzde ${r.score} uyum`}
-      onPress={() => router.push({ pathname: '/uyum/[ad]', params: { ad: person.name } })}
+      accessibilityLabel={`${ad}, yüzde ${r.score} uyum`}
+      onPress={() => router.push({ pathname: '/uyum/[ad]', params: { ad: anahtar } })}
       style={[styles.card, { backgroundColor: sari ? color.accent : color.surface }]}
     >
       <View style={styles.ring}>
@@ -149,11 +159,16 @@ function KisiKarti({ person, r, sari }: { person: Person; r: CompatResult; sari:
       <View style={styles.cardBody}>
         <View style={styles.nameRow}>
           <View style={[styles.initial, { backgroundColor: sari ? color.onAccent : color.line }]}>
-            <AppText style={[styles.initialText, { color: sari ? color.accent : color.text }]}>{ilkHarf(person.name)}</AppText>
+            <AppText style={[styles.initialText, { color: sari ? color.accent : color.text }]}>{ilkHarf(ad)}</AppText>
           </View>
           <AppText style={[styles.name, { color: ink }]} numberOfLines={1}>
-            {person.name}
+            {ad}
           </AppText>
+          {kullaniciAdi ? (
+            <AppText style={[styles.handle, { color: sari ? color.accentInk : color.muted }]} numberOfLines={1}>
+              @{kullaniciAdi}
+            </AppText>
+          ) : null}
         </View>
         <View style={styles.signRow}>
           <BurcIkon burc={burcOf(r.bSun)} size={16} renk={burcRenk} />
@@ -248,6 +263,7 @@ const styles = StyleSheet.create({
   initial: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   initialText: { fontFamily: font.blackItalic, fontSize: 12, lineHeight: 15 },
   name: { flexShrink: 1, fontFamily: font.blackItalic, fontSize: 19, lineHeight: 22.8 },
+  handle: { flexShrink: 2, fontFamily: font.medium, fontSize: 12, lineHeight: 15.6 },
   signRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   signText: { fontFamily: font.extraboldItalic, fontSize: 12, lineHeight: 15.6 },
   bag: { fontFamily: font.medium, fontSize: 12, lineHeight: 15.6 },

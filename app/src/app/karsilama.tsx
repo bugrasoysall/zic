@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Button, Logo, SignCell } from '../components';
+import { giriseBasla } from '../data/giris-akisi';
 import { SIGN_DATES } from '../data/signs';
 import Engine from '../engine';
 import { color, space } from '../theme';
@@ -55,7 +56,11 @@ export default function Karsilama() {
       <View style={styles.spacer} />
 
       <Button label="Haritamı oluştur" onPress={() => router.push(NEXT)} />
-      {/* "Giriş yap" ve "Üye ol" üyelik (Supabase) gelene kadar gizli; o adımda geri gelecek. */}
+      {/* Hesabı olan biri yeni cihazda: giriş yapınca haritası hesabından gelir */}
+      <View style={styles.account}>
+        <Button styleType="Secondary" label="Giriş yap" style={styles.half} onPress={() => giriseBasla('Geri')} />
+        <Button styleType="Secondary" label="Üye ol" style={styles.half} onPress={() => giriseBasla('Geri')} />
+      </View>
     </ScrollView>
   );
 }
@@ -71,4 +76,6 @@ const styles = StyleSheet.create({
   gridRow: { flexDirection: 'row', gap: space.xs },
   sunNow: { marginTop: 10 },
   spacer: { flexGrow: 1, minHeight: space.xxxl },
+  account: { flexDirection: 'row', gap: space.s, marginTop: space.s },
+  half: { flex: 1 },
 });

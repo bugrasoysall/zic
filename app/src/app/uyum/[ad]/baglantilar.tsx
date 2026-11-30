@@ -4,8 +4,8 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '../../../components';
 import { BackPill } from '../../../components/BackPill';
-import { compat, type Person } from '../../../data/compat';
-import { usePeople } from '../../../data/use-people';
+import { compatHarita } from '../../../data/compat';
+import { useUyumKisisi, type UyumKisisi } from '../../../data/use-uyum-kisisi';
 import { useBirthChart } from '../../../data/use-birth-chart';
 import type { Chart } from '../../../engine';
 import { color, font, space } from '../../../theme';
@@ -14,18 +14,18 @@ import { color, font, space } from '../../../theme';
 export default function Baglantilar() {
   const { ad } = useLocalSearchParams<{ ad: string }>();
   const data = useBirthChart();
-  const [people] = usePeople();
-  if (!data || !people) return <View style={styles.screen} />;
-  const person = people.find((p) => p.name === String(ad));
-  return <Content myName={data.birth.name} chart={data.chart} person={person} ad={String(ad)} />;
+  const kisi = useUyumKisisi(String(ad));
+  if (!data || kisi === undefined) return <View style={styles.screen} />;
+  return <Content myName={data.birth.name} chart={data.chart} person={kisi} anahtar={String(ad)} />;
 }
 
-function Content({ myName, chart, person, ad }: { myName: string; chart: Chart; person?: Person; ad: string }) {
+function Content({ myName, chart, person, anahtar }: { myName: string; chart: Chart; person: UyumKisisi | null; anahtar: string }) {
   const insets = useSafeAreaInsets();
-  const rows = useMemo(() => (person ? compat(myName, chart, person).rows : []), [myName, chart, person]);
+  const ad = person?.ad ?? anahtar;
+  const rows = useMemo(() => (person ? compatHarita(myName, chart, person.harita, person.ad).rows : []), [myName, chart, person]);
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 4, paddingBottom: insets.bottom + 40, paddingHorizontal: space.xxl }}>
-      <BackPill label={ad} fallback={`/uyum/${encodeURIComponent(ad)}`} />
+      <BackPill label={ad} fallback={`/uyum/${encodeURIComponent(anahtar)}`} />
       <AppText accessibilityRole="header" style={styles.title}>
         Gezegen bağlantıları
       </AppText>
