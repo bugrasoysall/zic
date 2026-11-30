@@ -1,7 +1,7 @@
 /**
  * Mor Sis tasarım sistemi — tema dosyası.
  *
- * Kaynak: Figma "Zodia — Mor Sis UI" > "Tasarım Sistemi" sayfası
+ * Kaynak: Figma "Zic — Mor Sis UI" > "Tasarım Sistemi" sayfası
  *   Değişken koleksiyonu: Mor Sis (color/*, radius/*, space/*)
  *   Metin stilleri: Display/*, Heading/*, Body/*, Label/*, Button/*, Nav/*
  * Adlar Figma değişken adlarına göre (color/bg → color.bg). Şu an yalnızca color/bg Figma ile

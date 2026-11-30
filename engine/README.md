@@ -1,4 +1,4 @@
-# Zodia hesap motoru
+# Zic hesap motoru
 
 Arayüzden bağımsız astroloji hesap modülü. `index.html` bunu `<script>` ile yükler; Expo'ya geçince aynı dosya `import`/`require` ile kullanılabilir (bağımlılık olarak `npm install astronomy-engine`).
 

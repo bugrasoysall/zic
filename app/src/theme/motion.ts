@@ -1,5 +1,5 @@
 /**
- * Zodia hareket dili (Mor Sis). Tüm animasyonlar buradaki yaylardan beslenir.
+ * Zic hareket dili (Mor Sis). Tüm animasyonlar buradaki yaylardan beslenir.
  * Yaylar Reanimated ile telefonun arayüz iş parçacığında çalışır; JS meşgulken bile takılmaz.
  * "Hareketi azalt" açıksa Reanimated yayları kendiliğinden atlar (ReduceMotion.System).
  */

@@ -28,7 +28,7 @@ export default function Karsilama() {
       <View style={styles.brand}>
         <Logo size={32} />
         <AppText variant="Heading/M" tone="accent" style={styles.brandText}>
-          Zodia
+          Zic
         </AppText>
       </View>
 

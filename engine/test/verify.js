@@ -1,4 +1,4 @@
-// Zodia motoru doğrulama testi (çevrimdışı). Kullanım: node engine/test/verify.js
+// Zic motoru doğrulama testi (çevrimdışı). Kullanım: node engine/test/verify.js
 const E = require('../zodia-engine.js');
 const A = require('../../vendor/astronomy.browser.min.js');
 const H = require('./fixtures/horizons.json');

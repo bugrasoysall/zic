@@ -1,4 +1,4 @@
-// Zodia · Uyum ekranı metin ve hesap yardımcıları. İçerik: content/uyum.tr.json (bu paket).
+// Zic · Uyum ekranı metin ve hesap yardımcıları. İçerik: content/uyum.tr.json (bu paket).
 import U from '../../../content/uyum.tr.json';
 
 export type Element = 'ates' | 'toprak' | 'hava' | 'su';

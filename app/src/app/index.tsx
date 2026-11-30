@@ -20,12 +20,12 @@ export default function Splash() {
   }, [next]);
 
   return (
-    <Pressable style={styles.screen} onPress={() => router.replace(next)} accessibilityLabel="Zodia, devam etmek için dokun">
+    <Pressable style={styles.screen} onPress={() => router.replace(next)} accessibilityLabel="Zic, devam etmek için dokun">
       <StarField />
       <Logo size={120} />
       <View style={styles.wordmark}>
         <AppText variant="Display/Brand" tone="accent">
-          Zodia
+          Zic
         </AppText>
         <AppText variant="Body/L" tone="muted">
           Doğum haritan, derinlemesine.

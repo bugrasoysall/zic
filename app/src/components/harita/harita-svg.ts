@@ -1,4 +1,4 @@
-// Zodia · Harita ekranı SVG yardımcıları (Mor Sis). SvgXml ile kullan.
+// Zic · Harita ekranı SVG yardımcıları (Mor Sis). SvgXml ile kullan.
 // "Doğduğun anın göğü": yatay çizgi = doğu ufku (Yükselen). Noktalı yay = ekliptik (gezegenlerin yolu).
 // Güneş ve Ay, Yükselen'e göre ekliptik üzerindeki gerçek yerlerinde çizilir. Ufkun altındakiler kesikli ve soluk.
 

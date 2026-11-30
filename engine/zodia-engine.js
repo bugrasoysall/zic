@@ -1,5 +1,5 @@
 /*
- * Zodia hesap motoru (Zodia Engine)
+ * Zic hesap motoru (iç adı ZodiaEngine; dosya ve genel nesne adı bilerek eski adla bırakıldı)
  * ---------------------------------
  * Arayüzden (UI) bağımsız astroloji hesap modülü. Tarayıcıda <script> ile,
  * Node'da require() ile, ileride Expo/React Native'de import ile kullanılabilir.

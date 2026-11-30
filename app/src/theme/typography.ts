@@ -16,7 +16,7 @@ const s = (fontFamily: string, fontSize: number, lineHeight: number, letterSpaci
 export const type = {
   // Display
   'Display/Sign': s(font.blackItalic, 64, 66, -1.28), // Güneş burcu adı, ekranın en büyük öğesi
-  'Display/Brand': s(font.blackItalic, 56, 60, -1.12), // Açılış ekranındaki "Zodia"
+  'Display/Brand': s(font.blackItalic, 56, 60, -1.12), // Açılış ekranındaki "Zic"
 
   // Heading
   'Heading/XL': s(font.blackItalic, 36, 38, -0.72), // karşılama başlığı

@@ -1,4 +1,4 @@
-// Zodia · Harita ekranı metin yardımcıları.
+// Zic · Harita ekranı metin yardımcıları.
 
 export type Element = 'su' | 'ates' | 'toprak' | 'hava';
 export const ELEMENT_BURC: Record<string, Element> = {

@@ -1,6 +1,8 @@
-# Zodia — Proje Rehberi
+# Zic — Proje Rehberi
 
-Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulaması (The Pattern'dan ilham). Asıl kod Expo uygulaması (`app/`); web sürümü 28 Kasım 2026'dan beri https://bugrasoysall.github.io/zic adresinde yayında (eski tek dosyalık `index.html` artık yayında değil, repoda yedek). 30 Kasım 2026'da depo ve klasör `zodia` → `zic` oldu (GitHub `bugrasoysall/zic`, yerel `~/Documents/GitHub/zic`); eski `/zodia` adresi artık açılmaz. Hedef: önce App Store (her şey hazır olunca), Google Play sonra.
+> Uygulamanın eski adı Zodia'ydı. Depolama anahtarları ve motorun iç adları bilerek eski adla bırakıldı; değiştirme. Marka adı her yerde 'Zic' (büyük harfe çevrilmez; Türkçe büyütme 'ZİC' üretir).
+
+Zic, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulaması (The Pattern'dan ilham). Asıl kod Expo uygulaması (`app/`); web sürümü 28 Kasım 2026'dan beri https://bugrasoysall.github.io/zic adresinde yayında (eski tek dosyalık `index.html` artık yayında değil, repoda yedek). 30 Kasım 2026'da depo ve klasör `zodia` → `zic` oldu (GitHub `bugrasoysall/zic`, yerel `~/Documents/GitHub/zic`); eski `/zodia` adresi artık açılmaz. Hedef: önce App Store (her şey hazır olunca), Google Play sonra.
 
 ## Proje sahibi hakkında
 - Buğra, kıdemli grafik tasarımcı; yazılım deneyimi yok. Teknik terimleri kısaca açıkla, adımları tek tek ver.
@@ -8,7 +10,7 @@ Zodia, Türk kullanıcılara derin kişilik analizi sunan bir astroloji uygulama
 - Her değişiklikten sonra telefonda (iPhone 16) nasıl test edeceğini söyle.
 
 ## Tasarım sistemi: "Mor Sis" (28 Kasım 2026'da kesinleşti, Arctic Ink'in yerini aldı)
-**Ana tasarım kaynağı — Figma:** https://www.figma.com/design/v8sIz2xvL0VzVgMhkFTBil (Zodia — Mor Sis UI)
+**Ana tasarım kaynağı — Figma:** https://www.figma.com/design/v8sIz2xvL0VzVgMhkFTBil (Zic — Mor Sis UI)
 - "Tasarım Sistemi" sayfası: `Mor Sis` değişken koleksiyonu (color/*, radius/*, space/*), 14 Archivo metin stili (Display/Sign, Heading/*, Body/*, Label/*, Button/*, Nav/*) ve bileşenler: Button (Primary/Secondary/OnAccent), Chip, NavItem, NavBar, InputField, SignCell.
 - "Ekranlar" sayfası: 1 Açılış, 2 Karşılama, 3 Doğum bilgileri, 4 Hesaplanıyor, 5 Harita, 6 Kişilik, 7 Uyum, 8 Döngüler.
 - Expo'ya taşırken Figma MCP ile oku (`get_design_context`, `get_variable_defs`); tema dosyasındaki token adlarını Figma değişken adlarıyla eşle. Tasarımdaki metin ve sayılar örnektir, gerçek veri hesap motorundan gelir.

@@ -1,4 +1,4 @@
-// Zodia · Döngüler ekranı Türkçe metin yardımcıları.
+// Zic · Döngüler ekranı Türkçe metin yardımcıları.
 // Gezegen anahtarları ve nokta anahtarları motorun (data/transits.ts) kullandıklarıyla eşlenmeli.
 
 export const GEZEGEN: Record<string, string> = { jupiter: 'Jüpiter', saturn: 'Satürn', uranus: 'Uranüs', neptun: 'Neptün', pluton: 'Plüton', mars: 'Mars' };

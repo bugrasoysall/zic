@@ -1,4 +1,4 @@
-// Zodia · Gezegen detay sahneleri (390×280). Otomatik üretildi.
+// Zic · Gezegen detay sahneleri (390×280). Otomatik üretildi.
 // Kullanım: <SvgXml xml={gezegenSahnesi("saturn")} width="100%" height={280} />
 
 export type GezegenKey = 'sun' | 'moon' | 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto';

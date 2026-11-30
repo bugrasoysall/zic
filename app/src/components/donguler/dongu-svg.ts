@@ -1,4 +1,4 @@
-// Zodia · Döngüler ekranları için SVG yardımcıları (Mor Sis).
+// Zic · Döngüler ekranları için SVG yardımcıları (Mor Sis).
 // Figma'daki çizimlerle birebir aynı geometri. SvgXml ile kullan (react-native-svg).
 // Halka, çentik, zaman çizelgesi ve "tam açı dalgası" burada; metinler RN <Text> ile.
 

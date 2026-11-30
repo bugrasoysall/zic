@@ -1,4 +1,4 @@
-// Zodia · Uyum görselleri (SvgXml). Skor ve burç ikonları SVG'nin üstüne RN ile yerleştirilir (Figma 38:328, 39:334).
+// Zic · Uyum görselleri (SvgXml). Skor ve burç ikonları SVG'nin üstüne RN ile yerleştirilir (Figma 38:328, 39:334).
 const C = { bg: '#150A2B', accent: '#E6FF2B', accent2: '#9D6BFF', ink: '#5B2BD9', muted: '#BFAAF2', line: '#3A2470' };
 const parilti = (x: number, y: number, s: number, c: string) => `<path transform="translate(${x} ${y}) scale(${s})" d="M7 0.5 C7.6 5 9 6.4 13.5 7 C9 7.6 7.6 9 7 13.5 C6.4 9 5 7.6 0.5 7 C5 6.4 6.4 5 7 0.5Z" fill="${c}"/>`;
 

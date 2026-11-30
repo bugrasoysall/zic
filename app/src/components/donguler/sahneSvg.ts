@@ -1,4 +1,4 @@
-// Zodia — Döngü illüstrasyonu. Tek dosya, ek kurulum gerektirmez (SVG dosyası import edilmez).
+// Zic — Döngü illüstrasyonu. Tek dosya, ek kurulum gerektirmez (SVG dosyası import edilmez).
 // Kullanım: <SvgXml xml={sahneSvg('saturn','ay','zorlayici','zirvede')} width="100%" height={...} />
 export type Gezegen = 'jupiter'|'saturn'|'uranus'|'neptun'|'pluton'|'mars';
 export type Nokta = 'gunes'|'ay'|'yukselen'|'mc'|'merkur'|'venus'|'mars';

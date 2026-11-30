@@ -1,4 +1,4 @@
-// Zodia burç ikonları (Mor Sis). Otomatik üretildi; elle düzenleme.
+// Zic burç ikonları (Mor Sis). Otomatik üretildi; elle düzenleme.
 // A: BurcIkon çizgi seti (renk: currentColor yerine prop). C: BurcRozet.
 
 export type Burc = 'koc' | 'boga' | 'ikizler' | 'yengec' | 'aslan' | 'basak' | 'terazi' | 'akrep' | 'yay' | 'oglak' | 'kova' | 'balik';

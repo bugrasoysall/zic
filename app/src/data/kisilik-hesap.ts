@@ -1,4 +1,4 @@
-// Zodia · Kişilik ekranı hesapları. İçerik: content/kisilik-ek.tr.json (bu paketteki) + content/kisilik.tr.json.
+// Zic · Kişilik ekranı hesapları. İçerik: content/kisilik-ek.tr.json (bu paketteki) + content/kisilik.tr.json.
 import ek from '../../../content/kisilik-ek.tr.json';
 
 export type Element = 'ates' | 'toprak' | 'hava' | 'su';

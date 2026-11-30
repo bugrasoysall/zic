@@ -1,5 +1,5 @@
 #!/bin/bash
-# Zodia web sürümünü yayına alır: bugrasoysall.github.io/zic
+# Zic web sürümünü yayına alır: bugrasoysall.github.io/zic
 # Kullanım:  cd app && npm run yayinla
 # 1) Expo uygulamasını web için derler (dist/)  2) dist/ içeriğini gh-pages dalına gönderir.
 # GitHub Pages gh-pages dalından yayın yapar; main dalındaki eski index.html yalnızca yedektir.

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Zodia",
-    "slug": "zodia",
+    "name": "Zic",
+    "slug": "zic",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -24,8 +24,8 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "name": "Zodia",
-      "shortName": "Zodia",
+      "name": "Zic",
+      "shortName": "Zic",
       "lang": "tr",
       "themeColor": "#150A2B",
       "backgroundColor": "#150A2B"
@@ -43,7 +43,7 @@
       ],
       "@react-native-community/datetimepicker"
     ],
-    "scheme": "zodia",
+    "scheme": "zic",
     "backgroundColor": "#150A2B",
     "experiments": {
       "baseUrl": "/zic"

@@ -1,4 +1,4 @@
-// Zodia — Döngü detay ekranının üst illüstrasyonu.
+// Zic — Döngü detay ekranının üst illüstrasyonu.
 // Gerekli tek paket: react-native-svg  (kurulum: npx expo install react-native-svg)
 import React, { useMemo } from 'react';
 import { useWindowDimensions, View } from 'react-native';

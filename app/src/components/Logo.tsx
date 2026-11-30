@@ -3,7 +3,7 @@ import Svg, { Circle, Defs, Mask, Path, Rect } from 'react-native-svg';
 import { color } from '../theme';
 
 /**
- * Zodia işareti — "Ay ısırığı" (B2), koyu zemin sürümü.
+ * Zic işareti — "Ay ısırığı" (B2), koyu zemin sürümü.
  * Kaynak: zodia-ikon-paketi/kaynak/zodia-isaret-koyu-zemin-icin.svg (çizim birebir aynı).
  * Sarı italik Z, sağ üst köşesinden ay gibi ısırık, yanında Elektrik Mor nokta.
  * size 120 = Açılış, 32 = Karşılama'daki marka satırı.
