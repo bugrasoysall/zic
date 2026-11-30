@@ -64,6 +64,11 @@ export const periodId = (p: Pick<CyclePeriod, 'key' | 'angle' | 'start'>) => `${
 
 let cache: { key: string; periods: CyclePeriod[] } | null = null;
 
+/** Çıkışta: önceki profilin dönemleri ekranda kalmasın. */
+export function donguOnbelleginiTemizle() {
+  cache = null;
+}
+
 /** Döngüler listesi ve detay ekranı aynı hesabı paylaşır (aynı gün ve aynı doğum bilgisi için bir kez). */
 export function getCyclePeriods(birthKey: string, chart: Chart, now: Date): CyclePeriod[] {
   const key = `${birthKey}|${now.toDateString()}`;

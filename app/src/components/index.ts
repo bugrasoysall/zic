@@ -17,3 +17,4 @@ export { ChartWheel, DecoWheel } from './ChartWheel';
 export { Basilir } from './Basilir';
 export { AcilirAlan, DonenOk, useAcilma } from './Acilir';
 export { ArkaSahne } from './ArkaSahne';
+export { HizliMenu, type HizliMenuOgesi } from './HizliMenu';

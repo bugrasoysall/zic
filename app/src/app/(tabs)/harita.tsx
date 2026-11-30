@@ -13,6 +13,9 @@ import { AY_UZUN } from '../../data/content';
 import { signDegree, type DetailKey } from '../../data/planet-detail';
 import { PLANETS, todayReading } from '../../data/reading';
 import { useBirthChart } from '../../data/use-birth-chart';
+import { onbellekleriTemizle } from '../../data/onbellek';
+import { cikisYap } from '../../data/oturum';
+import { HizliMenu } from '../../components/HizliMenu';
 import type { BodyKey, Chart } from '../../engine';
 import { color, font, space } from '../../theme';
 
@@ -24,7 +27,8 @@ import { color, font, space } from '../../theme';
 export default function Harita() {
   const data = useBirthChart();
   if (!data) return <View style={styles.screen} />;
-  return <HaritaContent name={data.birth.name} chart={data.chart} />;
+  // Üst barda kullanıcı adı (Figma'daki gibi @ olmadan); yoksa ad
+  return <HaritaContent name={data.birth.kullaniciAdi || data.birth.name} chart={data.chart} />;
 }
 
 const GRID: Exclude<BodyKey, 'northNode'>[] = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
@@ -61,19 +65,13 @@ function HaritaContent({ name, chart }: { name: string; chart: Chart }) {
             </AppText>
           ) : null}
         </Basilir>
-        <View style={styles.shortcuts}>
-          <Basilir
-            accessibilityRole="button"
-            accessibilityLabel="Kişi ekle"
-            onPress={() => router.navigate({ pathname: '/uyum', params: { ekle: String(Date.now()) } })}
-            style={styles.iconBtn}
-          >
-            <SvgXml xml={IKON.kisiEkle} width={22} height={22} />
-          </Basilir>
-          <Basilir accessibilityRole="button" accessibilityLabel="Haritanın tamamı" onPress={openFull} style={styles.iconBtn}>
-            <SvgXml xml={IKON.haritaTamami} width={22} height={22} />
-          </Basilir>
-        </View>
+        <HizliMenu
+          ogeler={[
+            { anahtar: 'kisi', ad: 'Kişi ekle', ikon: IKON.kisiEkle, onPress: () => router.navigate({ pathname: '/uyum', params: { ekle: String(Date.now()) } }) },
+            { anahtar: 'tam', ad: 'Haritanın tamamı', ikon: IKON.haritaTamami, onPress: openFull },
+            { anahtar: 'cikis', ad: 'Çıkış yap', ikon: IKON.cikis, onPress: () => cikisYap(onbellekleriTemizle) },
+          ]}
+        />
       </View>
 
       <View style={styles.content}>
@@ -298,8 +296,6 @@ const styles = StyleSheet.create({
   avatar: { width: 44, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: color.accent, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: font.blackItalic, fontSize: 16, lineHeight: 19, color: color.accent },
   userName: { flexShrink: 1, fontFamily: font.bold, fontSize: 15, lineHeight: 19, color: color.text },
-  shortcuts: { flexDirection: 'row', gap: 8 },
-  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.accent, alignItems: 'center', justifyContent: 'center' },
 
   content: { paddingHorizontal: space.screenX },
   hero: { paddingLeft: 4, paddingTop: 4, gap: 4 },

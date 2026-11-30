@@ -8,6 +8,8 @@ import { yerelOfset } from './saat-dilimi';
 
 export type BirthInfo = {
   name: string;
+  /** Kullanıcı adı (@ olmadan), data/kullanici-adi.ts kuralları. Uyum kişilerinde yok. */
+  kullaniciAdi?: string;
   date: string; // YYYY-AA-GG
   time: string; // SS:DD
   city: CityKey;
@@ -64,6 +66,13 @@ export function normalizeBirth(v: unknown): BirthInfo | null {
   const time = known ? rawTime : '12:00';
   const city = String(o.city ?? '');
   if (!validDate(date) || !(city in CITIES)) return null;
-  return { name: String(o.name ?? ''), date, time, city: city as CityKey, ...(known && o.timeKnown !== false ? {} : { timeKnown: false }) };
+  return {
+    name: String(o.name ?? ''),
+    ...(typeof o.kullaniciAdi === 'string' && o.kullaniciAdi ? { kullaniciAdi: o.kullaniciAdi } : {}),
+    date,
+    time,
+    city: city as CityKey,
+    ...(known && o.timeKnown !== false ? {} : { timeKnown: false }),
+  };
 }
 

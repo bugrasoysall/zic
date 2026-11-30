@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import { color, font, radius, space } from '../theme';
 import { AppText } from './AppText';
 
@@ -28,7 +28,16 @@ export function InputField({ label, error, onPress, displayValue, showPlaceholde
         {label}
       </AppText>
       {onPress ? (
-        <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={[styles.box, { borderColor }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          // Önce klavyeyi kapat: panel kapanınca iOS odağı son yazı alanına geri vermesin
+          onPress={() => {
+            Keyboard.dismiss();
+            onPress();
+          }}
+          style={[styles.box, { borderColor }]}
+        >
           <AppText numberOfLines={1} style={[styles.value, showPlaceholder && { color: color.muted }]}>{displayValue}</AppText>
         </Pressable>
       ) : (

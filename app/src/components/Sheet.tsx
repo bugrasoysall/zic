@@ -1,5 +1,5 @@
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   Easing, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming,
@@ -43,6 +43,9 @@ export function Sheet({ visible, title, onClose, onDone, doneLabel = 'Tamam', ch
 
   useEffect(() => {
     if (visible) {
+      // Modal açılmadan önce odaktaki yazı alanını bırak: iOS panel kapanınca odağı ona geri verip klavyeyi açıyordu
+      Keyboard.dismiss();
+      TextInput.State.currentlyFocusedInput()?.blur();
       // Panel kapanış yayı bitene kadar ekranda kalır; açılışta hemen yerleşmesi gerekiyor
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setMounted(true);

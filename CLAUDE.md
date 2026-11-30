@@ -77,6 +77,11 @@ Sarı zemin üstündeki metin her zaman `bg` (`#150A2B`).
 - Motor kopyalanmadı: `app/src/engine/index.ts` kökteki `engine/zodia-engine.js`'i `require` eder (index.html ile tek kopya). `metro.config.js` bu yüzden `engine/` ve `vendor/` klasörlerini izler.
 - Figma MCP Starter planında günlük çağrı sınırı düşük; sınır dolunca canvas dosyaları (keşif arşivi) yedek referanstır. Bileşen ölçüleri şimdilik canvas + index.html'den alındı; sınır açılınca Figma ile karşılaştırılacak.
 
+## Oturum (30.11.2026, Buğra'nın paketi)
+- Harita üst barı HizliMenu (Figma 54:865): Kişi ekle, Haritanın tamamı, Çıkış yap; zil Supabase ile gelecek. Kullanıcı adı kuralları data/kullanici-adi.ts.
+- Doğum bilgileri formunda "Kullanıcı adın" (Figma 4:69): addan öneri, `BirthInfo.kullaniciAdi` (normalizeBirth korur); Harita profilinde @ olmadan gösterilir. Çıkış `data/oturum.ts` (`zodia_` ile başlayan kayıtları siler → Karşılama; web'de tarayıcı onayı), önbellekler `data/onbellek.ts`. Seçici alanlar ve Sheet açılırken klavye kapatılır (panel kapanınca iOS odağı yazı alanına geri vermesin).
+- Expo Go kayıtları slug'a göre tutar; slug "zic"ten sonra değişmeyecek.
+
 ## Keşif bloğu (30.11.2026, Buğra'nın paketi)
 - "Senin haritanda fark ettiklerimiz": haritada herkeste olmayan ayrıntıları bulur, nadirlik puanı 60 ve üstündeyse sarı balon (Figma KesifBalon 46:360), sonraki iki bulgu satır (KesifSatiri 46:364, dokununca açıklama açılır). Bulgu yoksa blok görünmez; saat bilinmiyorsa ev/Yükselen bulguları üretilmez.
 - Kod: `app/src/data/kesif.ts` (kesifBlok, uyumKesifBlok, donguKesifBlok), `kesif-metin.ts`, `components/KesifBlok.tsx`.

@@ -4,16 +4,20 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, BackButton, Button, CityField, DateTimeField, InputField } from '../components';
 import { chartFromBirth, loadBirth, saveBirth, validDate, type CityKey } from '../data/birth';
+import { kullaniciAdiHatasi, kullaniciAdiOner, kullaniciAdiYaz } from '../data/kullanici-adi';
 import { color, space } from '../theme';
 
 /** Ekran 3 · Doğum bilgileri — Figma "3 · Doğum bilgileri" */
 const NEXT = '/hesaplaniyor';
 
-type Errors = Partial<Record<'date' | 'time' | 'city' | 'form', string>>;
+type Errors = Partial<Record<'kullaniciAdi' | 'date' | 'time' | 'city' | 'form', string>>;
 
 export default function DogumBilgileri() {
   const insets = useSafeAreaInsets();
   const [name, setName] = useState('');
+  const [kullaniciAdi, setKullaniciAdi] = useState('');
+  // Kullanıcı alanı elle değiştirene kadar adı yazdıkça öneri dolar
+  const [adElle, setAdElle] = useState(false);
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [city, setCity] = useState<CityKey | null>(null);
@@ -24,6 +28,7 @@ export default function DogumBilgileri() {
     loadBirth().then((b) => {
       if (!b) return;
       setName(b.name);
+      if (b.kullaniciAdi) { setKullaniciAdi(b.kullaniciAdi); setAdElle(true); }
       setDate(b.date);
       setTime(b.time);
       setCity(b.city);
@@ -32,6 +37,8 @@ export default function DogumBilgileri() {
 
   const submit = async () => {
     const e: Errors = {};
+    const adHata = kullaniciAdiHatasi(kullaniciAdi);
+    if (adHata) e.kullaniciAdi = adHata;
     if (!date) e.date = 'Doğum tarihini seç.';
     else if (!validDate(date)) e.date = '1910 ile bugün arasında bir tarih seç.';
     if (!time) e.time = 'Saatini seç.';
@@ -39,7 +46,7 @@ export default function DogumBilgileri() {
     setErrors(e);
     if (Object.keys(e).length || !city) return;
 
-    const birth = { name: name.trim(), date, time, city };
+    const birth = { name: name.trim(), kullaniciAdi, date, time, city };
     try {
       chartFromBirth(birth); // hesap gerçekten çalışıyor mu, kaydetmeden önce dene
       await saveBirth(birth);
@@ -68,7 +75,10 @@ export default function DogumBilgileri() {
           <InputField
             label="Adın"
             value={name}
-            onChangeText={setName}
+            onChangeText={(v) => {
+              setName(v);
+              if (!adElle) setKullaniciAdi(kullaniciAdiOner(v));
+            }}
             placeholder="Adını yaz"
             autoComplete="given-name"
             textContentType="givenName"
@@ -76,6 +86,29 @@ export default function DogumBilgileri() {
             maxLength={40}
             returnKeyType="done"
           />
+          <View style={styles.adGrubu}>
+            <InputField
+              label="Kullanıcı adın"
+              value={kullaniciAdi ? `@${kullaniciAdi}` : ''}
+              onChangeText={(v) => {
+                setAdElle(true);
+                setKullaniciAdi(kullaniciAdiYaz(v));
+                setErrors((x) => ({ ...x, kullaniciAdi: undefined }));
+              }}
+              placeholder="@kullaniciadi"
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              autoComplete="username-new"
+              textContentType="username"
+              maxLength={21}
+              returnKeyType="done"
+              error={errors.kullaniciAdi}
+            />
+            <AppText variant="Body/S" tone="muted" style={styles.note}>
+              Arkadaşların seni bu adla bulur. Küçük harf, rakam, nokta ve alt çizgi.
+            </AppText>
+          </View>
           <DateTimeField
             mode="date"
             label="Doğum tarihin"
@@ -137,6 +170,7 @@ const styles = StyleSheet.create({
   title: { marginTop: space.l, fontSize: 34, lineHeight: 36 },
   intro: { marginTop: 10 },
   form: { marginTop: space.xxxl, gap: space.l },
+  adGrubu: { gap: 6 },
   row: { flexDirection: 'row', gap: space.m, alignItems: 'flex-start' },
   half: { flex: 1 },
   note: { paddingLeft: space.xxs },
